@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Approval Queue | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Approval Queue | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
 <body data-theme="teal">
   <main id="main-content">
     <h1 class="h4 fw-bold mb-1">Approval Queue</h1>
-    <p class="text-muted small mb-3">Supervisor transfers and structure changes waiting for Dept. Admin approval (maker–checker).</p>
+    <p class="text-muted small mb-3">Operator and ATP transfers and structure changes waiting for Dept. Admin approval (maker–checker). New accounts are approved by an ATP under New Accounts to Approve.</p>
     <div id="mcState"></div>
     <div class="card border-0 shadow-xs">
       <div class="gov-table-desktop table-responsive"><table class="table gov-table-compact table-hover mb-0"><caption class="visually-hidden">Approval requests</caption>
@@ -33,7 +33,7 @@
   <div class="modal fade" id="returnModal" tabindex="-1" aria-labelledby="returnModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="returnForm" novalidate>
       <div class="modal-header"><h2 class="modal-title h6 fw-bold" id="returnModalLabel">Return with comment</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-      <div class="modal-body"><label for="retComment" class="form-label small fw-semibold">Remarks for the Supervisor <span class="text-danger">*</span></label><textarea id="retComment" class="form-control form-control-sm" rows="3"></textarea></div>
+      <div class="modal-body"><label for="retComment" class="form-label small fw-semibold">Remarks for the Operator / ATP <span class="text-danger">*</span></label><textarea id="retComment" class="form-control form-control-sm" rows="3"></textarea></div>
       <div class="modal-footer"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-sm btn-warning">Return for Correction</button></div>
     </form></div>
   </div>
@@ -55,7 +55,7 @@
 
       document.getElementById('mcState').innerHTML = D.config.settings.makerChecker
         ? '<div class="alert alert-info small py-2"><i class="bi bi-check2-square me-1" aria-hidden="true"></i>Maker–checker approval is <strong>on</strong>.</div>'
-        : '<div class="alert alert-light border small py-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Maker–checker approval is <strong>off</strong> (pilot default), so Supervisor changes are saved directly. A System Admin can switch it on under Configuration &rarr; Global Rules.</div>';
+        : '<div class="alert alert-light border small py-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Maker–checker approval is <strong>off</strong> (pilot default), so Operator and ATP changes are saved directly. A System Admin can switch it on under Configuration &rarr; Global Rules.</div>';
 
       function render() {
         var list = D.approvals.filter(function (a) { var s = App.site(a.grId); return s && App.inScope(s, session); });
@@ -93,7 +93,7 @@
         var a = D.approvals.filter(function (x) { return x.id === returning; })[0];
         a.status = 'Returned'; a.returnComment = c.value.trim(); a.decidedBy = D.staffRoles[session.role].user; a.decidedAt = App.stamp();
         App.audit({ grId: a.grId, entity: a.type, action: 'Returned for correction ' + a.id, reason: a.returnComment });
-        App.save(); retModal.hide(); App.toast('Request returned to the Supervisor.', 'warning'); render();
+        App.save(); retModal.hide(); App.toast('Request returned to the Operator / ATP.', 'warning'); render();
       });
       render();
     })();

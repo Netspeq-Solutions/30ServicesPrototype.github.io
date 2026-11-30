@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Challan &amp; Bank Receipt | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Challan &amp; Bank Receipt | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@
         root.innerHTML = '<div class="alert alert-warning">Account not found, or outside your ULB.</div><a class="btn btn-sm btn-outline-secondary" href="accounts.html?intent=challan">Select an Account</a>';
         return;
       }
-      document.title = site.grId + ' | Challan & Bank Receipt | Online Ground Rent Payment System';
+      document.title = site.grId + ' | Challan & Bank Receipt | e-Ground Rent Payment';
       var genModal = new bootstrap.Modal($('genModal'));
 
       function card(title, body, extra, cls) {

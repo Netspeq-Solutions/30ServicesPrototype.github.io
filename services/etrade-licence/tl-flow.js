@@ -5,12 +5,15 @@
                   Secretary or the Issuing Authority directly.
                   Joint Director / Director → Special Secretary or Issuing Authority.
                   Special Secretary → Issuing Authority, or approves himself / herself.
-                  Approval fixes the fee → applicant generates the challan,
-                  pays at the bank, uploads the BR → BR verified → Licence.
+                  Approval fixes the fee → applicant pays online (gateway) or
+                  generates the challan, pays at the bank, uploads the BR →
+                  BR verified → Licence. Online: the licence is generated at
+                  once, or after the original documents are seen.
    Renewal:       Applicant submits the renewal request (GST certificate, any
                   items added / removed) → Inspector works out the fee (licence
                   fee, garbage fee, late fee, backlog, penalties …) → BO approves
-                  → challan, BR → BR verified → Renewed licence.
+                  → pay online (renewed at once) or challan, BR → BR verified
+                  → Renewed licence.
    No outright rejection: only send-backs. Remarks are mandatory on every
    return, and on every action of the Joint Director / Director, Special
    Secretary and Issuing Authority. A corrected application goes back to the
@@ -411,8 +414,10 @@
     WITH_JD: 'With Joint Director / Director', RETURNED_JD: 'Returned to Joint Director / Director',
     WITH_SS: 'With Special Secretary', RETURNED_SS: 'Returned to Special Secretary',
     WITH_HOD: 'With Issuing Authority',
-    PAYMENT: 'Approved – Payment Pending', BR_UPLOADED: 'BR Uploaded', BR_INVALID: 'BR Invalid', ISSUED: 'Licence Issued'
+    PAYMENT: 'Approved – Payment Pending', BR_UPLOADED: 'BR Uploaded', BR_INVALID: 'BR Invalid', PAID_ONLINE: 'Paid Online', ISSUED: 'Licence Issued'
   };
+  // Paid (BR uploaded, or paid online while the originals are still to be seen): waiting for the Inspector / BO.
+  function paymentCheck(a) { return a.status === ST.BR_UPLOADED || a.status === ST.PAID_ONLINE; }
   var CLOSED = [ST.ISSUED];
   function isOpen(a) { return CLOSED.indexOf(a.status) === -1 && a.status !== ST.DRAFT; }
   // Senior stages after the BO.
@@ -441,6 +446,7 @@
     if (s === ST.WITH_SS || s === ST.RETURNED_SS) return { role: 'ss', label: 'Special Secretary' };
     if (s === ST.WITH_HOD) return { role: 'hod', label: 'Issuing Authority (CCS / Secretary)' };
     if (s === ST.BR_UPLOADED) return { role: 'brCheck', label: 'Inspector / BO (BR verification)' };
+    if (s === ST.PAID_ONLINE) return { role: 'brCheck', label: 'Inspector / BO (original documents)' };
     return { role: null, label: '—' };
   }
   // Can this staff user act on the application now?
@@ -517,6 +523,36 @@
     log(a, 'Challan generated · ' + a.challan.no + ' · ' + App.inr(a.challan.amount), '');
     return a.challan;
   }
+  // ---------------- Online payment (payment gateway – simulated) ----------------
+  // The gateway confirms the amount, so there is no BR to check. The licence is generated at once,
+  // unless the original documents must still be seen (new licence / change): then it waits as
+  // Paid Online until the Inspector / BO marks the originals verified and issues the licence.
+  // Any challan already generated is superseded. result: 'Success' | 'Failed'.
+  function txnRef() { return 'TXN' + today().replace(/-/g, '').slice(2) + String(Math.floor(Math.random() * 900000) + 100000); }
+  function payOnline(a, method, result) {
+    if (a.status !== ST.PAYMENT && a.status !== ST.BR_INVALID) throw new Error('The fee cannot be paid now.');
+    var ref = txnRef();
+    if (result !== 'Success') {
+      log(a, 'Online payment failed · ' + method + ' · ' + ref + ' · ' + App.inr(a.fee.total) + ' (no amount recorded)', '');
+      return { ok: false, ref: ref };
+    }
+    if (a.challan && a.challan.status !== 'Superseded') a.challan.status = 'Superseded';
+    a.br = { mode: 'Online', method: method, brNo: ref, brDate: today(), amount: a.fee.total, scan: null, uploadedOn: today(), status: 'Paid', challanNo: null };
+    log(a, 'Fee paid online · ' + method + ' · txn ' + ref + ' · ' + App.inr(a.fee.total), '');
+    if (needsOriginals(a) && !a.originalsVerified) {
+      a.status = ST.PAID_ONLINE;
+      App.notify(a.businessKey, 'Fee paid online', a.appId + ': ' + App.inr(a.fee.total) + ' received (txn ' + ref + '). Bring your original documents to the department; the licence is generated once they are seen.', a.appId);
+      return { ok: true, ref: ref, issued: false };
+    }
+    a.br.status = 'Verified'; a.br.checkedBy = 'Payment gateway'; a.br.checkedOn = today();
+    var l = issueLicence(a);
+    a.status = ST.ISSUED;
+    recordPayment(a);
+    log(a, 'Online payment confirmed · licence ' + l.licenceNo + (a.kind === 'Renewal' ? ' renewed' : ' generated') + ' (valid to ' + App.fmtDate(l.validTo) + ')', '', { name: 'System', role: 'Payment gateway' });
+    App.notify(a.businessKey, a.kind === 'Change' ? 'Licence updated' : (a.kind === 'Renewal' ? 'Licence renewed' : 'Licence issued'), 'Licence ' + l.licenceNo + ' is ready to download. Valid up to ' + App.fmtDate(l.validTo) + '.', a.appId);
+    return { ok: true, ref: ref, issued: true, licenceNo: l.licenceNo };
+  }
+
   // Same BR number already used on another application or licence?
   function brDuplicate(brNo, exceptAppId) {
     var n = String(brNo || '').trim().toUpperCase();
@@ -533,6 +569,7 @@
   // Problem with the current BR against the fee: '' when it is in order.
   function brProblem(a) {
     if (!a.br) return 'No Bank Receipt uploaded.';
+    if (a.br.mode === 'Online') return ''; // amount confirmed by the payment gateway
     var dup = brDuplicate(a.br.brNo, a.appId);
     if (dup) return 'Duplicate BR number (also used on ' + dup + ').';
     if (a.fee && a.br.amount < a.fee.total) return 'BR amount ' + App.inr(a.br.amount) + ' is less than ' + App.inr(a.fee.total) + '.';
@@ -679,7 +716,7 @@
         a.approvedBy = { name: meU.name, role: meU.designation, on: today() };
         a.challan = null;
         log(a, (a.kind === 'Renewal' ? 'Renewal approved' : 'Approved (final)') + ' – fee ' + App.inr(a.fee.total) + ' fixed (' + feeLineText(a.fee) + ')', p.remarks);
-        App.notify(a.businessKey, (a.kind === 'Renewal' ? 'Renewal' : 'Application') + ' approved – pay the fee', a.appId + ' is approved. Generate the challan for ' + App.inr(a.fee.total) + ', pay it at the bank and upload the Bank Receipt.', a.appId);
+        App.notify(a.businessKey, (a.kind === 'Renewal' ? 'Renewal' : 'Application') + ' approved – pay the fee', a.appId + ' is approved. Pay ' + App.inr(a.fee.total) + ' online, or generate the challan, pay it at the bank and upload the Bank Receipt.', a.appId);
         return 'Approved. The fee of ' + App.inr(a.fee.total) + ' is shown to the applicant for payment.';
       }
       case 'returnTo': {
@@ -710,6 +747,7 @@
         log(a, 'Original documents verified at the department (' + meU.designation + ')', p.remarks);
         return 'Originals marked as verified by you (' + meU.designation + ').';
       case 'brInvalid':
+        if (a.br && a.br.mode === 'Online') throw new Error('An online payment confirmed by the gateway cannot be marked invalid.');
         a.br.status = 'Invalid'; a.br.remarks = p.remarks; a.br.checkedBy = who; a.br.checkedOn = today();
         a.brHistory.push(a.br); a.br = null;
         a.status = ST.BR_INVALID;
@@ -720,13 +758,14 @@
         if (needsOriginals(a) && !a.originalsVerified) throw new Error('Verify the original documents first. The licence is generated only after the originals are seen.');
         var pr = brProblem(a);
         if (pr) throw new Error(pr);
+        var online = a.br.mode === 'Online';
         a.br.status = 'Verified'; a.br.checkedBy = who; a.br.checkedOn = today();
         var l = issueLicence(a);
         a.status = ST.ISSUED;
         recordPayment(a);
-        log(a, 'Bank Receipt verified · licence ' + l.licenceNo + (a.kind === 'Renewal' ? ' renewed' : ' generated') + ' (valid to ' + App.fmtDate(l.validTo) + ')', p.remarks);
+        log(a, (online ? 'Online payment ' + a.br.brNo + ' confirmed, originals seen' : 'Bank Receipt verified') + ' · licence ' + l.licenceNo + (a.kind === 'Renewal' ? ' renewed' : ' generated') + ' (valid to ' + App.fmtDate(l.validTo) + ')', p.remarks);
         App.notify(a.businessKey, a.kind === 'Change' ? 'Licence updated' : (a.kind === 'Renewal' ? 'Licence renewed' : 'Licence issued'), 'Licence ' + l.licenceNo + ' is ready to download. Valid up to ' + App.fmtDate(l.validTo) + '.', a.appId);
-        return 'BR verified. Licence ' + l.licenceNo + (a.kind === 'Renewal' ? ' renewed.' : ' generated.');
+        return (online ? 'Licence ' : 'BR verified. Licence ') + l.licenceNo + (a.kind === 'Renewal' ? ' renewed.' : ' generated.');
       }
     }
     throw new Error('Unknown action');
@@ -737,11 +776,11 @@
   function ledgerRow(o) {
     var c = o.charges || {}, ls = feeLines(c, o.kind), get = function (k) { var l = ls.filter(function (x) { return x.key === k; })[0]; return l && !l.exempt ? l.amount : 0; };
     var other = ls.filter(function (l) { return /^o\d+$/.test(l.key) && !l.exempt; }).reduce(function (n, l) { return n + l.amount; }, 0);
-    return { appId: o.appId || null, licenceNo: o.licenceNo, kind: o.kind, on: o.on, brNo: o.brNo || '', base: get('base'), garbage: get('garbage'), late: get('late'), backlog: get('backlog'), penalty: get('penalty'), other: other, exempted: feeExempted(c), total: feeTotal(c) };
+    return { appId: o.appId || null, licenceNo: o.licenceNo, kind: o.kind, on: o.on, mode: o.mode || 'Offline', brNo: o.brNo || '', base: get('base'), garbage: get('garbage'), late: get('late'), backlog: get('backlog'), penalty: get('penalty'), other: other, exempted: feeExempted(c), total: feeTotal(c) };
   }
   function recordPayment(a) {
     D().payments = D().payments || [];
-    D().payments.push(ledgerRow({ appId: a.appId, licenceNo: a.licenceNo, kind: a.kind, on: today(), brNo: a.br.brNo, charges: a.fee }));
+    D().payments.push(ledgerRow({ appId: a.appId, licenceNo: a.licenceNo, kind: a.kind, on: today(), mode: a.br.mode || 'Offline', brNo: a.br.brNo, charges: a.fee }));
   }
 
   // ---------------- Licence generation ----------------
@@ -880,7 +919,7 @@
     originals: originals, originalsBy: originalsBy, originalsText: originalsText, clearOriginals: clearOriginals, needsOriginals: needsOriginals,
     EXEMPTIBLE: EXEMPTIBLE, charges: charges, feeLines: feeLines, feeGross: feeGross, feeExempted: feeExempted, feeTotal: feeTotal, suggestedCharges: suggestedCharges,
     renewalFine: renewalFine, renewalAmounts: renewalAmounts, computeFee: computeFee, fyEnd: fyEnd, fyLabel: fyLabel, fyQuarter: fyQuarter, addDays: addDays, daysBetween: daysBetween,
-    challanValid: challanValid, generateChallan: generateChallan, ledgerRow: ledgerRow,
+    challanValid: challanValid, generateChallan: generateChallan, ledgerRow: ledgerRow, payOnline: payOnline, paymentCheck: paymentCheck,
     nextAppId: nextAppId, submit: submit, act: act, log: log, brDuplicate: brDuplicate, brProblem: brProblem, issueLicence: issueLicence, oldRenewalNo: oldRenewalNo, approver: approver,
     licenceState: licenceState, openAppFor: openAppFor, renewalOpensOn: renewalOpensOn, renewalDue: renewalDue, renewalCheck: renewalCheck, changeCheck: changeCheck, currentVersion: currentVersion, licenceDetails: licenceDetails, staffName: staffName
   };

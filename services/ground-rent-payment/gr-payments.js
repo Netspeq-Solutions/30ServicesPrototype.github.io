@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Online Ground Rent Payment System – offline challan and bank payment (BR) approval
-   The citizen (or a Supervisor for the allottee) generates a challan; the
+   e-Ground Rent Payment – offline challan and bank payment (BR) approval
+   The citizen (or an Operator for the allottee) generates a challan; the
    allottee pays at the bank and uploads the Bank Receipt. Staff open the
    allottee's details, check the original BR and approve it (receipt issued)
    or return it to the citizen with a reason. At the counter, staff may also
@@ -99,6 +99,7 @@
   function canGenerate(s) {
     var d = App.dues(s), ch = App.challanFor(s.grId);
     if (s.status === 'Closed') return { ok: false, reason: 'The account is closed.' };
+    if (App.isPending(s)) return { ok: false, reason: 'The account is waiting for ATP approval. Payments open once it is approved.' };
     if (d.blocked) return { ok: false, reason: 'Bill cannot be generated: ' + d.blockReason + '.' };
     if (d.pendingPayment) return { ok: false, reason: 'An online payment of ' + App.inr(d.pendingPayment.amount) + ' is awaiting the gateway result.' };
     if (ch && ch.status === 'BR Recorded') return { ok: false, reason: 'A Bank Receipt against challan ' + ch.challanNo + ' is waiting for approval.' };

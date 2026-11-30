@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Configuration | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Configuration | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -386,19 +386,21 @@
       }
 
       // ================= Users & Roles =================
-      var PERM_ROWS = [['Search accounts, view bill & account', 'Own / any', 'Yes', 'Yes', 'View', 'Yes'], ['Pay online / offline challan', 'Yes', 'On behalf', 'Yes', '–', 'Yes'], ['Create / edit allottee & site', '–', 'Yes', 'Yes', '–', 'Yes'],
-        ['Add / end structures', '–', 'Yes', 'Yes', '–', 'Yes'], ['Record transfer', '–', 'Submit', 'Submit & approve', '–', 'Yes'], ['Approve bank payments (BR)', '–', 'Yes', 'Yes', '–', 'Yes'],
-        ['Adjustment / waiver', '–', '–', 'Yes (reason + file)', '–', 'Yes (reason + file)'],
-        ['Configure ULBs, wards, rates, rules', '–', '–', 'View', 'View', 'Yes'], ['Manage staff users & roles', '–', '–', '–', '–', 'Yes'], ['Reports', '–', 'Own ULB', 'Own ULB', 'All ULBs + state totals', 'All ULBs'], ['Audit log', '–', 'Own ULB', 'Own ULB', 'All (read-only)', 'All']];
+      // Columns: Citizen, Operator, ATP, Dept. Admin, HQ, System Admin
+      var PERM_ROWS = [['Search accounts, view bill & account', 'Own / any', 'Yes', 'Yes', 'Yes', 'View', 'Yes'], ['Pay online / offline challan', 'Yes', 'On behalf', 'On behalf', 'Yes', '–', 'Yes'],
+        ['Create / edit allottee & site', '–', 'Yes (new accounts go to ATP)', 'Yes', 'Yes (new accounts go to ATP)', '–', 'Yes'], ['Approve / correct new accounts', '–', '–', 'Yes (all wards)', '–', '–', 'Yes'],
+        ['Add / end structures', '–', 'Yes', 'Yes', 'Yes', '–', 'Yes'], ['Record transfer', '–', 'Submit', 'Submit', 'Submit & approve', '–', 'Yes'], ['Verify bank payments (BR)', '–', 'Yes', 'Yes', 'Yes', '–', 'Yes'],
+        ['Adjustment / waiver', '–', '–', '–', 'Yes (reason + file)', '–', 'Yes (reason + file)'],
+        ['Configure ULBs, wards, rates, rules', '–', '–', '–', 'View', 'View', 'Yes'], ['Manage staff users & roles', '–', '–', '–', '–', '–', 'Yes'], ['Reports', '–', 'Own ULB', 'Own ULB', 'Own ULB', 'All ULBs + state totals', 'All ULBs'], ['Audit log', '–', 'Own ULB', 'Own ULB', 'Own ULB', 'All (read-only)', 'All']];
       function paneUsers() {
         var rows = D.users.map(function (u) {
-          return '<tr><td class="fw-semibold small">' + esc(u.name) + '<div class="text-muted font-monospace">' + esc(u.id) + '</div></td><td class="small">' + esc(D.staffRoles[u.role].title) + '</td><td class="small">' + esc(u.ulbs[0] === 'ALL' ? 'All ULBs' : u.ulbs.map(function (c) { var x = App.ulb(c); return x ? x.name : c; }).join(', ')) + '</td>' +
+          return '<tr><td class="fw-semibold small">' + esc(u.name) + '<div class="text-muted font-monospace">' + esc(u.id) + '</div></td><td class="small">' + esc(D.staffRoles[u.role].title) + '</td><td class="small">' + esc(u.ulbs[0] === 'ALL' ? 'All ULBs' : u.ulbs.map(function (c) { var x = App.ulb(c); return x ? x.name : c; }).join(', ')) + (u.ward ? '<div class="text-muted">Mapped ward: ' + esc(App.wardName(u.ulbs[0], u.ward)) + '</div>' : '') + '</td>' +
             '<td class="small">' + esc(u.login) + '</td><td>' + (u.active ? App.pill('paid', 'Active') : App.pill('closed', 'Disabled')) + '</td><td class="text-end text-nowrap">' + (App.can('users') ? '<button type="button" class="btn btn-sm btn-outline-primary" data-user="' + u.id + '">Edit</button>' : '') + '</td></tr>';
         }).join('');
-        var matrix = '<div class="table-responsive"><table class="table table-sm table-bordered mb-0 small"><caption class="visually-hidden">Permissions by role</caption><thead class="table-light"><tr><th scope="col">Permission</th><th scope="col">Citizen</th><th scope="col">Supervisor</th><th scope="col">Dept. Admin</th><th scope="col">HQ</th><th scope="col">System Admin</th></tr></thead><tbody>' +
+        var matrix = '<div class="table-responsive"><table class="table table-sm table-bordered mb-0 small"><caption class="visually-hidden">Permissions by role</caption><thead class="table-light"><tr><th scope="col">Permission</th><th scope="col">Citizen</th><th scope="col">Operator</th><th scope="col">ATP</th><th scope="col">Dept. Admin</th><th scope="col">HQ</th><th scope="col">System Admin</th></tr></thead><tbody>' +
           PERM_ROWS.map(function (r) { return '<tr>' + r.map(function (c, i) { return i ? '<td>' + esc(c) + '</td>' : '<th scope="row" class="fw-semibold">' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
         return card('Staff users (demonstration accounts)', table(['User', 'Role', 'ULB', 'Login', 'Status', { t: 'Action', end: true }], rows, 'Users'), App.can('users') ? '<button type="button" class="btn btn-sm btn-primary" data-user="NEW"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add User</button>' : '') +
-          card('Permissions by role', '<div class="card-body">' + matrix + '<p class="small text-muted mt-2 mb-0">Permissions attach to roles, not users. Supervisors and Dept. Admins work on their own ULB.</p></div>');
+          card('Permissions by role', '<div class="card-body">' + matrix + '<p class="small text-muted mt-2 mb-0">Permissions attach to roles, not users. Operators, ATPs and Dept. Admins work on their own ULB. An ATP is mapped to a ward, but ATPs are transferred often, so the ward is only the default filter &ndash; they can act on every ward.</p></div>');
       }
       function userForm(id) {
         var u = id === 'NEW' ? null : D.users.filter(function (x) { return x.id === id; })[0];
@@ -407,17 +409,30 @@
         open(u ? 'Edit user' : 'Add user', '<div class="row g-2"><div class="col-md-6"><label for="uN" class="form-label small fw-semibold">Name <span class="text-danger">*</span></label><input id="uN" class="form-control form-control-sm" value="' + esc(u ? u.name : '') + '"></div>' +
           '<div class="col-md-6"><label for="uR" class="form-label small fw-semibold">Role</label><select id="uR" class="form-select form-select-sm">' + roles + '</select></div>' +
           '<div class="col-md-6"><label for="uS" class="form-label small fw-semibold">ULB</label><select id="uS" class="form-select form-select-sm">' + ulbOpts + '</select></div>' +
+          '<div class="col-md-6"><label for="uW" class="form-label small fw-semibold">Mapped ward (ATP only)</label><select id="uW" class="form-select form-select-sm" aria-describedby="uWHelp"></select><div id="uWHelp" class="form-text">Default ward filter. The ATP can still act on every ward.</div></div>' +
           '<div class="col-md-6"><label for="uL" class="form-label small fw-semibold">Login</label><select id="uL" class="form-select form-select-sm"><option' + (u && u.login === 'Sikkim GO' ? ' selected' : '') + '>Sikkim GO</option><option' + (u && u.login !== 'Sikkim GO' ? ' selected' : '') + '>Local + OTP</option></select></div>' +
           '<div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="uA"' + (!u || u.active ? ' checked' : '') + '><label class="form-check-label small" for="uA">Active</label></div></div></div>' + reasonField, 'Save', function () {
             var ok = need('uN', 'Enter the name.') & need('cReason', 'A reason is required.');
             var role = v('uR'), sc = v('uS');
-            if (D.staffRoles[role].scope === 'ULB' && sc === 'ALL') ok = App.fieldError($('uS'), 'Supervisors and Dept. Admins need a ULB.') && false;
+            if (D.staffRoles[role].scope === 'ULB' && sc === 'ALL') ok = App.fieldError($('uS'), 'Operators, ATPs and Dept. Admins need a ULB.') && false;
+            if (role === 'atp' && !v('uW')) ok = App.fieldError($('uW'), 'Choose the ward the ATP is mapped to.') && false;
             if (!ok) return false;
             if (!u) { u = { id: 'U-' + String(D.users.length + 1).padStart(3, '0') }; D.users.push(u); }
-            u.name = v('uN'); u.role = role; u.ulbs = [D.staffRoles[role].scope === 'STATE' ? 'ALL' : sc]; u.login = v('uL'); u.active = $('uA').checked;
+            u.name = v('uN'); u.role = role; u.ulbs = [D.staffRoles[role].scope === 'STATE' ? 'ALL' : sc]; u.ward = role === 'atp' ? v('uW') : null; u.login = v('uL'); u.active = $('uA').checked;
             App.audit({ entity: 'User', grId: null, action: 'User ' + u.id + ' saved · ' + D.staffRoles[role].title + ' · ' + u.ulbs[0], reason: v('cReason') });
             App.toast('User saved.');
           });
+        // Ward list follows the chosen ULB; only an ATP has a mapped ward.
+        function fillUserWards() {
+          var isAtp = v('uR') === 'atp', keep = $('uW').value || (u && u.ward) || '';
+          $('uW').disabled = !isAtp;
+          $('uW').innerHTML = '<option value="">' + (isAtp ? 'Select ward' : 'Not applicable') + '</option>' + (isAtp && v('uS') !== 'ALL' ? App.wardsOf(v('uS'), true).map(function (w) { return '<option value="' + w.code + '">' + esc(w.code + ' – ' + w.name) + '</option>'; }).join('') : '');
+          $('uW').value = isAtp ? keep : '';
+          if ($('uW').value !== keep) $('uW').value = '';
+        }
+        $('uR').addEventListener('change', fillUserWards);
+        $('uS').addEventListener('change', fillUserWards);
+        fillUserWards();
       }
 
       // ---------- Render ----------

@@ -66,7 +66,7 @@
       // ---------- Dashboard (simple: greeting, what to do next, where to go) ----------
       var MSG = { 'Draft': ['Finish your draft', 'Complete the form and submit it.'],
         'Returned to Applicant': ['Correct your application', 'Returned for correction by ' + '{by}' + '.'],
-        'Approved – Payment Pending': ['Generate the challan and pay the fee', 'Approved. Generate the challan for {fee}, pay it at the bank, then upload the Bank Receipt.'],
+        'Approved – Payment Pending': ['Pay the fee', 'Approved. Pay {fee} online, or generate the challan, pay it at the bank and upload the Bank Receipt.'],
         'BR Invalid': ['Upload a valid Bank Receipt', 'Your earlier Bank Receipt was not accepted.'] };
       function btnOf(a) { return { 'Draft': 'Continue', 'Returned to Applicant': 'Correct now', 'Approved – Payment Pending': 'Pay Fee', 'BR Invalid': 'Upload BR' }[a.status]; }
       function hrefOf(a) { return a.status === ST.PAYMENT || a.status === ST.BR_INVALID ? 'upload-br.html?app=' + encodeURIComponent(a.appId) : 'apply.html?app=' + encodeURIComponent(a.appId); }
@@ -105,7 +105,7 @@
           viewTile('bi-headset', 'secondary', 'Help and Support', 'Circle offices and common questions', 'support', '') +
         '</div>' +
         App.sectionTitle('How it works') +
-        '<ol class="tl-steps-strip"><li>Apply online</li><li>Inspection</li><li>Approval</li><li>Generate challan, pay &amp; upload BR</li><li>Download licence</li></ol>';
+        '<ol class="tl-steps-strip"><li>Apply online</li><li>Inspection</li><li>Approval</li><li>Pay online, or by challan &amp; BR</li><li>Download licence</li></ol>';
 
       // ---------- My Applications ----------
       var rows = apps.map(function (a) {

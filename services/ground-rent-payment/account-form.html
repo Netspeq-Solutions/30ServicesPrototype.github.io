@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Create / Edit Account | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Create / Edit Account | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@
     </ol></nav>
     <h1 class="h4 fw-bold mb-1" id="pageTitle">Create Account</h1>
     <p class="text-muted small mb-3" id="pageSub">For a register entry missed in the manual data load. New allotments are not made through this system.</p>
+    <div id="reviewNote"></div>
 
     <form id="acctForm" novalidate>
       <section class="card border-0 shadow-xs mb-3" aria-labelledby="h-site">
@@ -90,16 +91,38 @@
       if (editing && !App.inScope(editing, session)) editing = null;
       var scope = App.staffScope(session);
       var $ = function (id) { return document.getElementById(id); };
+      // A new account not yet approved can be corrected in full (structures and opening balance too).
+      var pending = !!(editing && App.isPending(editing));
+      // ATP correcting an account forwarded by an Operator: saving also approves it.
+      var reviewing = pending && App.can('accountApprove', session);
+      var forwards = !editing && App.needsAccountApproval(session);
 
       if (editing) {
-        $('pageTitle').textContent = 'Edit Account ' + editing.grId;
-        $('crumb').textContent = 'Edit Account';
-        $('pageSub').textContent = 'Correct site or allottee details. Structures are changed from the Structures tab of the account so each mutation is recorded separately.';
-        $('structSection').classList.add('d-none');
-        $('obSection').classList.add('d-none');
+        $('pageTitle').textContent = (reviewing ? 'Correct & Approve ' : 'Edit Account ') + editing.grId;
+        $('crumb').textContent = reviewing ? 'Correct & Approve' : 'Edit Account';
         $('btnCancel').href = 'ledger.html?gr=' + encodeURIComponent(editing.grId);
+        if (pending) {
+          var rv = editing.review || {};
+          $('pageSub').textContent = 'New account waiting for ATP approval. Every detail can still be corrected.';
+          $('reviewNote').innerHTML = '<div class="alert alert-info small py-2"><i class="bi bi-person-check me-1" aria-hidden="true"></i>Forwarded by <strong>' + esc(rv.submittedBy || 'Operator') + '</strong> on ' + esc(rv.submittedAt || '') + (rv.comment ? ' &bull; ' + esc(rv.comment) : '') +
+            (reviewing ? '<br>Correct anything that does not match the register, then save. Saving approves the account and makes it live for the allottee.' : '<br>The account goes live once an ATP approves it.') + '</div>';
+          $('ownerNote').classList.add('d-none');
+          if (reviewing) {
+            $('btnSave').innerHTML = '<i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Save Corrections &amp; Approve';
+            $('btnSave').classList.replace('btn-primary', 'btn-success');
+            $('btnCancel').href = 'account-approvals.html';
+          }
+        } else {
+          $('pageSub').textContent = 'Correct site or allottee details. Structures are changed from the Structures tab of the account so each mutation is recorded separately.';
+          $('structSection').classList.add('d-none');
+          $('obSection').classList.add('d-none');
+        }
       } else {
         $('ownerNote').classList.add('d-none');
+        if (forwards) {
+          $('reviewNote').innerHTML = '<div class="alert alert-light border small py-2"><i class="bi bi-send me-1" aria-hidden="true"></i>The account is forwarded to an <strong>ATP</strong> for approval. It goes live for the allottee only after the ATP approves it.</div>';
+          $('btnSave').innerHTML = '<i class="bi bi-send me-1" aria-hidden="true"></i>Save &amp; Forward to ATP';
+        }
       }
 
       // ---------- Site ----------
@@ -148,17 +171,20 @@
 
       // ---------- Structures (create only) ----------
       var sCount = 0;
-      function structRow() {
+      function structRow(x) {
         sCount++;
         var n = sCount;
-        return '<div class="row g-2 border rounded p-2 mb-2 gr-struct"><div class="col-md-3"><label class="form-label small fw-semibold" for="st' + n + '">Kind</label><select id="st' + n + '" class="form-select form-select-sm" data-k="type">' + D.config.lists.structureTypes.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
-          '<div class="col-4 col-md-2"><label class="form-label small fw-semibold" for="sl' + n + '">Length (ft)</label><input id="sl' + n + '" type="number" step="0.01" min="0" class="form-control form-control-sm" data-k="l"></div>' +
-          '<div class="col-4 col-md-2"><label class="form-label small fw-semibold" for="sw' + n + '">Width (ft)</label><input id="sw' + n + '" type="number" step="0.01" min="0" class="form-control form-control-sm" data-k="w"></div>' +
-          '<div class="col-4 col-md-2"><label class="form-label small fw-semibold" for="sa' + n + '">Area <span class="text-danger">*</span></label><input id="sa' + n + '" type="number" step="0.01" min="0" class="form-control form-control-sm" data-k="area"></div>' +
-          '<div class="col-6 col-md-3"><label class="form-label small fw-semibold" for="sm' + n + '">Mutation / order</label><input id="sm' + n + '" class="form-control form-control-sm" data-k="mutation" placeholder="Original allotment"></div></div>';
+        x = x || {};
+        var val = function (v) { return v != null ? ' value="' + esc(v) + '"' : ''; };
+        return '<div class="row g-2 border rounded p-2 mb-2 gr-struct"><div class="col-md-3"><label class="form-label small fw-semibold" for="st' + n + '">Kind</label><select id="st' + n + '" class="form-select form-select-sm" data-k="type">' + D.config.lists.structureTypes.map(function (t) { return '<option' + (t === x.type ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="col-4 col-md-2"><label class="form-label small fw-semibold" for="sl' + n + '">Length (ft)</label><input id="sl' + n + '" type="number" step="0.01" min="0" class="form-control form-control-sm" data-k="l"' + val(x.lengthFt) + '></div>' +
+          '<div class="col-4 col-md-2"><label class="form-label small fw-semibold" for="sw' + n + '">Width (ft)</label><input id="sw' + n + '" type="number" step="0.01" min="0" class="form-control form-control-sm" data-k="w"' + val(x.widthFt) + '></div>' +
+          '<div class="col-4 col-md-2"><label class="form-label small fw-semibold" for="sa' + n + '">Area <span class="text-danger">*</span></label><input id="sa' + n + '" type="number" step="0.01" min="0" class="form-control form-control-sm" data-k="area"' + val(x.areaSqft) + '></div>' +
+          '<div class="col-6 col-md-3"><label class="form-label small fw-semibold" for="sm' + n + '">Mutation / order</label><input id="sm' + n + '" class="form-control form-control-sm" data-k="mutation" placeholder="Original allotment"' + val(x.mutationNo) + '></div></div>';
       }
-      if (!editing) {
-        $('structs').innerHTML = structRow();
+      if (!editing || pending) {
+        $('structs').innerHTML = pending ? editing.structures.map(structRow).join('') : structRow();
+        if (pending) { $('oUpTo').value = editing.opening.paidUpToFy; $('oRent').value = editing.opening.principal; $('oSur').value = editing.opening.surcharge; }
         $('btnAddStruct').addEventListener('click', function () { $('structs').insertAdjacentHTML('beforeend', structRow()); });
         $('structs').addEventListener('input', function (e) {
           var row = e.target.closest('.gr-struct');
@@ -195,7 +221,7 @@
         });
         if (owners.reduce(function (a, o) { return a + o.share; }, 0) !== 100) { App.toast('Allottee shares must add up to 100%.', 'danger'); ok = false; }
         var structures = [];
-        if (!editing) {
+        if (!editing || pending) {
           document.querySelectorAll('.gr-struct').forEach(function (r) {
             var g = function (k) { return r.querySelector('[data-k="' + k + '"]').value.trim(); };
             var area = +g('area');
@@ -210,25 +236,39 @@
         if (!ok) { var bad = document.querySelector('.is-invalid'); if (bad) bad.focus(); return; }
 
         if (editing) {
-          var before = { ward: editing.ward, locality: editing.locality, address: editing.address, plotNo: editing.plotNo, legacy: editing.legacy, owners: editing.owners };
+          var snap = function () {
+            var o = { ward: editing.ward, locality: editing.locality, address: editing.address, plotNo: editing.plotNo, legacy: editing.legacy, owners: editing.owners };
+            if (pending) { o.structures = editing.structures; o.opening = { paidUpToFy: editing.opening.paidUpToFy, principal: editing.opening.principal, surcharge: editing.opening.surcharge }; }
+            return JSON.parse(JSON.stringify(o));
+          };
+          var before = snap();
           editing.ward = $('fWard').value; editing.locality = $('fLoc').value; editing.address = addr; editing.plotNo = plot || null;
           editing.legacy = { book: book || null, page: +page || null, slNo: +$('fSl').value || null };
           editing.owners = owners;
-          var after = { ward: editing.ward, locality: editing.locality, address: editing.address, plotNo: editing.plotNo, legacy: editing.legacy, owners: editing.owners };
+          if (pending) {
+            editing.structures = structures;
+            editing.opening.paidUpToFy = $('oUpTo').value.trim(); editing.opening.principal = Math.round(+$('oRent').value || 0); editing.opening.surcharge = Math.round(+$('oSur').value || 0);
+            App.addAttachment(editing.grId, 'Signed certificate', $('oCert'));
+          }
+          var after = snap();
           var changed = Object.keys(before).filter(function (k) { return JSON.stringify(before[k]) !== JSON.stringify(after[k]); });
-          App.audit({ grId: editing.grId, entity: 'SiteAccount', action: 'Account edited · ' + (changed.join(', ') || 'no field changes'), reason: comment, before: before, after: after });
-          App.save();
-          window.location.href = 'ledger.html?gr=' + encodeURIComponent(editing.grId);
+          App.audit({ grId: editing.grId, entity: 'SiteAccount', action: (reviewing ? 'Corrected by ATP · ' : 'Account edited · ') + (changed.join(', ') || 'no field changes'), reason: comment, before: before, after: after });
+          if (reviewing) S.approveAccount(editing, session, comment, changed); else App.save();
+          App.filesReady().then(function () {
+            window.location.href = reviewing ? 'account-approvals.html?done=' + encodeURIComponent(editing.grId) : 'ledger.html?gr=' + encodeURIComponent(editing.grId);
+          });
           return;
         }
         var grId = nextGrId($('fUlb').value, $('fWard').value);
         var site = { grId: grId, ulb: $('fUlb').value, ward: $('fWard').value, locality: $('fLoc').value, plotNo: plot || null,
-          legacy: { book: book || null, page: +page || null, slNo: +$('fSl').value || null }, address: addr, status: 'Active', dataVerified: false, owners: owners, structures: structures,
+          legacy: { book: book || null, page: +page || null, slNo: +$('fSl').value || null }, address: addr, status: forwards ? App.PENDING : 'Active', dataVerified: false, owners: owners, structures: structures,
           opening: { asOfFy: '2025-26', paidUpToFy: $('oUpTo').value.trim(), principal: Math.round(+$('oRent').value || 0), surcharge: Math.round(+$('oSur').value || 0), lastPayment: null, certifiedBy: 'Pending (Q14)' } };
+        if (forwards) site.review = { submittedBy: D.staffRoles[session.role].user, submittedAt: App.stamp(), comment: comment };
         D.sites.push(site);
         var file = App.addAttachment(grId, 'Signed certificate', $('oCert')); // null when not uploaded
-        App.audit({ grId: grId, entity: 'SiteAccount', action: 'Account created with GR ID ' + grId, reason: comment, file: file, after: { owners: owners.map(function (o) { return o.name; }), area: structures.reduce(function (a, x) { return a + x.areaSqft; }, 0) } });
-        owners.forEach(function (o) { if (o.mobile) App.notify(o.mobile, 'Your ground rent account is online', 'Your site is now ' + grId + '. Use it to pay ground rent online.', grId); });
+        App.audit({ grId: grId, entity: 'SiteAccount', action: 'Account created with GR ID ' + grId + (forwards ? ' · forwarded to ATP for approval' : ''), reason: comment, file: file, after: { owners: owners.map(function (o) { return o.name; }), area: structures.reduce(function (a, x) { return a + x.areaSqft; }, 0) } });
+        // The allottee is told only once the account is live (after ATP approval when forwarded).
+        if (!forwards) owners.forEach(function (o) { if (o.mobile) App.notify(o.mobile, 'Your ground rent account is online', 'Your site is now ' + grId + '. Use it to pay ground rent online.', grId); });
         App.save();
         App.filesReady().then(function () { window.location.href = 'ledger.html?gr=' + encodeURIComponent(grId); });
       });

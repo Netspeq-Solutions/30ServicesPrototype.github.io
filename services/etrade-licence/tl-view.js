@@ -23,14 +23,14 @@
         case ST.SUBMITTED: case ST.UNDER_INSPECTION: idx = 1; break;
         case ST.RESUBMITTED: idx = a.returnedBy && a.returnedBy.role === 'bo' ? 2 : 1; break;
         case ST.WITH_BO: case ST.RETURNED_BO: idx = 2; break;
-        case ST.PAYMENT: case ST.BR_UPLOADED: case ST.BR_INVALID: idx = 3; break;
+        case ST.PAYMENT: case ST.BR_UPLOADED: case ST.BR_INVALID: case ST.PAID_ONLINE: idx = 3; break;
         default: idx = steps.length;
       }
     } else {
       var path = (a.path || []).slice();
       var at = { 'With Joint Director / Director': 'jd', 'Returned to Joint Director / Director': 'jd', 'With Special Secretary': 'ss', 'Returned to Special Secretary': 'ss', 'With Issuing Authority': 'hod' }[s];
       if (at && path.indexOf(at) === -1) path.push(at);
-      var approved = [ST.PAYMENT, ST.BR_UPLOADED, ST.BR_INVALID, ST.ISSUED].indexOf(s) !== -1;
+      var approved = [ST.PAYMENT, ST.BR_UPLOADED, ST.BR_INVALID, ST.PAID_ONLINE, ST.ISSUED].indexOf(s) !== -1;
       steps = ['Submitted', 'Inspector', 'BO'].concat(path.map(function (r) { return F.STAGE[r].label; }));
       if (!approved && path[path.length - 1] !== 'hod') steps.push('Final approval');
       steps.push('Payment', 'Licence');
@@ -221,6 +221,12 @@
     if (a.br) list.push(a.br);
     if (!list.length) return '';
     return list.slice().reverse().map(function (b) {
+      if (b.mode === 'Online') {
+        var op = b.status === 'Verified' ? App.pill('Licence Issued', 'Confirmed') : App.pill('Paid Online', 'Paid online – originals pending');
+        return '<div class="tl-note"><div class="d-flex justify-content-between flex-wrap gap-2"><span class="small fw-semibold"><i class="bi bi-credit-card me-1" aria-hidden="true"></i>Online payment <span class="font-monospace">' + esc(b.brNo) + '</span></span>' + op + '</div>' +
+          '<div class="small text-muted">' + esc(b.method || 'Online') + ' &bull; ' + inr(b.amount) + ' &bull; paid ' + App.fmtDate(b.brDate) + ' &bull; confirmed by the payment gateway</div>' +
+          (b.checkedBy && b.checkedBy !== 'Payment gateway' ? '<div class="small mt-1 text-muted">Licence issued by ' + esc(b.checkedBy) + ' on ' + App.fmtDate(b.checkedOn) + '</div>' : '') + '</div>';
+      }
       var p = b.status === 'Verified' ? App.pill('Licence Issued', 'Verified') : (b.status === 'Invalid' ? App.pill('BR Invalid', 'Invalid') : (b.status === 'Replaced' ? App.pill('Superseded', 'Replaced') : App.pill('BR Uploaded', 'Awaiting verification')));
       var dup = b.status === 'Uploaded' ? F.brDuplicate(b.brNo, a.appId) : null;
       var short = a.fee && b.amount < a.fee.total;
@@ -245,7 +251,7 @@
     var s = App.getSession();
     var rows = list.map(function (a) {
       var mine = F.canAct(a, s.userId), exempt = F.canExempt(a, s.userId);
-      var btn = '<a class="btn btn-sm ' + (mine ? 'btn-primary' : 'btn-outline-primary') + '" href="review.html?app=' + encodeURIComponent(a.appId) + '">' + (mine ? (a.status === F.ST.BR_UPLOADED ? 'Verify BR' : 'Review Application') : (exempt ? 'View / Exempt' : 'View')) + '</a>';
+      var btn = '<a class="btn btn-sm ' + (mine ? 'btn-primary' : 'btn-outline-primary') + '" href="review.html?app=' + encodeURIComponent(a.appId) + '">' + (mine ? (a.status === F.ST.BR_UPLOADED ? 'Verify BR' : (a.status === F.ST.PAID_ONLINE ? 'Issue Licence' : 'Review Application')) : (exempt ? 'View / Exempt' : 'View')) + '</a>';
       var link = '<a class="tl-ref-id small" href="review.html?app=' + encodeURIComponent(a.appId) + '">' + esc(a.appId) + '</a>';
       return {
         row: '<tr><td>' + link + '<div>' + App.kindBadge(a) + '</div></td><td><div class="small fw-semibold text-truncate" style="max-width:240px;">' + esc(App.appName(a)) + '</div><div class="small text-muted text-truncate" style="max-width:240px;" title="' + esc(a.orgType) + '">' + esc(a.orgType) + '</div></td>' +

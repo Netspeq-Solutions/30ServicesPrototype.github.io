@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>New Accounts to Approve | e-Ground Rent Payment | Government of Sikkim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+  <link rel="stylesheet" href="gr-common.css">
+</head>
+<body data-theme="teal">
+  <main id="main-content">
+    <h1 class="h4 fw-bold mb-1">New Accounts to Approve</h1>
+    <p class="text-muted small mb-3">Accounts created by Operators wait here for an ATP. Approve them as they are, or correct and approve. An account goes live for the allottee only after approval.</p>
+
+    <div class="card border-0 shadow-xs mb-3"><div class="card-body row g-2 align-items-end">
+      <div class="col-sm-6 col-lg-4"><label for="fWard" class="form-label small fw-semibold">Ward</label><select id="fWard" class="form-select form-select-sm"></select></div>
+      <div class="col-sm-6 col-lg-8 small text-muted" id="wardNote"></div>
+    </div></div>
+
+    <div class="card border-0 shadow-xs mb-4">
+      <div class="card-header bg-white"><h2 class="h6 fw-bold mb-0" id="waitTitle">Waiting for approval</h2><div class="small text-muted">Oldest first.</div></div>
+      <div class="gov-table-desktop table-responsive"><table class="table gov-table-compact table-hover mb-0"><caption class="visually-hidden">New accounts waiting for ATP approval</caption>
+        <thead><tr><th scope="col" style="width:20%">GR ID &amp; Ward</th><th scope="col" style="width:26%">Allottee &amp; Site</th><th scope="col" style="width:18%">Area &amp; Opening Balance</th><th scope="col" style="width:16%">Forwarded</th><th scope="col" class="text-end" style="width:20%">Action</th></tr></thead>
+        <tbody id="qBody"></tbody></table></div>
+      <div class="gov-cards-mobile p-3" id="qCards"></div>
+    </div>
+
+    <div class="card border-0 shadow-xs">
+      <div class="card-header bg-white"><h2 class="h6 fw-bold mb-0">Recently approved</h2></div>
+      <div class="gov-table-desktop table-responsive"><table class="table gov-table-compact mb-0"><caption class="visually-hidden">Accounts approved by ATPs</caption>
+        <thead><tr><th scope="col" style="width:22%">GR ID</th><th scope="col" style="width:28%">Allottee</th><th scope="col" style="width:30%">Approved</th><th scope="col" style="width:20%">Corrected</th></tr></thead>
+        <tbody id="dBody"></tbody></table></div>
+      <div class="gov-cards-mobile p-3" id="dCards"></div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="approveModal" tabindex="-1" aria-labelledby="approveModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="approveForm" novalidate>
+      <div class="modal-header"><h2 class="modal-title h6 fw-bold" id="approveModalLabel">Approve account</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><div id="apSummary" class="small mb-3"></div>
+        <label for="apComment" class="form-label small fw-semibold">Remarks <span class="text-danger">*</span></label><textarea id="apComment" class="form-control form-control-sm" rows="2" placeholder="Checked against the register"></textarea>
+        <div class="form-text">To change any detail first, close this and use Correct.</div></div>
+      <div class="modal-footer"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Approve Account</button></div>
+    </form></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="mock-data.js"></script>
+  <script src="dues-engine.js"></script>
+  <script src="gr-app.js"></script>
+  <script src="gr-staff.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var App = window.GRApp, S = window.GRStaff, D = App.data, esc = App.esc, inr = App.inr;
+      var session = App.requireSession('staff', 'accountApprove');
+      if (!session) return;
+      App.shell({ type: 'staff', active: 'accountApprovals' });
+      var $ = function (id) { return document.getElementById(id); };
+      var apModal = new bootstrap.Modal($('approveModal'));
+      var approving = null;
+
+      // Ward filter: starts on the ATP's mapped ward, but every ward can be chosen (ATPs are transferred often).
+      var ulbCode = App.staffScope(session) || App.defaultUlb();
+      var mapped = App.mappedWard(session);
+      $('fWard').innerHTML = '<option value="">All wards</option>' + App.wardsOf(ulbCode, true).map(function (w) {
+        return '<option value="' + w.code + '">' + esc(w.code + ' – ' + w.name) + (w.code === mapped ? ' (your mapped ward)' : '') + '</option>';
+      }).join('');
+      $('fWard').value = mapped || '';
+      $('wardNote').innerHTML = mapped
+        ? '<i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Your mapped ward is <strong>' + esc(App.wardName(ulbCode, mapped)) + '</strong>. You can approve accounts in any ward &ndash; choose <em>All wards</em> to see them.'
+        : '<i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Showing every ward.';
+      $('fWard').addEventListener('change', render);
+
+      function siteLine(s) { return esc(s.locality) + ' &bull; ' + esc(s.address) + (s.plotNo ? ' &bull; Plot ' + esc(s.plotNo) : ''); }
+      function areaLine(s) {
+        var ob = s.opening;
+        return App.sqft(App.totalArea(s)) + '<div class="small text-muted">Paid up to FY ' + esc(ob.paidUpToFy) + (ob.principal || ob.surcharge ? ' &bull; arrears ' + inr(ob.principal + ob.surcharge) : '') + '</div>';
+      }
+
+      function render() {
+        var ward = $('fWard').value;
+        var list = App.pendingAccounts(session).filter(function (s) { return !ward || s.ward === ward; })
+          .sort(function (a, b) { return String((a.review || {}).submittedAt).localeCompare(String((b.review || {}).submittedAt)); });
+        var all = App.pendingAccounts(session).length;
+        $('waitTitle').textContent = 'Waiting for approval (' + list.length + (ward && all !== list.length ? ' of ' + all + ' in all wards' : '') + ')';
+        var rows = list.map(function (s) {
+          var rv = s.review || {};
+          var act = '<div class="d-inline-flex align-items-center gap-1 text-nowrap"><button type="button" class="btn btn-sm btn-success" data-approve="' + esc(s.grId) + '">Approve</button>' +
+            '<a class="btn btn-sm btn-outline-primary" href="account-form.html?gr=' + encodeURIComponent(s.grId) + '">Correct</a></div>';
+          var id = '<a class="gr-gr-id small" href="ledger.html?gr=' + encodeURIComponent(s.grId) + '">' + esc(s.grId) + '</a><div class="small text-muted">' + esc(App.wardName(s.ulb, s.ward)) + (s.ward === mapped ? ' ' + App.pill('info', 'Your ward') : '') + '</div>';
+          var fwd = esc(rv.submittedBy || '') + '<div class="text-muted">' + esc(rv.submittedAt || '') + '</div>';
+          return {
+            row: '<tr><td>' + id + '</td><td><div class="fw-semibold small">' + esc(App.ownersFull(s)) + '</div><div class="small text-muted">' + siteLine(s) + '</div></td><td class="small">' + areaLine(s) + '</td><td class="small">' + fwd + '</td><td class="text-end text-nowrap">' + act + '</td></tr>',
+            card: '<div class="gov-mobile-app-card"><div class="d-flex justify-content-between align-items-start gap-2 mb-1"><a class="gr-gr-id small" href="ledger.html?gr=' + encodeURIComponent(s.grId) + '">' + esc(s.grId) + '</a>' + App.pill('pending', 'Pending') + '</div>' +
+              '<div class="small fw-semibold">' + esc(App.ownersFull(s)) + '</div><div class="small text-muted">' + esc(App.wardName(s.ulb, s.ward)) + ' &bull; ' + siteLine(s) + '</div><div class="small mt-1">' + areaLine(s) + '</div>' +
+              '<div class="small text-muted mt-1">Forwarded by ' + esc(rv.submittedBy || '') + ', ' + esc(rv.submittedAt || '') + '</div><div class="d-flex justify-content-end mt-2">' + act + '</div></div>'
+          };
+        });
+        var empty = ward ? 'No accounts waiting in this ward. Choose All wards to see the rest.' : 'No accounts waiting for approval.';
+        $('qBody').innerHTML = rows.map(function (r) { return r.row; }).join('') || '<tr><td colspan="5" class="text-center text-muted py-4">' + empty + '</td></tr>';
+        $('qCards').innerHTML = rows.map(function (r) { return r.card; }).join('') || '<p class="text-center text-muted small mb-0">' + empty + '</p>';
+
+        var done = D.sites.filter(function (s) { return s.review && s.review.approvedBy && App.inScope(s, session) && (!ward || s.ward === ward); })
+          .sort(function (a, b) { return String(b.review.approvedAt).localeCompare(String(a.review.approvedAt)); }).slice(0, 10);
+        var dRows = done.map(function (s) {
+          var rv = s.review, corr = rv.corrected ? esc(rv.corrected.join(', ')) : '<span class="text-muted">No</span>';
+          return {
+            row: '<tr><td><a class="gr-gr-id small" href="ledger.html?gr=' + encodeURIComponent(s.grId) + '">' + esc(s.grId) + '</a></td><td class="small">' + esc(App.ownersText(s)) + '</td><td class="small">' + esc(rv.approvedBy) + '<div class="text-muted">' + esc(rv.approvedAt) + '</div></td><td class="small">' + corr + '</td></tr>',
+            card: '<div class="gov-mobile-app-card"><div class="d-flex justify-content-between align-items-start gap-2 mb-1"><a class="gr-gr-id small" href="ledger.html?gr=' + encodeURIComponent(s.grId) + '">' + esc(s.grId) + '</a>' + App.pill('paid', 'Approved') + '</div><div class="small">' + esc(App.ownersText(s)) + '</div><div class="small text-muted">' + esc(rv.approvedBy) + ', ' + esc(rv.approvedAt) + (rv.corrected ? ' &bull; corrected: ' + esc(rv.corrected.join(', ')) : '') + '</div></div>'
+          };
+        });
+        var dEmpty = 'Nothing approved yet in this demo.';
+        $('dBody').innerHTML = dRows.map(function (r) { return r.row; }).join('') || '<tr><td colspan="4" class="text-center text-muted py-4">' + dEmpty + '</td></tr>';
+        $('dCards').innerHTML = dRows.map(function (r) { return r.card; }).join('') || '<p class="text-center text-muted small mb-0">' + dEmpty + '</p>';
+
+        document.querySelectorAll('[data-approve]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            approving = App.site(b.getAttribute('data-approve'));
+            $('apSummary').innerHTML = '<div class="gr-gr-id">' + esc(approving.grId) + '</div><div class="fw-semibold">' + esc(App.ownersFull(approving)) + '</div><div class="text-muted">' + esc(App.wardName(approving.ulb, approving.ward)) + ' &bull; ' + siteLine(approving) + '</div><div class="mt-1">' + areaLine(approving) + '</div>';
+            $('apComment').value = '';
+            App.fieldError($('apComment'), '');
+            apModal.show();
+          });
+        });
+      }
+
+      $('approveForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var c = $('apComment');
+        if (!App.fieldError(c, c.value.trim() ? '' : 'Remarks are required.')) { c.focus(); return; }
+        S.approveAccount(approving, session, c.value.trim(), null);
+        apModal.hide();
+        App.toast('Account ' + approving.grId + ' approved. It is now live for the allottee.');
+        render();
+      });
+
+      if (App.qs('done')) App.toast('Account ' + App.qs('done') + ' corrected and approved. It is now live for the allottee.');
+      render();
+    })();
+  </script>
+</body>
+</html>

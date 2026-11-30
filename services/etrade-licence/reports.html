@@ -47,7 +47,7 @@
       if (!isAudit) {
         $('pageTitle').textContent = 'Reports';
         $('pageSubtitle').innerHTML = esc(App.circle(u.circle).name) + ' &bull; position as on ' + App.fmtDate(D.demoToday) + ' (demo data).';
-        // Collections ledger: one row per verified Bank Receipt (new licence, renewal, change).
+        // Collections ledger: one row per confirmed payment – online or verified Bank Receipt (new licence, renewal, change).
         var pays = (D.payments || []).slice().sort(function (x, y) { return x.on < y.on ? -1 : 1; });
         var fyNow = F.fyLabel(D.demoToday);
         var fys = pays.map(function (x) { return F.fyLabel(x.on); }).concat([fyNow]).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).sort();
@@ -60,13 +60,13 @@
           kpi('bi-folder2-open', 'primary', apps.length, 'Applications', 'Submitted online') +
           kpi('bi-hourglass-split', 'warning', apps.filter(F.isOpen).length, 'In process', 'Not yet issued') +
           kpi('bi-patch-check', 'success', lics.filter(function (l) { return F.licenceState(l) === 'Active'; }).length, 'Active licences', 'Valid to 31 March') +
-          kpi('bi-currency-rupee', 'info', inr(revFy), 'Revenue FY ' + fyNow, 'BR verified') + '</div>';
+          kpi('bi-currency-rupee', 'info', inr(revFy), 'Revenue FY ' + fyNow, 'Online and bank (BR)') + '</div>';
 
         // ---------- Period report: month / quarter / financial year ----------
         html += '<form class="card border-0 shadow-xs mb-3" id="pForm" aria-label="Choose the period"><div class="card-body"><div class="row g-2 align-items-end">' +
           '<div class="col-6 col-md-3"><label for="pBy" class="form-label small fw-semibold">Show by</label><select id="pBy" class="form-select form-select-sm"><option value="month">Month</option><option value="quarter">Quarter</option><option value="fy">Financial year</option></select></div>' +
           '<div class="col-6 col-md-3"><label for="pFy" class="form-label small fw-semibold">Financial year</label><select id="pFy" class="form-select form-select-sm">' + fys.map(function (f) { return '<option' + (f === fyNow ? ' selected' : '') + '>' + f + '</option>'; }).join('') + '</select></div>' +
-          '<div class="col-md-6 small text-muted">New licences, renewals and changes are counted when the Bank Receipt is verified and the licence is issued. Revenue is the amount collected after any exemptions.</div>' +
+          '<div class="col-md-6 small text-muted">New licences, renewals and changes are counted when the payment is confirmed (online, or Bank Receipt verified) and the licence is issued. Revenue is the amount collected after any exemptions.</div>' +
           '</div></div></form><div id="pRoot"></div>';
         var MON = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
         // Buckets for the chosen view: [{ key, label, rows }]

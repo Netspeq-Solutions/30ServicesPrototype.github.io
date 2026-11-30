@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <meta name="description" content="Department dashboard - Online Ground Rent Payment System, Urban Development Department, Government of Sikkim.">
-  <title>Department Dashboard | Online Ground Rent Payment System | Government of Sikkim</title>
+  <meta name="description" content="Department dashboard - e-Ground Rent Payment, Urban Development Department, Government of Sikkim.">
+  <title>Department Dashboard | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
@@ -95,7 +95,7 @@
         var n = ageOf(list, fn);
         return n ? '<span class="' + (n >= 7 ? 'text-danger fw-semibold' : 'text-warning-emphasis') + '">Oldest waiting ' + days(n) + '</span>' : 'Received today';
       }
-      function unverified(sites) { return sites.filter(function (s) { return s.status !== 'Closed' && (!s.dataVerified || s.status === 'Draft'); }); }
+      function unverified(sites) { return sites.filter(function (s) { return s.status !== 'Closed' && !App.isPending(s) && (!s.dataVerified || s.status === 'Draft'); }); }
       function tableCard(id, title, subtitle, cols, rows, cards, emptyText, footer) {
         var empty = '<tr><td colspan="' + cols.length + '" class="text-center text-muted py-4">' + emptyText + '</td></tr>';
         return '<div class="card border-0 shadow-xs mb-4" id="' + id + '"><div class="card-header bg-white"><h2 class="h6 fw-bold mb-0">' + title + '</h2>' + (subtitle ? '<div class="small text-muted">' + subtitle + '</div>' : '') + '</div>' +
@@ -111,10 +111,15 @@
 
       var kpis = '', content = '', actions = '';
 
-      // ================= Supervisor & Dept. Admin (S1) =================
+      // ================= Operator, ATP & Dept. Admin (S1) =================
       if (scopeUlb) {
-        document.getElementById('pageSubtitle').textContent = 'Your work first: bank payments to approve and accounts to verify, then what is waiting on citizens.';
-        actions = '<a class="btn btn-sm btn-primary" href="payment-desk.html"><i class="bi bi-patch-check me-1" aria-hidden="true"></i>Approve Bank Payments</a>' +
+        var isAtp = App.can('accountApprove'), mapped = App.mappedWard(session);
+        var newAccounts = App.pendingAccounts(session);
+        document.getElementById('pageSubtitle').textContent = isAtp
+          ? 'Your work first: new accounts forwarded by Operators and bank payments to verify. Your mapped ward is ' + App.wardName(scopeUlb.code, mapped) + ', but you can act on every ward.'
+          : 'Your work first: bank payments to approve and accounts to verify, then what is waiting on citizens.';
+        actions = (isAtp ? '<a class="btn btn-sm btn-primary" href="account-approvals.html"><i class="bi bi-person-check me-1" aria-hidden="true"></i>New Accounts to Approve</a>' : '') +
+          '<a class="btn btn-sm ' + (isAtp ? 'btn-outline-primary' : 'btn-primary') + '" href="payment-desk.html"><i class="bi bi-patch-check me-1" aria-hidden="true"></i>Approve Bank Payments</a>' +
           (App.can('payments') ? '<a class="btn btn-sm btn-outline-primary" href="accounts.html?intent=challan"><i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Generate Challan</a>' : '') +
           '<a class="btn btn-sm btn-outline-primary" href="accounts.html"><i class="bi bi-search me-1" aria-hidden="true"></i>Account Search</a>';
         var toApprove = pendingChallans.filter(function (c) { return c.status === 'BR Recorded'; }).sort(function (a, b) { return P.daysWaiting(b) - P.daysWaiting(a); });
@@ -124,10 +129,16 @@
         var overdue = 0, overdueSum = 0;
         scopedSites.forEach(function (s) { if (s.status === 'Closed') return; var d = App.dues(s); if (!d.blocked && d.hasOverdue) { overdue++; overdueSum += d.totalPayable; } });
         // 1–2: your action; 3–4: pending with others / overview.
+        if (isAtp) {
+          var inWard = newAccounts.filter(function (s) { return s.ward === mapped; }).length;
+          kpis += kpi('bi-person-check', 'primary', newAccounts.length, 'New accounts to approve', newAccounts.length ? inWard + ' in your mapped ward &bull; ' + waitSub(newAccounts, function (s) { return daysSince(((s.review || {}).submittedAt || today).slice(0, 10)); }, '') : 'Nothing forwarded by Operators', 'account-approvals.html', 'Your action');
+        }
         kpis += kpi('bi-patch-check', 'warning', toApprove.length, 'Bank payments to approve', waitSub(toApprove, P.daysWaiting, 'Nothing waiting'), 'payment-desk.html', 'Your action');
-        if (changes.length) kpis += kpi('bi-check2-square', 'primary', changes.length, 'Changes to approve', waitSub(changes, function (x) { return daysSince(x.submittedAt.slice(0, 10)); }, ''), 'approvals.html', 'Your action');
-        else kpis += kpi('bi-clipboard-check', 'primary', toVerify.length, 'Accounts to verify', toVerify.length ? 'Not yet checked against the register' : 'All checked against the register', 'accounts.html?status=unverified', 'Your action');
-        kpis += kpi('bi-hourglass-split', 'info', awaitingBr.length, 'Challans awaiting BR upload', awaitingBr.length ? 'With citizens &bull; oldest issued ' + days(ageOf(awaitingBr, function (c) { return daysSince(c.generatedOn); })) + ' ago' : 'With citizens', 'payment-desk.html', 'Pending');
+        // The ATP's own two queues take the first two cards; others see changes / accounts to verify.
+        if (!isAtp && changes.length) kpis += kpi('bi-check2-square', 'primary', changes.length, 'Changes to approve', waitSub(changes, function (x) { return daysSince(x.submittedAt.slice(0, 10)); }, ''), 'approvals.html', 'Your action');
+        else if (!isAtp) kpis += kpi('bi-clipboard-check', 'primary', toVerify.length, 'Accounts to verify', toVerify.length ? 'Not yet checked against the register' : 'All checked against the register', 'accounts.html?status=unverified', 'Your action');
+        if (!isAtp && newAccounts.length) kpis += kpi('bi-person-check', 'info', newAccounts.length, 'Accounts with ATP', 'Forwarded new accounts waiting for approval', 'accounts.html?status=pending', 'Pending');
+        else kpis += kpi('bi-hourglass-split', 'info', awaitingBr.length, 'Challans awaiting BR upload', awaitingBr.length ? 'With citizens &bull; oldest issued ' + days(ageOf(awaitingBr, function (c) { return daysSince(c.generatedOn); })) + ' ago' : 'With citizens', 'payment-desk.html', 'Pending');
         kpis += kpi('bi-exclamation-triangle', 'danger', overdue, 'Accounts in arrears', inr(overdueSum) + ' outstanding', 'accounts.html?status=due', 'Pending');
 
         var ch = toApprove.map(function (c) {
@@ -137,6 +148,18 @@
           return { row: '<tr><td class="font-monospace fw-bold small">' + esc(c.challanNo) + '</td><td><div class="gr-gr-id small">' + esc(c.grId) + '</div><div class="small text-muted text-truncate" style="max-width:240px;">' + esc(owner(c.grId)) + '</div></td><td class="small font-monospace">' + esc(c.brNo) + '<div class="text-muted">' + App.fmtDate(c.brDate) + ' &bull; ' + inr(c.brAmount || c.amount) + '</div></td><td>' + wp + '</td><td class="text-end text-nowrap">' + a + '</td></tr>',
             card: mobileCard('<span class="font-monospace fw-bold small">' + esc(c.challanNo) + '</span>', wp, '<div class="gr-gr-id small">' + esc(c.grId) + '</div><div class="small text-muted">BR ' + esc(c.brNo) + ' &bull; ' + App.fmtDate(c.brDate) + ' &bull; ' + inr(c.brAmount || c.amount) + '</div>', a) };
         });
+        if (isAtp) {
+          var na = newAccounts.slice().sort(function (a, b) { return String((a.review || {}).submittedAt).localeCompare(String((b.review || {}).submittedAt)); }).map(function (s) {
+            var rv = s.review || {};
+            var a = '<a class="btn btn-sm btn-primary" href="ledger.html?gr=' + encodeURIComponent(s.grId) + '"><i class="bi bi-eye me-1" aria-hidden="true"></i>Review</a>';
+            var wp = s.ward === mapped ? App.pill('info', 'Your ward') : '<span class="small text-muted">' + esc(App.wardName(s.ulb, s.ward)) + '</span>';
+            return { row: '<tr><td class="gr-gr-id small">' + esc(s.grId) + '</td><td class="small fw-semibold">' + esc(App.ownersText(s)) + '<div class="text-muted fw-normal">' + esc(s.locality) + '</div></td><td>' + wp + '</td><td class="small">' + esc(rv.submittedBy || '') + '<div class="text-muted">' + esc(rv.submittedAt || '') + '</div></td><td class="text-end text-nowrap">' + a + '</td></tr>',
+              card: mobileCard('<span class="gr-gr-id small">' + esc(s.grId) + '</span>', wp, '<div class="small fw-semibold">' + esc(App.ownersText(s)) + '</div><div class="small text-muted">' + esc(s.locality) + ' &bull; forwarded by ' + esc(rv.submittedBy || '') + '</div>', a) };
+          });
+          content += tableCard('q-accounts', 'New accounts to approve', 'All wards, oldest first. Approve as entered or correct and approve.',
+            [{ t: 'GR ID', w: '20%' }, { t: 'Allottee &amp; Locality', w: '30%' }, { t: 'Ward', w: '16%' }, { t: 'Forwarded', w: '18%' }, { t: 'Action', end: true, w: '16%' }], join(na, 'row'), join(na, 'card'), 'Nothing forwarded by Operators.',
+            na.length ? '<div class="card-footer bg-white text-end"><a class="small fw-semibold" href="account-approvals.html">Open approval list &rarr;</a></div>' : '');
+        }
         content += tableCard('q-challans', 'Bank payments to approve', 'Oldest first. Open a payment to see the allottee\'s details and the uploaded BR.',
           [{ t: 'Challan No.', w: '18%' }, { t: 'GR ID &amp; Allottee', w: '28%' }, { t: 'BR No., Date &amp; Amount', w: '24%' }, { t: 'Waiting', w: '14%' }, { t: 'Action', end: true, w: '16%' }], join(ch, 'row'), join(ch, 'card'), 'Nothing to approve.');
 

@@ -49,7 +49,7 @@
       var next = '';
       if (a.status === ST.DRAFT) next = '<a class="btn btn-sm btn-primary" href="apply.html?app=' + encodeURIComponent(a.appId) + '"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Continue Application</a>';
       if (a.status === ST.RETURNED) next = '<a class="btn btn-sm btn-warning" href="apply.html?app=' + encodeURIComponent(a.appId) + '"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Correct &amp; Resubmit</a>';
-      if (a.status === ST.PAYMENT || a.status === ST.BR_INVALID) next = '<a class="btn btn-sm btn-primary" href="upload-br.html?app=' + encodeURIComponent(a.appId) + '"><i class="bi bi-receipt me-1" aria-hidden="true"></i>' + (F.challanValid(a) ? 'Pay &amp; Upload Bank Receipt' : 'Generate Challan &amp; Pay') + '</a>';
+      if (a.status === ST.PAYMENT || a.status === ST.BR_INVALID) next = '<a class="btn btn-sm btn-primary" href="upload-br.html?app=' + encodeURIComponent(a.appId) + '"><i class="bi bi-receipt me-1" aria-hidden="true"></i>' + (F.challanValid(a) ? 'Pay Online or Upload Bank Receipt' : 'Pay Fee') + '</a>';
       if (a.status === ST.ISSUED) next = '<a class="btn btn-sm btn-success" href="licence.html?no=' + encodeURIComponent(a.licenceNo) + '"><i class="bi bi-download me-1" aria-hidden="true"></i>Download Licence</a>';
 
       var renewal = a.kind === 'Renewal';
@@ -66,7 +66,8 @@
         'With Special Secretary': 'With the Special Secretary for approval.',
         'Returned to Special Secretary': 'Sent back to the Special Secretary for review.',
         'With Issuing Authority': 'With the Issuing Authority (CCS / Secretary) for final approval.',
-        'Approved – Payment Pending': 'Approved. Generate the challan, pay it at the bank and upload the Bank Receipt' + (F.needsOriginals(a) && !a.originalsVerified ? '. Bring the BR and your original documents to the department' : '') + '.',
+        'Approved – Payment Pending': 'Approved. Pay the fee online, or generate the challan, pay it at the bank and upload the Bank Receipt' + (F.needsOriginals(a) && !a.originalsVerified ? '. Then bring your original documents to the department' : '') + '.',
+        'Paid Online': 'Fee paid online. Bring your original documents to the department; the Inspector / BO generates the licence once they are seen.',
         'BR Uploaded': 'Bank Receipt uploaded. The Inspector / BO will verify it' + (F.needsOriginals(a) && !a.originalsVerified ? ' and your original documents. Bring the BR and originals to the department.' : '.'),
         'BR Invalid': 'The Bank Receipt was not accepted. See the remarks and upload a valid one.',
         'Licence Issued': 'Licence ' + esc(a.licenceNo || '') + (renewal ? ' is renewed and' : '') + ' is ready to download.'
@@ -85,7 +86,7 @@
         '</div><div class="col-xl-5">' +
           V.card('Summary', V.summary(a)) +
           V.card('Fee', V.fee(a, { applicant: true })) +
-          (a.br || a.brHistory.length ? V.card('Bank Receipt', V.br(a)) : '') +
+          (a.br || a.brHistory.length ? V.card(a.br && a.br.mode === 'Online' ? 'Payment' : 'Bank Receipt', V.br(a)) : '') +
           V.card('Application history', V.history(a, { applicant: true }), 'Every action with user, role, date-time and remarks') +
         '</div></div>';
     })();

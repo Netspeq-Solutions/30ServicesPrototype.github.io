@@ -72,7 +72,7 @@
         var rule = D.config.renewalFine;
         $('feeRoot').innerHTML =
           '<div class="alert alert-light border small"><i class="bi bi-info-circle me-1 text-primary" aria-hidden="true"></i><strong>How the fee is set:</strong> for a new licence the Inspector enters the licence fee, garbage fee and any late fee, backlog fee, penalties or other charges in the inspection report (as per the UDD notification for the activity); the BO can revise it, and it is fixed on final approval. ' +
-            'At renewal the applicant only submits the request; the Inspector works out the fee starting from the renewal amount below and the late fee rule, and the BO approves it. After approval the Inspector or BO may exempt the late fee, backlog fee, penalties or other charges. The applicant then generates the challan and pays.</div>' +
+            'At renewal the applicant only submits the request; the Inspector works out the fee starting from the renewal amount below and the late fee rule, and the BO approves it. After approval the Inspector or BO may exempt the late fee, backlog fee, penalties or other charges. The applicant then pays online or by challan.</div>' +
           App.tableCard('t-amounts', 'Renewal amount by licence', 'First amount assessed by the Inspector, and the amount charged at the next renewal (renewal fee + garbage fee).',
             [{ t: 'Licence', w: '20%' }, { t: 'Licensee & activity', w: '30%' }, { t: 'First assessed (fee + garbage)', end: true, w: '18%' }, { t: 'Next renewal (fee + garbage)', end: true, w: '20%' }, { t: canEdit ? 'Action' : '', end: true, w: '12%' }], col(rows, 'row'), col(rows, 'card'), 'No licences yet.') +
           renewalCard() +

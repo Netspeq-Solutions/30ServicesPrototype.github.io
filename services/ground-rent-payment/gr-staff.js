@@ -1,8 +1,9 @@
 /* ==========================================================================
-   Online Ground Rent Payment System – staff-side change engine (Stage 04)
+   e-Ground Rent Payment – staff-side change engine (Stage 04)
    Every change carries a comment (and a file where the rules require one)
    and is written to the append-only audit log. When maker–checker is on,
-   Supervisor transfers and structure changes wait in the approval queue.
+   Operator / ATP transfers and structure changes wait in the approval queue.
+   New accounts created by an Operator wait for an ATP (approveAccount).
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -120,12 +121,24 @@
     return 'saved';
   }
 
+  // ATP approval of a new account forwarded by an Operator: the account goes live, counts as
+  // verified against the register and the allottee is told by SMS. corrected: list of changed fields.
+  function approveAccount(site, session, remark, corrected) {
+    var who = D().staffRoles[session.role].user;
+    site.status = 'Active';
+    site.dataVerified = true; site.verifiedBy = who; site.verifiedOn = D().demoToday;
+    site.review = Object.assign(site.review || {}, { approvedBy: who, approvedAt: App.stamp(), remark: remark, corrected: corrected && corrected.length ? corrected : null });
+    App.audit({ grId: site.grId, entity: 'SiteAccount', action: 'Account approved by ATP' + (corrected && corrected.length ? ' after correction (' + corrected.join(', ') + ')' : '') + ' · status Pending Approval → Active', reason: remark });
+    App.siteMobiles(site).forEach(function (m) { App.notify(m, 'Your ground rent account is online', 'Your site is now ' + site.grId + '. Use it to pay ground rent online.', site.grId); });
+    App.save();
+  }
+
   function describe(type, p) {
     return { structureAdd: 'Add structure ' + (p.structure ? p.structure.areaSqft + ' sq ft' : ''), structureEnd: 'End structure', structureCorrect: 'Correct area to ' + p.areaSqft + ' sq ft', transfer: 'Transfer to ' + (p.newOwners || []).map(function (o) { return o.name; }).join(' & ') }[type] || type;
   }
 
   global.GRStaff = {
     fyOptions: fyOptions, registerFyOptions: registerFyOptions, defaultFromFy: defaultFromFy, rentForFy: rentForFy, currentFy: currentFy, firstOpenFy: firstOpenFy,
-    ensureOwnershipHistory: ensureOwnershipHistory, applyChange: applyChange, submitChange: submitChange, describe: describe, clone: clone
+    ensureOwnershipHistory: ensureOwnershipHistory, applyChange: applyChange, approveAccount: approveAccount, submitChange: submitChange, describe: describe, clone: clone
   };
 })(window);

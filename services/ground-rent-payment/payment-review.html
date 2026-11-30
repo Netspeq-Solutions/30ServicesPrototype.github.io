@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Review Bank Payment | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Review Bank Payment | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -61,7 +61,7 @@
         root.innerHTML = '<div class="alert alert-warning">Payment not found, or outside your ULB.</div><a class="btn btn-sm btn-outline-secondary" href="payment-desk.html">Approve Bank Payments</a>';
         return;
       }
-      document.title = c.challanNo + ' | Review Payment | Online Ground Rent Payment System';
+      document.title = c.challanNo + ' | Review Payment | e-Ground Rent Payment';
       var rejectModal = new bootstrap.Modal($('rejectModal'));
       $('rejectReason').innerHTML = '<option value="">Select a reason</option>' + P.RETURN_REASONS.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('');
 
