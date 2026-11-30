@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HQ Approver Dashboard – Tourism Permission | Government of Sikkim</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../../shared/css/themes.css" rel="stylesheet">
+  <link href="../../shared/css/components.css" rel="stylesheet">
+  <link href="../../shared/css/responsive.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; }
+    .officer-sidebar { width: 260px; background: #fff; border-right: 1px solid #e2e8f0; min-height: calc(100vh - 110px); }
+    .officer-nav-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.75rem; border-radius: 6px; color: #334155; text-decoration: none; font-size: 0.84rem; font-weight: 500; }
+    .officer-nav-link:hover { background: #f1f5f9; color: #0f172a; }
+    .officer-nav-link.active { background: #e8f5e9; color: #094738; font-weight: 700; border-left: 3px solid #094738; }
+    .officer-nav-link .badge { margin-left: auto; font-size: 0.72rem; border-radius: 10rem; }
+  </style>
+</head>
+<body data-theme="royal-navy" class="d-flex flex-column min-vh-100 bg-light">
+  <a class="gov-skip-link" href="#main-hq-approver-content">Skip to Main Content</a>
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <aside class="gov-scenario-bar" style="background: #0f172a; color: #f8fafc; font-size: 0.8125rem; padding: 0.4rem 0;">
+    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span class="badge bg-success text-white fw-bold px-2 py-1"><i class="bi bi-patch-check-fill me-1"></i> HQ APPROVER WORKSPACE</span>
+        <span class="text-white-50">Final Decision Authority &bull; Drone &amp; Expedition Permissions</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="resetPrototypeData()" style="font-size: 0.75rem;"><i class="bi bi-arrow-counterclockwise me-1"></i> Reset Seed</button>
+        <a href="role-select.html" class="btn btn-sm btn-outline-warning py-0 px-2 fw-semibold" style="font-size: 0.75rem;"><i class="bi bi-people-fill me-1"></i> Switch Role</a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="gov-header py-2 bg-white border-bottom shadow-xs">
+    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Government of Sikkim" style="height: 48px; width: auto;">
+        <div>
+          <span class="d-block text-uppercase fw-bold text-muted small" style="font-size: 0.72rem;">Government of Sikkim</span>
+          <div class="fw-bold fs-6 text-dark">Tourism &amp; Civil Aviation Department (HQ Approver)</div>
+          <span class="small text-muted" style="font-size: 0.75rem;">Final Sanction &amp; Approval Certificate Issuance Desk</span>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-sm btn-outline-success position-relative" onclick="toggleApproverNotifsDrawer()" title="Notification Centre">
+          <i class="bi bi-bell-fill"></i>
+          <span class="badge bg-danger rounded-pill ms-1" id="hqApproverNotifCountBadge">0</span>
+        </button>
+        <div class="text-end d-none d-sm-block">
+          <div class="fw-bold text-dark small">Karma Sonam Bhutia</div>
+          <div class="text-muted" style="font-size: 0.75rem;">HQ Approver (Director, Tourism)</div>
+        </div>
+        <a href="role-select.html" class="btn btn-sm btn-outline-danger"><i class="bi bi-box-arrow-right me-1"></i>Switch Role</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="d-flex flex-column flex-lg-row flex-grow-1 w-100">
+    <aside class="officer-sidebar px-2 py-3 d-none d-lg-block flex-shrink-0">
+      <div class="text-uppercase fw-bold text-muted small mb-2 px-2" style="font-size: 0.7rem;">HQ Approver Queues</div>
+      <nav class="nav flex-column gap-1 mb-3">
+        <a href="#pending" class="officer-nav-link active" id="navAppTab-pending" onclick="switchApproverTab('pending', event)">
+          <i class="bi bi-patch-check text-primary"></i><span>Awaiting Final Approval</span>
+          <span class="badge bg-primary" id="appBadgePending">0</span>
+        </a>
+        <a href="#approved" class="officer-nav-link" id="navAppTab-approved" onclick="switchApproverTab('approved', event)">
+          <i class="bi bi-check-circle-fill text-success"></i><span>Certificate Issued</span>
+          <span class="badge bg-success" id="appBadgeApproved">0</span>
+        </a>
+        <a href="#rejected" class="officer-nav-link" id="navAppTab-rejected" onclick="switchApproverTab('rejected', event)">
+          <i class="bi bi-x-circle-fill text-danger"></i><span>Rejected</span>
+          <span class="badge bg-danger" id="appBadgeRejected">0</span>
+        </a>
+        <a href="#all" class="officer-nav-link" id="navAppTab-all" onclick="switchApproverTab('all', event)">
+          <i class="bi bi-folder2-open text-secondary"></i><span>All Approver Records</span>
+          <span class="badge bg-secondary" id="appBadgeAll">0</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main id="main-hq-approver-content" class="flex-grow-1 p-3 p-lg-4 bg-light min-w-0">
+      <div id="hqApproverLiveNotificationBanner" class="alert alert-success border border-success shadow-xs mb-3 d-none" style="background: #f0fdf4;">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-3">
+            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;"><i class="bi bi-bell-fill"></i></div>
+            <div>
+              <strong id="hqApproverNotifBannerTitle" class="text-success-emphasis small d-block">Action Required</strong>
+              <span id="hqApproverNotifBannerMsg" class="text-dark small"></span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <a id="hqApproverNotifBannerBtn" href="#" class="btn btn-sm btn-success fw-semibold px-3">Review &amp; Decide</a>
+            <button type="button" class="btn-close btn-sm" aria-label="Dismiss" onclick="dismissLatestApproverNotif()"></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="hqApproverNotificationsDrawer" class="card border shadow-sm mb-3 d-none">
+        <div class="card-header bg-white py-2 d-flex justify-content-between align-items-center">
+          <strong class="small text-dark"><i class="bi bi-bell-fill text-success me-1"></i> HQ Approver Notification Centre</strong>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="markAllApproverNotifsRead()">Mark All Read</button>
+            <button type="button" class="btn-close btn-sm" onclick="toggleApproverNotifsDrawer(false)"></button>
+          </div>
+        </div>
+        <div class="card-body p-2" id="hqApproverNotificationsListContainer"></div>
+      </div>
+
+      <div class="card border-0 bg-white p-4 shadow-xs mb-3">
+        <h1 class="h5 fw-bold text-dark mb-1">HQ Approver Work Desk</h1>
+        <p class="text-muted small mb-0">Review Drone &amp; Expedition applications forwarded by HQ Reviewer after payment &amp; Approval Sheet upload, and issue final Approval Certificates or reject with mandatory remarks.</p>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3">
+          <div class="gov-kpi-card active" id="kpiApp-pending" onclick="switchApproverTab('pending')">
+            <span class="gov-kpi-count text-primary" id="statAppPending">0</span>
+            <div class="gov-kpi-label text-primary">Awaiting Final Approval</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="gov-kpi-card" id="kpiApp-approved" onclick="switchApproverTab('approved')">
+            <span class="gov-kpi-count text-success" id="statAppApproved">0</span>
+            <div class="gov-kpi-label text-success">Certificate Issued</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="gov-kpi-card" id="kpiApp-rejected" onclick="switchApproverTab('rejected')">
+            <span class="gov-kpi-count text-danger" id="statAppRejected">0</span>
+            <div class="gov-kpi-label text-danger">Rejected</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="gov-kpi-card" id="kpiApp-all" onclick="switchApproverTab('all')">
+            <span class="gov-kpi-count text-dark" id="statAppAll">0</span>
+            <div class="gov-kpi-label text-secondary">Total Records</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm bg-white">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <strong class="small text-dark" id="approverQueueTitle">Awaiting Final HQ Approval Queue</strong>
+          <div class="d-flex gap-2">
+            <input type="text" class="form-control form-control-sm" id="approverSearchInput" placeholder="Search ARN or Applicant..." oninput="renderApproverTable()" style="max-width: 220px;">
+            <select class="form-select form-select-sm" id="approverCatFilter" onchange="renderApproverTable()" style="max-width: 190px;">
+              <option value="all">All HQ Categories</option>
+              <option value="drone">Drone Permission</option>
+              <option value="expedition">Expedition Permission</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Application ID</th>
+                <th>Category &amp; District</th>
+                <th>Applicant &amp; Subject</th>
+                <th>Payment &amp; Approval Sheet</th>
+                <th>Status &amp; Next Action</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody id="approverTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="workflow-engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      let currentTab = 'pending';
+
+      function getHqApproverScopedApps() {
+        return WorkflowEngine.getAllApplications().filter(app => {
+          const isHq = app.requiresHqVerification || WorkflowEngine.isHqApprovalRequired(app.categoryKey || app.category);
+          return isHq && [WorkflowEngine.STAGES.STAGE_10, WorkflowEngine.STAGES.STAGE_12, WorkflowEngine.STAGES.STAGE_13].includes(app.currentStage);
+        });
+      }
+
+      function updateMetrics() {
+        const apps = getHqApproverScopedApps();
+        const pending = apps.filter(a => a.currentStage === WorkflowEngine.STAGES.STAGE_10 && a.assignedRole === 'hq_approver').length;
+        const approved = apps.filter(a => a.currentStage === WorkflowEngine.STAGES.STAGE_12).length;
+        const rejected = apps.filter(a => a.currentStage === WorkflowEngine.STAGES.STAGE_13).length;
+
+        document.getElementById('statAppPending').textContent = pending;
+        document.getElementById('statAppApproved').textContent = approved;
+        document.getElementById('statAppRejected').textContent = rejected;
+        document.getElementById('statAppAll').textContent = apps.length;
+
+        document.getElementById('appBadgePending').textContent = pending;
+        document.getElementById('appBadgeApproved').textContent = approved;
+        document.getElementById('appBadgeRejected').textContent = rejected;
+        document.getElementById('appBadgeAll').textContent = apps.length;
+      }
+
+      function getFilteredApps() {
+        let list = getHqApproverScopedApps();
+        if (currentTab === 'pending') list = list.filter(a => a.currentStage === WorkflowEngine.STAGES.STAGE_10 && a.assignedRole === 'hq_approver');
+        else if (currentTab === 'approved') list = list.filter(a => a.currentStage === WorkflowEngine.STAGES.STAGE_12);
+        else if (currentTab === 'rejected') list = list.filter(a => a.currentStage === WorkflowEngine.STAGES.STAGE_13);
+
+        const q = (document.getElementById('approverSearchInput').value || '').trim().toLowerCase();
+        const cat = document.getElementById('approverCatFilter').value;
+        if (cat !== 'all') list = list.filter(a => WorkflowEngine.normalizeCategoryKey(a.categoryKey || a.category) === cat);
+        if (q) list = list.filter(a => (a.refNo || '').toLowerCase().includes(q) || (a.applicantName || '').toLowerCase().includes(q));
+        return list;
+      }
+
+      window.renderApproverTable = function () {
+        const tbody = document.getElementById('approverTableBody');
+        const list = getFilteredApps();
+        tbody.innerHTML = '';
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No applications in this HQ Approver queue.</td></tr>';
+          return;
+        }
+        list.forEach(app => {
+          const sn = WorkflowEngine.getStatusAndNextAction(app, 'hq_approver');
+          const url = `review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_approver`;
+          const sheetInfo = app.approvalSheet ? `<span class="badge bg-success-subtle text-success border"><i class="bi bi-file-earmark-check me-1"></i>${app.approvalSheet.fileName}</span>` : '<span class="badge bg-danger-subtle text-danger">Missing</span>';
+          const payInfo = app.isPaid ? `<span class="badge bg-success-subtle text-success border me-1">Paid (${app.paymentTxnRef || 'Verified'})</span>` : '<span class="badge bg-warning text-dark">Unpaid</span>';
+          const btn = app.currentStage === WorkflowEngine.STAGES.STAGE_10
+            ? `<a href="${url}" class="btn btn-sm btn-success fw-bold"><i class="bi bi-patch-check-fill me-1"></i>Review &amp; Decide</a>`
+            : `<a href="${url}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye me-1"></i>View</a>`;
+
+          tbody.innerHTML += `
+            <tr>
+              <td><a href="${url}" class="fw-bold font-monospace text-primary text-decoration-none">${app.refNo}</a></td>
+              <td><span class="badge bg-light text-dark border">${app.category}</span><div class="text-muted small">${app.district} Circle</div></td>
+              <td><div class="fw-semibold text-dark">${app.applicantName}</div><div class="text-muted small text-truncate" style="max-width:220px;">${app.activityTitle}</div></td>
+              <td><div class="mb-1">${payInfo}</div><div>${sheetInfo}</div></td>
+              <td><span class="badge ${sn.badgeClass}">${sn.statusLabel}</span><div class="text-muted small mt-1"><strong>Next:</strong> ${sn.nextAction}</div></td>
+              <td class="text-end text-nowrap">${btn}</td>
+            </tr>
+          `;
+        });
+      };
+
+      window.switchApproverTab = function (tab, e) {
+        if (e) e.preventDefault();
+        currentTab = tab;
+        document.querySelectorAll('.officer-nav-link').forEach(l => l.classList.remove('active'));
+        document.getElementById('navAppTab-' + tab)?.classList.add('active');
+        document.querySelectorAll('.gov-kpi-card').forEach(c => c.classList.remove('active'));
+        document.getElementById('kpiApp-' + tab)?.classList.add('active');
+        renderApproverTable();
+      };
+
+      function updateApproverNotifs() {
+        const notifs = WorkflowEngine.getNotifications('HQ_APPROVER', 'ALL');
+        const unread = notifs.filter(n => !n.read);
+        document.getElementById('hqApproverNotifCountBadge').textContent = unread.length;
+        const banner = document.getElementById('hqApproverLiveNotificationBanner');
+        if (unread.length > 0) {
+          const top = unread[0];
+          window.__latestApproverNotifId = top.id;
+          document.getElementById('hqApproverNotifBannerTitle').textContent = top.title;
+          document.getElementById('hqApproverNotifBannerMsg').textContent = top.message;
+          const btn = document.getElementById('hqApproverNotifBannerBtn');
+          btn.textContent = top.actionLabel || 'Review & Decide';
+          btn.href = top.targetUrl || `review.html?arn=${encodeURIComponent(top.refNo)}&role=hq_approver`;
+          btn.onclick = () => WorkflowEngine.markNotificationRead(top.id);
+          banner.classList.remove('d-none');
+        } else {
+          window.__latestApproverNotifId = null;
+          banner.classList.add('d-none');
+        }
+        const listEl = document.getElementById('hqApproverNotificationsListContainer');
+        if (listEl) {
+          listEl.innerHTML = notifs.length === 0
+            ? '<div class="text-muted small text-center py-2">No notifications yet.</div>'
+            : notifs.slice(0, 12).map(n => `
+              <div class="d-flex justify-content-between align-items-center gap-2 p-2 border-bottom ${n.read ? 'bg-white' : 'bg-success-subtle bg-opacity-25'}">
+                <div><div class="small fw-semibold text-dark">${n.title}</div><div class="text-muted" style="font-size:0.76rem;">${n.message} &bull; ${n.timestamp}</div></div>
+                <a href="${n.targetUrl || '#'}" class="btn btn-sm btn-outline-success py-0 px-2" onclick="WorkflowEngine.markNotificationRead('${n.id}')">${n.actionLabel || 'Open'}</a>
+              </div>`).join('');
+        }
+      }
+
+      window.dismissLatestApproverNotif = function () {
+        if (window.__latestApproverNotifId) WorkflowEngine.markNotificationRead(window.__latestApproverNotifId);
+        updateApproverNotifs();
+      };
+      window.markAllApproverNotifsRead = function () {
+        WorkflowEngine.markAllNotificationsRead('HQ_APPROVER', 'ALL');
+        updateApproverNotifs();
+      };
+      window.toggleApproverNotifsDrawer = function (force) {
+        const d = document.getElementById('hqApproverNotificationsDrawer');
+        if (!d) return;
+        if (force === false) d.classList.add('d-none');
+        else d.classList.toggle('d-none');
+      };
+      window.resetPrototypeData = function () {
+        if (confirm('Reset prototype data back to default seed state?')) {
+          WorkflowEngine.resetToSeedData();
+          updateMetrics(); renderApproverTable(); updateApproverNotifs();
+        }
+      };
+
+      updateMetrics();
+      renderApproverTable();
+      updateApproverNotifs();
+
+      try {
+        const ch = new BroadcastChannel('tourism_permission_sync_v1');
+        ch.onmessage = function () { updateMetrics(); renderApproverTable(); updateApproverNotifs(); };
+      } catch (e) {}
+      window.addEventListener('storage', function (e) {
+        if (e.key === WorkflowEngine.STORAGE_KEY || e.key === WorkflowEngine.NOTIFICATIONS_KEY) {
+          updateMetrics(); renderApproverTable(); updateApproverNotifs();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

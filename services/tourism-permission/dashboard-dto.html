@@ -237,6 +237,11 @@
           <span>Awaiting Final Approval</span>
           <span class="badge bg-success ms-auto fw-bold" id="dtoBadgeFinalApproval">0</span>
         </a>
+        <a href="#queue-drone-extensions" class="officer-nav-link" id="navTab-extensions" onclick="switchDtoTab('extensions', event)">
+          <i class="bi bi-clock-history text-warning"></i>
+          <span>Drone Extension Requests</span>
+          <span class="badge bg-warning text-dark ms-auto fw-bold" id="dtoBadgeExtensions">0</span>
+        </a>
         <a href="#queue-returned-citizen" class="officer-nav-link" id="navTab-returnedCitizen" onclick="switchDtoTab('returnedCitizen', event)">
           <i class="bi bi-reply-fill text-secondary"></i>
           <span>Returned to Citizen</span>
@@ -661,6 +666,9 @@
           (app.currentStage === WorkflowEngine.STAGES.STAGE_11 && app.assignedRole === 'dto') ||
           (app.extensionRequest && app.extensionRequest.status === 'Pending DTO Decision')
         ).length;
+        const droneExtensions = districtApps.filter(app =>
+          app.extensionRequest && app.extensionRequest.status === 'Pending DTO Decision'
+        ).length;
         const returnedCitizen = districtApps.filter(app =>
           app.status === WorkflowEngine.STATUSES.RETURNED || app.currentStage === WorkflowEngine.STAGES.STAGE_6
         ).length;
@@ -686,6 +694,8 @@
         document.getElementById('dtoBadgeForwarded').textContent = forwardedToHq;
         document.getElementById('dtoBadgeReturnedHq').textContent = returnedByHq;
         document.getElementById('dtoBadgeFinalApproval').textContent = finalApproval;
+        const extBadgeEl = document.getElementById('dtoBadgeExtensions');
+        if (extBadgeEl) extBadgeEl.textContent = droneExtensions;
         document.getElementById('dtoBadgeReturnedCitizen').textContent = returnedCitizen;
         document.getElementById('dtoBadgeApproved').textContent = approved;
         document.getElementById('dtoBadgeRejected').textContent = rejected;
@@ -720,6 +730,8 @@
               (app.currentStage === WorkflowEngine.STAGES.STAGE_11 && app.assignedRole === 'dto') ||
               (app.extensionRequest && app.extensionRequest.status === 'Pending DTO Decision')
             );
+          case 'extensions':
+            return districtApps.filter(app => app.extensionRequest && app.extensionRequest.requested);
           case 'returnedCitizen':
             return districtApps.filter(app => 
               app.status === WorkflowEngine.STATUSES.RETURNED || app.currentStage === WorkflowEngine.STAGES.STAGE_6
@@ -946,6 +958,7 @@
           forwarded: { title: 'Forwarded to Headquarters Queue', sub: 'Applications transmitted to Paryatan Bhawan undergoing state inter-departmental review.' },
           returnedHq: { title: 'Returned by Headquarters Queue (Urgent DTO Action Needed)', sub: 'Applications returned by HQ with policy observations. DTO must review remarks and return to citizen.' },
           finalApproval: { title: 'Awaiting Final DTO Approval Queue (HQ Approval Sheet Attached)', sub: 'State clearances and Approval Sheet attached by HQ. DTO can issue final approved permission letter.' },
+          extensions: { title: 'Drone Permission Extension Requests Queue', sub: 'Review Drone Permission extension requests (max 15 additional days), inspect original Approval Letter, and approve or reject with remarks.' },
           returnedCitizen: { title: 'Returned to Citizen for Correction Queue', sub: 'Applications currently with citizens for document re-upload or clarification.' },
           approved: { title: 'Approved Permissions Repository', sub: 'Sanctioned applications with generated permission letters.' },
           rejected: { title: 'Rejected Applications Repository', sub: 'Applications rejected with recorded statutory grounds.' },

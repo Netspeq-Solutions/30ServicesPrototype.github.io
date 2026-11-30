@@ -434,12 +434,25 @@
         let specHtml = '';
         if (catKey === 'drone') {
           const d = app.droneDetails || {};
-          const extNote = (app.extensionRequest && app.extensionRequest.status === 'Approved')
-            ? `<div class="mt-2 p-2 bg-success-subtle border border-success rounded small text-success-emphasis"><strong>Approved Extension:</strong> +${app.extensionRequest.requestedDays} Days (Valid until ${app.extensionRequest.revisedValidUntil}) &bull; Approved by DTO (${app.extensionRequest.decidedBy})</div>`
-            : '';
+          const versionParam = (new URLSearchParams(window.location.search).get('version') || '').toLowerCase();
+          const hasApprovedExt = Boolean(app.extensionRequest && app.extensionRequest.status === 'Approved');
+          const showOriginalOnly = (versionParam === 'original');
+          const isRevisedView = hasApprovedExt && !showOriginalOnly;
+          const extNote = isRevisedView
+            ? `<div class="mt-2 p-2.5 bg-success-subtle border border-success rounded small text-success-emphasis">
+                <div class="fw-bold text-uppercase mb-1"><i class="bi bi-patch-check-fill me-1"></i>Updated / Revised Permission (Extension Approved)</div>
+                <div><strong>Original Validity:</strong> ${app.originalValidityLabel || '-'} (Approved: ${app.originalApprovalDate || app.approvalDate || '-'})</div>
+                <div><strong>Revised Extended Validity:</strong> ${app.validityLabel || ('Valid until ' + app.extensionRequest.revisedValidUntil)}</div>
+                <div><strong>Extension Approved By:</strong> ${app.extensionApprovedBy || app.extensionRequest.decidedBy || 'District Tourism Officer (DTO)'} (${app.extensionApprovedOffice || (app.district + ' Circle')}) on <strong>${app.extensionApprovalDate || app.extensionRequest.decisionDate || '-'}</strong></div>
+               </div>`
+            : (hasApprovedExt && showOriginalOnly
+                ? `<div class="mt-2 p-2 bg-light border rounded small text-muted"><i class="bi bi-info-circle me-1"></i>Historical Original Approval Letter (Validity later extended on ${app.extensionApprovalDate || app.extensionRequest.decisionDate || '-'}).</div>`
+                : '');
           const applicantOrg = app.organizationName ? `${app.applicantName} (${app.organizationName})` : (app.applicantName || '-');
           const latLng = `${d.latitude || '-'}, ${d.longitude || '-'}`;
-          const approvedPeriodVal = app.validityLabel || d.approvedPeriod || '15 Days from approval';
+          const approvedPeriodVal = showOriginalOnly
+            ? (app.originalValidityLabel || d.approvedPeriod || '15 Days from approval')
+            : (app.validityLabel || d.approvedPeriod || '15 Days from approval');
           specHtml = `
             <h2 class="h6 fw-bold text-dark border-bottom pb-1 mb-2 text-uppercase" style="font-size: 0.775rem; letter-spacing: 0.5px;">DETAILS OF APPROVED DRONE OPERATION</h2>
             <table class="table table-bordered table-sm align-middle mb-3 gov-doc-meta-table">

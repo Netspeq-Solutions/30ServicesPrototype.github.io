@@ -108,7 +108,7 @@
         </span>
         <h2 class="h2 fw-bold text-dark mb-2">Select Your Access Role</h2>
         <p class="text-muted fs-6 mb-3">
-          Select any role below to evaluate the Tourism Permission workflow across Citizen, Tourism Officer (TO), DTO, and HQ Officer desks.
+          Select any role below to evaluate the Tourism Permission workflow across Citizen, Tourism Officer (TO), DTO, HQ Reviewer, and HQ Approver desks.
         </p>
       </div>
 
@@ -169,19 +169,39 @@
           </div>
         </div>
 
-        <!-- 4. HQ OFFICER -->
+        <!-- 4. HQ REVIEWER -->
         <div class="col-lg-3 col-md-6">
           <div class="card h-100 role-selection-card role-card-hq p-3 text-center d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex justify-content-end mb-2">
-                <span class="role-badge bg-primary-subtle text-primary border border-primary-subtle">Role 4 &bull; HQ Officer</span>
+                <span class="role-badge bg-primary-subtle text-primary border border-primary-subtle">Role 4 &bull; HQ Reviewer</span>
               </div>
-              <div class="role-icon-circle mx-auto mb-2" style="width: 52px; height: 52px; font-size: 1.5rem;"><i class="bi bi-shield-check"></i></div>
-              <h3 class="h6 fw-bold text-dark mb-3">HQ Officer</h3>
+              <div class="role-icon-circle mx-auto mb-2" style="width: 52px; height: 52px; font-size: 1.5rem;"><i class="bi bi-clipboard-check"></i></div>
+              <h3 class="h6 fw-bold text-dark mb-2">HQ Reviewer</h3>
+              <p class="text-muted small mb-3" style="font-size: 0.78rem;">Review Drone &amp; Expedition apps, upload Approval Sheet, activate payment, and forward to HQ Approver.</p>
             </div>
             <div>
               <a href="dashboard-hq.html" class="btn btn-sm btn-primary px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 shadow-xs">
-                <span>Continue as HQ Officer</span><i class="bi bi-arrow-right"></i>
+                <span>Continue as HQ Reviewer</span><i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. HQ APPROVER -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card h-100 role-selection-card role-card-hq p-3 text-center d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-end mb-2">
+                <span class="role-badge bg-success-subtle text-success border border-success-subtle">Role 5 &bull; HQ Approver</span>
+              </div>
+              <div class="role-icon-circle mx-auto mb-2" style="width: 52px; height: 52px; font-size: 1.5rem;"><i class="bi bi-patch-check"></i></div>
+              <h3 class="h6 fw-bold text-dark mb-2">HQ Approver</h3>
+              <p class="text-muted small mb-3" style="font-size: 0.78rem;">Final HQ decision authority: review forwarded dossiers &amp; Approval Sheets and issue final Approval Certificate.</p>
+            </div>
+            <div>
+              <a href="dashboard-hq-approver.html" class="btn btn-sm btn-success px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 shadow-xs">
+                <span>Continue as HQ Approver</span><i class="bi bi-arrow-right"></i>
               </a>
             </div>
           </div>

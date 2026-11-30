@@ -170,8 +170,8 @@
           <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Government of Sikkim" class="gov-header-emblem" style="height: 50px; width: auto;">
           <div>
             <span class="gov-header-state d-block text-uppercase fw-bold text-muted small" style="font-size: 0.725rem; letter-spacing: 0.5px;">Government of Sikkim</span>
-            <div class="fw-bold fs-6 text-dark">Tourism &amp; Civil Aviation Department (Headquarters)</div>
-            <span class="small text-muted" style="font-size: 0.75rem;">State Clearances, Inter-Agency e-Office Concurrence &amp; Sanctions Directorate</span>
+            <div class="fw-bold fs-6 text-dark">Tourism &amp; Civil Aviation Department (HQ Reviewer)</div>
+            <span class="small text-muted" style="font-size: 0.75rem;">HQ Reviewer Desk &bull; Drone &amp; Expedition Scrutiny, Approval Sheet &amp; Payment Activation</span>
           </div>
         </div>
         <div class="d-flex align-items-center gap-3">
@@ -303,8 +303,8 @@
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
           <div>
             <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
-              <h2 class="h5 fw-bold text-dark mb-0">State Headquarters Administrator Work Desk</h2>
-              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">State Level Clearances &amp; Sanctions</span>
+              <h2 class="h5 fw-bold text-dark mb-0">HQ Reviewer Work Desk</h2>
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">HQ Reviewer &bull; Drone &amp; Expedition</span>
               <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">All 6 Circles Connected</span>
             </div>
             <p class="text-muted small mb-0">
@@ -583,7 +583,7 @@
       // Jump to review helper
       window.jumpToHqReview = function (arn) {
         if (arn) {
-          window.location.href = `review.html?arn=${encodeURIComponent(arn)}&role=hq`;
+          window.location.href = `review.html?arn=${encodeURIComponent(arn)}&role=hq_reviewer`;
         }
       };
 
@@ -605,7 +605,8 @@
         ).length;
 
         const awaitingReview = hqRelevantApps.filter(app =>
-          (app.currentStage === WorkflowEngine.STAGES.STAGE_4 || app.currentStage === WorkflowEngine.STAGES.STAGE_4_UNDER_REVIEW || app.currentStage === WorkflowEngine.STAGES.STAGE_4B) && app.assignedRole === 'hq'
+          (app.currentStage === WorkflowEngine.STAGES.STAGE_4 || app.currentStage === WorkflowEngine.STAGES.STAGE_4_UNDER_REVIEW || app.currentStage === WorkflowEngine.STAGES.STAGE_4B) &&
+          (app.assignedRole === 'hq_reviewer' || app.assignedRole === 'hq')
         ).length;
 
         const underReview = hqRelevantApps.filter(app =>
@@ -613,11 +614,12 @@
         ).length;
 
         const awaitingApprovalSheet = hqRelevantApps.filter(app =>
-          (app.currentStage === WorkflowEngine.STAGES.STAGE_9 || app.currentStage === WorkflowEngine.STAGES.STAGE_10) && app.assignedRole === 'hq'
+          app.currentStage === WorkflowEngine.STAGES.STAGE_9 &&
+          (app.assignedRole === 'hq_reviewer' || app.assignedRole === 'hq')
         ).length;
 
         const forwardedBackToDto = hqRelevantApps.filter(app =>
-          app.status === WorkflowEngine.STATUSES.APPROVED || app.currentStage === WorkflowEngine.STAGES.STAGE_12
+          app.currentStage === WorkflowEngine.STAGES.STAGE_10 || app.status === WorkflowEngine.STATUSES.APPROVED || app.currentStage === WorkflowEngine.STAGES.STAGE_12
         ).length;
 
         const returnedToDto = hqRelevantApps.filter(app =>
@@ -655,7 +657,8 @@
         switch (currentHqTab) {
           case 'review':
             return hqRelevantApps.filter(app =>
-              (app.currentStage === WorkflowEngine.STAGES.STAGE_4 || app.currentStage === WorkflowEngine.STAGES.STAGE_4_UNDER_REVIEW || app.currentStage === WorkflowEngine.STAGES.STAGE_4B) && app.assignedRole === 'hq'
+              (app.currentStage === WorkflowEngine.STAGES.STAGE_4 || app.currentStage === WorkflowEngine.STAGES.STAGE_4_UNDER_REVIEW || app.currentStage === WorkflowEngine.STAGES.STAGE_4B) &&
+              (app.assignedRole === 'hq_reviewer' || app.assignedRole === 'hq')
             );
           case 'underReview':
             return hqRelevantApps.filter(app =>
@@ -663,11 +666,12 @@
             );
           case 'approvalSheet':
             return hqRelevantApps.filter(app =>
-              (app.currentStage === WorkflowEngine.STAGES.STAGE_9 || app.currentStage === WorkflowEngine.STAGES.STAGE_10) && app.assignedRole === 'hq'
+              app.currentStage === WorkflowEngine.STAGES.STAGE_9 &&
+              (app.assignedRole === 'hq_reviewer' || app.assignedRole === 'hq')
             );
           case 'forwardedFinal':
             return hqRelevantApps.filter(app =>
-              app.status === WorkflowEngine.STATUSES.APPROVED || app.currentStage === WorkflowEngine.STAGES.STAGE_12
+              app.currentStage === WorkflowEngine.STAGES.STAGE_10 || app.status === WorkflowEngine.STATUSES.APPROVED || app.currentStage === WorkflowEngine.STAGES.STAGE_12
             );
           case 'returnedDto':
             return hqRelevantApps.filter(app =>
@@ -725,23 +729,23 @@
           let mobileActionClass = 'btn-primary';
 
           if ((app.currentStage === WorkflowEngine.STAGES.STAGE_4 || app.currentStage === WorkflowEngine.STAGES.STAGE_4_UNDER_REVIEW) && app.assignedRole === 'hq') {
-            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq" class="btn btn-sm btn-primary py-1 px-2.5 fw-semibold"><i class="bi bi-check2-circle me-1"></i> Review &amp; Upload Sheet</a>`;
+            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer" class="btn btn-sm btn-primary py-1 px-2.5 fw-semibold"><i class="bi bi-check2-circle me-1"></i> Review &amp; Upload Sheet</a>`;
             mobileActionLabel = 'Review & Upload Sheet';
             mobileActionClass = 'btn-primary';
           } else if (app.currentStage === WorkflowEngine.STAGES.STAGE_4B && app.assignedRole === 'hq') {
-            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq" class="btn btn-sm btn-warning text-dark py-1 px-2.5 fw-bold"><i class="bi bi-gavel me-1"></i> HQ Decision</a>`;
+            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer" class="btn btn-sm btn-warning text-dark py-1 px-2.5 fw-bold"><i class="bi bi-gavel me-1"></i> HQ Decision</a>`;
             mobileActionLabel = 'HQ Decision';
             mobileActionClass = 'btn-warning text-dark';
           } else if (app.currentStage === WorkflowEngine.STAGES.STAGE_8) {
-            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq" class="btn btn-sm btn-outline-warning text-dark py-1 px-2.5 fw-semibold"><i class="bi bi-hourglass-split me-1"></i> Awaiting Payment</a>`;
+            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer" class="btn btn-sm btn-outline-warning text-dark py-1 px-2.5 fw-semibold"><i class="bi bi-hourglass-split me-1"></i> Awaiting Payment</a>`;
             mobileActionLabel = 'Awaiting Payment';
             mobileActionClass = 'btn-outline-warning text-dark';
           } else if (app.currentStage === WorkflowEngine.STAGES.STAGE_9 || app.currentStage === WorkflowEngine.STAGES.STAGE_10) {
-            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq" class="btn btn-sm btn-success py-1 px-2.5 fw-bold shadow-xs"><i class="bi bi-patch-check-fill me-1"></i> Final Verify &amp; Issue</a>`;
+            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer" class="btn btn-sm btn-success py-1 px-2.5 fw-bold shadow-xs"><i class="bi bi-patch-check-fill me-1"></i> Final Verify &amp; Issue</a>`;
             mobileActionLabel = 'Final Verify & Issue';
             mobileActionClass = 'btn-success';
           } else {
-            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq" class="btn btn-sm btn-outline-secondary py-1 px-2.5"><i class="bi bi-eye me-1"></i> View</a>`;
+            hqActionBtn = `<a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer" class="btn btn-sm btn-outline-secondary py-1 px-2.5"><i class="bi bi-eye me-1"></i> View</a>`;
             mobileActionLabel = 'View Details';
             mobileActionClass = 'btn-outline-secondary';
           }
@@ -750,7 +754,7 @@
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td>
-              <a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq" class="fw-bold font-monospace text-primary text-decoration-none">
+              <a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer" class="fw-bold font-monospace text-primary text-decoration-none">
                 ${app.refNo}
               </a>
               <div class="text-muted small" style="font-size: 0.75rem;"><i class="bi bi-calendar3 me-1"></i>Sub: ${app.submissionDate ? app.submissionDate.split(',')[0] : 'Recent'}</div>
@@ -785,7 +789,7 @@
             card.className = 'gov-mobile-app-card';
             card.innerHTML = `
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq" class="fw-bold font-monospace text-primary text-decoration-none">
+                <a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer" class="fw-bold font-monospace text-primary text-decoration-none">
                   ${app.refNo}
                 </a>
                 <span class="badge bg-light text-dark border"><i class="bi bi-geo-alt me-1"></i>${app.district}</span>
@@ -799,7 +803,7 @@
               <div class="small text-muted mb-2" style="font-size: 0.73rem;"><strong>Next:</strong> ${sn.nextAction}</div>
               <div class="d-flex justify-content-end gap-2 mt-2">
                 ${sumBtn}
-                <a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq" class="btn btn-sm ${mobileActionClass} px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
+                <a href="review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer" class="btn btn-sm ${mobileActionClass} px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
                   <span>${mobileActionLabel}</span>
                   <i class="bi bi-arrow-right"></i>
                 </a>
@@ -877,7 +881,7 @@
         activeSummaryArn = arn;
         const sn = WorkflowEngine.getStatusAndNextAction(app, 'hq');
         document.getElementById('hqSumArn').textContent = app.refNo;
-        document.getElementById('hqSumOpenFullDetailsBtn').href = `review.html?arn=${encodeURIComponent(app.refNo)}&role=hq`;
+        document.getElementById('hqSumOpenFullDetailsBtn').href = `review.html?arn=${encodeURIComponent(app.refNo)}&role=hq_reviewer`;
 
         const canMarkUnderRev = (app.currentStage === WorkflowEngine.STAGES.STAGE_4 && app.assignedRole === 'hq');
         document.getElementById('hqSumMarkUnderReviewBtn').classList.toggle('d-none', !canMarkUnderRev);
@@ -921,7 +925,7 @@
       };
 
       function updateHqNotifications() {
-        const notifs = WorkflowEngine.getNotifications('HQ', 'ALL');
+        const notifs = WorkflowEngine.getNotifications('HQ_REVIEWER', 'ALL');
         const unread = notifs.filter(n => !n.read);
         const badgeEl = document.getElementById('hqNotifCountBadge');
         if (badgeEl) badgeEl.textContent = unread.length;
@@ -935,7 +939,7 @@
             document.getElementById('hqNotifBannerMsg').textContent = top.message;
             const btn = document.getElementById('hqNotifBannerBtn');
             btn.textContent = top.actionLabel || 'Review Application';
-            btn.href = top.targetUrl || `review.html?arn=${encodeURIComponent(top.refNo)}&role=hq`;
+            btn.href = top.targetUrl || `review.html?arn=${encodeURIComponent(top.refNo)}&role=hq_reviewer`;
             btn.onclick = () => WorkflowEngine.markNotificationRead(top.id);
             banner.classList.remove('d-none');
           } else {
@@ -965,7 +969,7 @@
         updateHqNotifications();
       };
       window.markAllHqNotificationsRead = function () {
-        WorkflowEngine.markAllNotificationsRead('HQ', 'ALL');
+        WorkflowEngine.markAllNotificationsRead('HQ_REVIEWER', 'ALL');
         updateHqNotifications();
       };
       window.toggleHqNotificationsDrawer = function (force) {

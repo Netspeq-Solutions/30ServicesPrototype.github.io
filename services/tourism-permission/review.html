@@ -114,7 +114,8 @@
           style="max-width: 240px; font-size: 0.775rem;" onchange="switchReviewerRole(this.value)">
           <option value="to">Tourism Officer (TO Desk)</option>
           <option value="dto">District Tourism Officer (DTO Desk)</option>
-          <option value="hq">HQ Officer (Headquarters Desk)</option>
+          <option value="hq_reviewer">HQ Reviewer (Headquarters Desk)</option>
+          <option value="hq_approver">HQ Approver (Final Authority)</option>
         </select>
         <span class="fw-semibold text-white ms-1">Jump to Application:</span>
         <select id="quickArnReviewSelect"
@@ -914,10 +915,11 @@
     (function () {
       'use strict';
 
-      // Parse Query Parameters: ?arn=...&role=dto|hq
+      // Parse Query Parameters: ?arn=...&role=to|dto|hq_reviewer|hq_approver
       const urlParams = new URLSearchParams(window.location.search);
       let activeArn = urlParams.get('arn') || 'SK-TP-2026-APP-00481';
-      let activeRole = urlParams.get('role') || 'dto'; // 'dto' or 'hq'
+      let activeRole = (urlParams.get('role') || 'dto').toLowerCase();
+      if (activeRole === 'hq') activeRole = 'hq_reviewer';
 
       let currentApp = null;
 
@@ -975,17 +977,30 @@
         const backBtn = document.getElementById('backToQueueBtn');
         const backLabel = document.getElementById('backToQueueLabel');
 
-        if (activeRole === 'hq') {
+        if (activeRole === 'hq_reviewer' || activeRole === 'hq') {
+          activeRole = 'hq_reviewer';
+          window.activeRole = 'hq_reviewer';
           document.body.setAttribute('data-theme', 'royal-navy');
           if (roleIndicator) {
-            roleIndicator.textContent = 'HQ Officer Desk';
+            roleIndicator.textContent = 'HQ Reviewer Desk';
             roleIndicator.className = 'badge bg-primary text-white fw-bold px-2 py-1';
           }
-          if (deskTitle) deskTitle.textContent = 'Tourism & Civil Aviation Department (Headquarters)';
+          if (deskTitle) deskTitle.textContent = 'Tourism & Civil Aviation Department (HQ Reviewer)';
           if (officerName) officerName.textContent = WorkflowEngine.HQ_OFFICER.name;
-          if (officerDesig) officerDesig.textContent = WorkflowEngine.HQ_OFFICER.designation;
+          if (officerDesig) officerDesig.textContent = 'HQ Reviewer & Inter-Agency Coordinator';
           if (backBtn) backBtn.href = 'dashboard-hq.html';
-          if (backLabel) backLabel.textContent = 'Back to HQ Queue';
+          if (backLabel) backLabel.textContent = 'Back to HQ Reviewer Queue';
+        } else if (activeRole === 'hq_approver') {
+          document.body.setAttribute('data-theme', 'royal-navy');
+          if (roleIndicator) {
+            roleIndicator.textContent = 'HQ Approver Desk';
+            roleIndicator.className = 'badge bg-success text-white fw-bold px-2 py-1';
+          }
+          if (deskTitle) deskTitle.textContent = 'Tourism & Civil Aviation Department (HQ Approver)';
+          if (officerName) officerName.textContent = 'Karma Sonam Bhutia';
+          if (officerDesig) officerDesig.textContent = 'HQ Approver (Final Decision Authority)';
+          if (backBtn) backBtn.href = 'dashboard-hq-approver.html';
+          if (backLabel) backLabel.textContent = 'Back to HQ Approver Queue';
         } else if (activeRole === 'to') {
           document.body.setAttribute('data-theme', 'forest-green');
           if (roleIndicator) {
@@ -1200,8 +1215,8 @@
           if (approvalSheetBox) approvalSheetBox.className = 'p-3 rounded-3 border bg-light';
           if (approvalSheetIcon) approvalSheetIcon.className = 'bi bi-file-earmark-pdf-fill fs-2 text-muted';
           if (approvalSheetTitle) approvalSheetTitle.textContent = 'Headquarters Approval Sheet';
-          if (approvalSheetSubText) approvalSheetSubText.textContent = 'Awaiting upload by Headquarters Administrator';
-          if (activeRole === 'hq') {
+          if (approvalSheetSubText) approvalSheetSubText.textContent = 'Awaiting upload by HQ Reviewer';
+          if (activeRole === 'hq_reviewer') {
             if (approvalSheetActions) approvalSheetActions.innerHTML = `
               <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalUploadApprovalSheet">
                 <i class="bi bi-upload me-1"></i> Attach Approval Sheet
@@ -1321,23 +1336,45 @@
         if (currentApp.extensionRequest && currentApp.extensionRequest.requested) {
           const ext = currentApp.extensionRequest;
           const badge = ext.status === 'Approved' ? 'bg-success' : (ext.status === 'Rejected' ? 'bg-danger' : 'bg-warning text-dark');
+          const canToForwardExt = (activeRole === 'to' && ext.status === 'Pending TO Verification');
           const canDtoDecide = (activeRole === 'dto' && ext.status === 'Pending DTO Decision');
+          const origValidity = currentApp.originalValidityLabel || currentApp.validityLabel || ((currentApp.approvedStartDate || '-') + ' to ' + (currentApp.approvedExpiryDate || '-'));
+          const reqDates = (ext.startDateFormatted && ext.endDateFormatted) ? `${ext.startDateFormatted} to ${ext.endDateFormatted} (+${ext.requestedDays} Days)` : `+${ext.requestedDays} Days`;
+          const supDocHtml = ext.supportingDoc ? `<div><strong>Supporting Document:</strong> <span class="badge bg-light text-dark border"><i class="bi bi-paperclip me-1"></i>${ext.supportingDoc.fileName}</span></div>` : '';
           content += `
             <div class="p-3 border border-warning rounded-3 bg-warning-subtle bg-opacity-25 mt-2 small">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <strong><i class="bi bi-clock-history me-1"></i> Extension Request (+${ext.requestedDays} Days)</strong>
+              <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                <strong><i class="bi bi-clock-history me-1"></i> Drone Extension Request (${reqDates})</strong>
                 <span class="badge ${badge}">${ext.status}</span>
               </div>
-              <div><strong>Citizen Reason:</strong> ${ext.reason}</div>
-              ${ext.decisionRemarks ? '<div class="mt-1"><strong>DTO Decision Remarks:</strong> ' + ext.decisionRemarks + '</div>' : ''}
-              ${ext.revisedValidUntil ? '<div class="mt-1 text-success fw-bold">Revised Validity Until: ' + ext.revisedValidUntil + '</div>' : ''}
-              ${canDtoDecide ? `
-                <div class="mt-2 pt-2 border-top border-warning-subtle">
+              <div><strong>Original Approval Date:</strong> ${currentApp.originalApprovalDate || currentApp.approvalDate || '-'}</div>
+              <div><strong>Original Validity Period:</strong> ${origValidity}</div>
+              <div><strong>Maximum Permissible Extension:</strong> <span class="text-success fw-semibold">15 Additional Days</span></div>
+              <div><strong>Requested Extension Period:</strong> <span class="fw-semibold text-primary">${reqDates}</span> (Submitted: ${ext.requestedDate || '-'})</div>
+              <div><strong>Applicant Justification:</strong> ${ext.reason}</div>
+              ${supDocHtml}
+              ${ext.decisionRemarks ? `<div class="mt-1"><strong>DTO Decision Remarks (${ext.decisionDate || '-'}):</strong> ${ext.decisionRemarks}</div>` : ''}
+              ${ext.revisedValidUntil ? `<div class="mt-1 text-success fw-bold">Revised Validity Until: ${ext.revisedValidUntil}</div>` : ''}
+              <div class="mt-2 pt-2 border-top border-warning-subtle d-flex flex-wrap gap-2">
+                <a href="permission-letter.html?arn=${encodeURIComponent(currentApp.refNo)}&version=original" target="_blank" class="btn btn-sm btn-outline-secondary">
+                  <i class="bi bi-file-earmark-text me-1"></i> View Original Approval Letter
+                </a>
+                ${currentApp.hasRevisedApprovalLetter ? `
+                  <a href="permission-letter.html?arn=${encodeURIComponent(currentApp.refNo)}&version=revised" target="_blank" class="btn btn-sm btn-outline-success">
+                    <i class="bi bi-file-earmark-check me-1"></i> View Revised Approval Letter
+                  </a>
+                ` : ''}
+                ${canToForwardExt ? `
+                  <button type="button" class="btn btn-sm btn-primary fw-bold" onclick="executeToForwardExtension()">
+                    <i class="bi bi-send-check me-1"></i> Verify &amp; Forward Extension to DTO
+                  </button>
+                ` : ''}
+                ${canDtoDecide ? `
                   <button type="button" class="btn btn-sm btn-warning text-dark fw-bold" onclick="openExtensionDecisionModal()">
                     <i class="bi bi-check2-square me-1"></i> Approve / Reject Extension
                   </button>
-                </div>
-              ` : ''}
+                ` : ''}
+              </div>
             </div>
           `;
         }
@@ -1462,21 +1499,21 @@
         }
 
         // ------------------------------------------------------------
-        // ROLE 3: HQ OFFICER (Step 4 Reviewing -> Step 5 Decision -> Step 7-9 Final Verification)
+        // ROLE 3A: HQ REVIEWER (Review, Upload Approval Sheet, Activate Payment, Return, Reject, Forward to HQ Approver)
         // ------------------------------------------------------------
-        if (role === 'hq') {
+        if (role === 'hq_reviewer' || role === 'hq') {
           const hasSheet = !!currentApp.approvalSheet;
           const isInitialHq = (st === WorkflowEngine.STAGES.STAGE_4 || st === WorkflowEngine.STAGES.STAGE_4_UNDER_REVIEW || st === WorkflowEngine.STAGES.STAGE_4B);
 
-          if (isInitialHq && currentApp.assignedRole === 'hq') {
+          if (isInitialHq && (currentApp.assignedRole === 'hq_reviewer' || currentApp.assignedRole === 'hq')) {
             const isUnderRev = (st === WorkflowEngine.STAGES.STAGE_4_UNDER_REVIEW || currentApp.status === WorkflowEngine.STATUSES.UNDER_HQ_REVIEW);
             container.innerHTML = `
               <div class="alert ${hasSheet ? 'alert-success' : 'alert-info'} small p-2 mb-2 w-100">
                 ${hasSheet
-                  ? `<i class="bi bi-check-circle-fill me-1"></i><strong>External Approval Sheet Uploaded:</strong> ${currentApp.approvalSheet.fileName}. You may now Mark for Payment.`
+                  ? `<i class="bi bi-check-circle-fill me-1"></i><strong>Approval Sheet Uploaded:</strong> ${currentApp.approvalSheet.fileName}.`
                   : (isUnderRev
-                      ? `<i class="bi bi-search me-1"></i><strong>Under Review by Headquarters:</strong> Download summary/attachments and upload the signed External Approval Sheet before marking for payment.`
-                      : `<i class="bi bi-info-circle me-1"></i><strong>HQ Review:</strong> Review/download Application Summary, mark Under Review, upload External Approval Sheet, then Mark for Payment.`)}
+                      ? `<i class="bi bi-search me-1"></i><strong>Under HQ Review:</strong> Upload the signed Approval Sheet and Activate for Payment when ready.`
+                      : `<i class="bi bi-info-circle me-1"></i><strong>HQ Reviewer Desk:</strong> Review summary, upload Approval Sheet, Activate Payment, or return/reject with remarks.`)}
               </div>
               <button type="button" class="btn btn-sm btn-outline-secondary w-100 mb-2 fw-semibold" onclick="window.print()">
                 <i class="bi bi-file-earmark-arrow-down me-1"></i> Application Summary / Download
@@ -1487,16 +1524,11 @@
                 </button>
               ` : ''}
               <button type="button" class="btn btn-sm btn-primary w-100 mb-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalUploadApprovalSheet">
-                <i class="bi bi-upload me-1"></i> ${hasSheet ? 'Replace External Approval Sheet' : 'Upload External Approval Sheet'}
+                <i class="bi bi-upload me-1"></i> ${hasSheet ? 'Replace Approval Sheet' : 'Upload Approval Sheet'}
               </button>
-              <button type="button" class="btn btn-sm ${hasSheet ? 'btn-success' : 'btn-outline-secondary'} px-3 py-2 fw-bold w-100 mb-2" ${hasSheet ? '' : 'disabled title="Upload External Approval Sheet first"'} onclick="executeHqApproveForPayment()">
-                <i class="bi bi-credit-card-2-front me-1"></i> Mark for Payment (${currentApp.fee || 'Free'})
+              <button type="button" class="btn btn-sm btn-success px-3 py-2 fw-bold w-100 mb-2" onclick="executeHqApproveForPayment()">
+                <i class="bi bi-credit-card-2-front me-1"></i> Activate for Payment (${currentApp.fee || 'Free'})
               </button>
-              ${st === WorkflowEngine.STAGES.STAGE_4 || st === WorkflowEngine.STAGES.STAGE_4_UNDER_REVIEW ? `
-                <button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2 fw-semibold" onclick="executeHqForwardToDecision()">
-                  <i class="bi bi-send-check me-1"></i> Forward to HQ Decision
-                </button>
-              ` : ''}
               <div class="gov-action-subgroup d-flex flex-column gap-1.5 w-100">
                 <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" onclick="executeHqReturnToToPrompt()">
                   <i class="bi bi-arrow-left me-1"></i> Return to TO
@@ -1514,23 +1546,35 @@
             `;
           } else if (st === WorkflowEngine.STAGES.STAGE_8) {
             container.innerHTML = `
-              <div class="alert alert-warning small p-3 w-100 mb-0">
-                <strong>Awaiting Citizen Payment</strong><br>
-                External Approval Sheet is attached (${hasSheet ? currentApp.approvalSheet.fileName : 'Uploaded'}). Once citizen completes payment, the application will automatically move to HQ Final Verification.
+              <div class="alert alert-warning small p-2.5 w-100 mb-2">
+                <strong>Payment Pending (Awaiting Citizen)</strong><br>
+                Once citizen completes payment, this application will return to your queue to forward to HQ Approver.
               </div>
-            `;
-          } else if ((st === WorkflowEngine.STAGES.STAGE_9 || st === WorkflowEngine.STAGES.STAGE_10) && currentApp.assignedRole === 'hq') {
-            container.innerHTML = `
-              <div class="alert alert-success small p-2 mb-2 w-100">
-                <strong>Payment Completed!</strong> External Approval Sheet (${hasSheet ? currentApp.approvalSheet.fileName : 'Attached'}) is retained. Perform final verification to issue the Approval Letter.
-              </div>
-              <button type="button" class="btn btn-sm btn-outline-secondary w-100 mb-2 fw-semibold" onclick="window.print()">
-                <i class="bi bi-download me-1"></i> Download Summary &amp; Documents
+              <button type="button" class="btn btn-sm btn-primary w-100 mb-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalUploadApprovalSheet">
+                <i class="bi bi-upload me-1"></i> ${hasSheet ? 'Replace Approval Sheet' : 'Upload Approval Sheet'}
               </button>
-              <button type="button" class="btn btn-sm btn-success w-100 py-2 fw-bold mb-2" onclick="executeHqCompleteFinalApproval()">
-                <i class="bi bi-patch-check-fill me-1"></i> Approve &amp; Issue Approval Letter
+            `;
+          } else if (st === WorkflowEngine.STAGES.STAGE_9 && (currentApp.assignedRole === 'hq_reviewer' || currentApp.assignedRole === 'hq')) {
+            container.innerHTML = `
+              <div class="alert ${hasSheet ? 'alert-success' : 'alert-warning'} small p-2 mb-2 w-100">
+                <strong>Payment Completed!</strong>
+                ${hasSheet
+                  ? `Approval Sheet (${currentApp.approvalSheet.fileName}) is attached. You can now forward to <strong>HQ Approver</strong>.`
+                  : `<span class="text-danger fw-semibold">Approval Sheet missing!</span> Upload the signed Approval Sheet before forwarding to HQ Approver.`}
+              </div>
+              <button type="button" class="btn btn-sm btn-primary w-100 mb-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalUploadApprovalSheet">
+                <i class="bi bi-upload me-1"></i> ${hasSheet ? 'Replace Approval Sheet' : 'Upload Approval Sheet'}
+              </button>
+              <button type="button" class="btn btn-sm ${hasSheet ? 'btn-success' : 'btn-outline-secondary'} w-100 py-2 fw-bold mb-2" ${hasSheet ? '' : 'disabled title="Upload Approval Sheet first"'} onclick="executeHqForwardToApprover()">
+                <i class="bi bi-send-check-fill me-1"></i> Forward to HQ Approver
               </button>
               <div class="gov-action-subgroup d-flex flex-column gap-1.5 w-100">
+                <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" onclick="executeHqReturnToToPrompt()">
+                  <i class="bi bi-arrow-left me-1"></i> Return to TO
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-warning text-dark fw-semibold" data-bs-toggle="modal" data-bs-target="#modalHqReturnToDto">
+                  <i class="bi bi-arrow-left-right me-1"></i> Return to DTO
+                </button>
                 <button type="button" class="btn btn-sm btn-outline-warning text-dark fw-semibold" onclick="executeHqReturnToCitizenPrompt()">
                   <i class="bi bi-arrow-return-left me-1"></i> Return to Applicant
                 </button>
@@ -1539,13 +1583,20 @@
                 </button>
               </div>
             `;
+          } else if (st === WorkflowEngine.STAGES.STAGE_10) {
+            container.innerHTML = `
+              <div class="alert alert-info small p-3 mb-0 w-100">
+                <strong>Forwarded to HQ Approver</strong><br>
+                Awaiting final decision (Issue Approval Certificate / Reject) by the HQ Approver.
+              </div>
+            `;
           } else if (st === WorkflowEngine.STAGES.STAGE_12) {
             container.innerHTML = `
               <div class="alert alert-success small p-3 text-center mb-0 w-100">
-                <strong class="d-block text-dark">HQ Final Approval Completed</strong>
+                <strong class="d-block text-dark">Approval Certificate Issued</strong>
                 <div class="font-monospace small mt-1 mb-2">${currentApp.permissionNumber || ''}</div>
                 <button type="button" class="btn btn-sm btn-success fw-semibold w-100 mb-1.5" onclick="DocumentService.openPermissionLetter('${currentApp.refNo}', activeRole)">
-                  <i class="bi bi-download me-1"></i> Download Approval Letter
+                  <i class="bi bi-download me-1"></i> View Approval Certificate
                 </button>
                 ${hasSheet ? `
                   <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="DocumentService.openApprovalSheet('${currentApp.refNo}', activeRole)">
@@ -1556,6 +1607,53 @@
             `;
           } else {
             container.innerHTML = `<div class="p-3 bg-light rounded small text-muted w-100">Currently with <strong>${(currentApp.assignedRole || 'none').toUpperCase()}</strong> (${st}).</div>`;
+          }
+        }
+
+        // ------------------------------------------------------------
+        // ROLE 3B: HQ APPROVER (Final Decision Authority: Issue Approval Certificate or Reject)
+        // ------------------------------------------------------------
+        if (role === 'hq_approver') {
+          const hasSheet = !!currentApp.approvalSheet;
+          if (st === WorkflowEngine.STAGES.STAGE_10 && currentApp.assignedRole === 'hq_approver') {
+            container.innerHTML = `
+              <div class="alert alert-success small p-2.5 mb-2 w-100">
+                <strong><i class="bi bi-patch-check-fill me-1"></i>Ready for Final HQ Decision</strong><br>
+                Payment completed (${currentApp.paymentTxnRef || 'Verified'}) &amp; Approval Sheet attached (${hasSheet ? currentApp.approvalSheet.fileName : 'Attached'}).
+                ${currentApp.hqReviewerRemarks ? `<div class="mt-1 pt-1 border-top border-success-subtle"><strong>HQ Reviewer Remarks:</strong> ${currentApp.hqReviewerRemarks}</div>` : ''}
+              </div>
+              ${hasSheet ? `
+                <button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2 fw-semibold" onclick="DocumentService.openApprovalSheet('${currentApp.refNo}', activeRole)">
+                  <i class="bi bi-file-earmark-text me-1"></i> View Uploaded Approval Sheet
+                </button>
+              ` : ''}
+              <button type="button" class="btn btn-sm btn-success w-100 py-2 fw-bold mb-2" onclick="executeHqCompleteFinalApproval()">
+                <i class="bi bi-patch-check-fill me-1"></i> Issue Approval Certificate
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-warning text-dark w-100 mb-2 fw-semibold" onclick="executeHqReturnToCitizenPrompt()">
+                <i class="bi bi-arrow-return-left me-1"></i> Return to Applicant
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-danger w-100 fw-semibold" onclick="executeHqRejectPrompt()">
+                <i class="bi bi-x-circle me-1"></i> Reject Application
+              </button>
+            `;
+          } else if (st === WorkflowEngine.STAGES.STAGE_12) {
+            container.innerHTML = `
+              <div class="alert alert-success small p-3 text-center mb-0 w-100">
+                <strong class="d-block text-dark">Approval Certificate Issued</strong>
+                <div class="font-monospace small mt-1 mb-2">${currentApp.permissionNumber || ''}</div>
+                <button type="button" class="btn btn-sm btn-success fw-semibold w-100 mb-1.5" onclick="DocumentService.openPermissionLetter('${currentApp.refNo}', activeRole)">
+                  <i class="bi bi-download me-1"></i> Download Approval Certificate
+                </button>
+                ${hasSheet ? `
+                  <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="DocumentService.openApprovalSheet('${currentApp.refNo}', activeRole)">
+                    <i class="bi bi-file-earmark-check me-1"></i> View Approval Sheet
+                  </button>
+                ` : ''}
+              </div>
+            `;
+          } else {
+            container.innerHTML = `<div class="p-3 bg-light rounded small text-muted w-100">Read-only view. Currently at <strong>${st}</strong> (assigned to ${(currentApp.assignedRole || 'none').toUpperCase()}). HQ Approver acts after HQ Reviewer forwards post-payment.</div>`;
           }
         }
       }
@@ -1602,13 +1700,14 @@
         pendingUnifiedTarget = targetVal || null;
         const cfgMap = {
           to_forward: { title: 'Forward to DTO', summary: 'Verify Application & Forward to District Tourism Officer (DTO)', required: false, btnClass: 'btn-primary', headerClass: 'bg-primary text-white', defaultText: 'Verified by Tourism Officer (TO) and forwarded.' },
+          to_forward_ext: { title: 'Forward Extension to DTO', summary: 'Verify Drone Extension Request & Forward to District Tourism Officer (DTO)', required: false, btnClass: 'btn-primary', headerClass: 'bg-primary text-white', defaultText: 'Drone extension request verified by TO and forwarded to DTO.' },
           dto_activate_payment: { title: 'Approve & Activate Payment', summary: 'Approve initial DTO review and activate statutory payment for Citizen', required: false, btnClass: 'btn-success', headerClass: 'bg-success text-white', defaultText: 'Approved for payment activation by DTO.' },
           dto_return_to: { title: 'Return to TO', summary: 'Return application to Tourism Officer (TO) for re-verification', required: true, btnClass: 'btn-warning text-dark', headerClass: 'bg-warning text-dark', defaultText: '' },
           dto_final_approve: { title: 'Approve & Issue Certificate', summary: 'Grant DTO Final Approval and issue Permission Certificate', required: false, btnClass: 'btn-success', headerClass: 'bg-success text-white', defaultText: 'Final DTO approval granted and Approval Letter issued.' },
-          hq_under_review: { title: 'Mark Under Review', summary: 'Mark application as Under Review by Headquarters (reflected in Citizen Tracking)', required: false, btnClass: 'btn-info text-white', headerClass: 'bg-info text-white', defaultText: 'Application summary reviewed; marked Under Review by Headquarters.' },
-          hq_forward_decision: { title: 'Forward to HQ Decision', summary: 'Approve HQ Reviewing Officer scrutiny and forward to HQ Decision', required: false, btnClass: 'btn-primary', headerClass: 'bg-primary text-white', defaultText: 'HQ Reviewing Officer scrutiny completed. Forwarded to HQ Decision.' },
-          hq_mark_payment: { title: 'Mark for Payment', summary: 'External Approval Sheet verified — Mark for Payment and notify Citizen', required: false, btnClass: 'btn-success', headerClass: 'bg-success text-white', defaultText: 'External Approval Sheet verified; marked for online payment.' },
-          hq_final_approve: { title: 'Approve & Issue Approval Letter', summary: 'Complete HQ Final Verification and issue final Approval Letter', required: false, btnClass: 'btn-success', headerClass: 'bg-success text-white', defaultText: 'Final HQ verification completed and Approval Letter issued.' },
+          hq_under_review: { title: 'Mark Under Review', summary: 'Mark application as Under HQ Review', required: false, btnClass: 'btn-info text-white', headerClass: 'bg-info text-white', defaultText: 'Application summary reviewed; marked Under HQ Review.' },
+          hq_forward_approver: { title: 'Forward to HQ Approver', summary: 'Forward paid application with Approval Sheet to HQ Approver for final decision', required: true, btnClass: 'btn-success', headerClass: 'bg-success text-white', defaultText: '' },
+          hq_mark_payment: { title: 'Activate for Payment', summary: 'Activate online payment stage and notify Citizen', required: false, btnClass: 'btn-success', headerClass: 'bg-success text-white', defaultText: 'Activated for payment by HQ Reviewer.' },
+          hq_final_approve: { title: 'Issue Approval Certificate', summary: 'Grant Final HQ Approval and issue Approval Certificate', required: false, btnClass: 'btn-success', headerClass: 'bg-success text-white', defaultText: 'Final HQ approval granted and Approval Certificate issued.' },
           hq_return_to: { title: 'Return to TO', summary: 'Return application directly to Tourism Officer (TO)', required: true, btnClass: 'btn-warning text-dark', headerClass: 'bg-warning text-dark', defaultText: '' },
           hq_return_citizen: { title: 'Return to Applicant', summary: 'Return application to Citizen Applicant for correction', required: true, btnClass: 'btn-warning text-dark', headerClass: 'bg-warning text-dark', defaultText: '' },
           hq_reject: { title: 'Reject Application', summary: 'Reject and close application with statutory grounds', required: true, btnClass: 'btn-danger', headerClass: 'bg-danger text-white', defaultText: '' }
@@ -1662,6 +1761,9 @@
           }
           res = WorkflowEngine.toForwardApplication(activeArn, null, pendingUnifiedTarget || 'dto', remarks, droneUpdates);
           toastMsg = 'Application verified by TO & forwarded to DTO.';
+        } else if (pendingUnifiedAction === 'to_forward_ext') {
+          res = WorkflowEngine.toForwardExtensionToDto(activeArn, null, remarks);
+          toastMsg = 'Extension request verified by TO & forwarded to DTO.';
         } else if (pendingUnifiedAction === 'dto_activate_payment') {
           res = WorkflowEngine.dtoActivatePayment(activeArn, null, remarks);
           toastMsg = 'Payment activated for citizen.';
@@ -1672,26 +1774,26 @@
           res = WorkflowEngine.dtoFinalApproval(activeArn, null, remarks);
           toastMsg = 'Final approval granted & Approval Letter issued!';
         } else if (pendingUnifiedAction === 'hq_under_review') {
-          res = WorkflowEngine.hqMarkUnderReview(activeArn, null, remarks);
-          toastMsg = 'Application marked Under Review by Headquarters.'; toastType = 'info';
-        } else if (pendingUnifiedAction === 'hq_forward_decision') {
-          res = WorkflowEngine.hqForwardToDecision(activeArn, null, remarks);
-          toastMsg = 'Forwarded to HQ Decision stage.';
+          res = WorkflowEngine.hqMarkUnderReview(activeArn, null, remarks, activeRole);
+          toastMsg = 'Application marked Under HQ Review.'; toastType = 'info';
+        } else if (pendingUnifiedAction === 'hq_forward_approver') {
+          res = WorkflowEngine.hqForwardToApprover(activeArn, null, remarks, activeRole);
+          toastMsg = 'Forwarded to HQ Approver for final decision.';
         } else if (pendingUnifiedAction === 'hq_mark_payment') {
-          res = WorkflowEngine.hqApproveForPayment(activeArn, null, remarks);
-          toastMsg = 'Marked for payment; Citizen notified.';
+          res = WorkflowEngine.hqApproveForPayment(activeArn, null, remarks, activeRole);
+          toastMsg = 'Activated for payment; Citizen notified.';
         } else if (pendingUnifiedAction === 'hq_final_approve') {
-          res = WorkflowEngine.hqCompleteFinalApproval(activeArn, null, remarks);
-          toastMsg = 'Final HQ approval granted & Approval Letter issued!';
+          res = WorkflowEngine.hqCompleteFinalApproval(activeArn, null, remarks, activeRole);
+          toastMsg = 'Approval Certificate issued by HQ Approver!';
         } else if (pendingUnifiedAction === 'hq_return_to') {
-          res = WorkflowEngine.hqReturnToTo(activeArn, null, remarks);
+          res = WorkflowEngine.hqReturnToTo(activeArn, null, remarks, activeRole);
           toastMsg = 'Returned to TO with remarks.'; toastType = 'warning';
         } else if (pendingUnifiedAction === 'hq_return_citizen') {
-          res = WorkflowEngine.hqReturnToCitizen(activeArn, null, remarks);
+          res = WorkflowEngine.hqReturnToCitizen(activeArn, null, remarks, activeRole);
           toastMsg = 'Returned to Applicant with remarks.'; toastType = 'warning';
         } else if (pendingUnifiedAction === 'hq_reject') {
-          res = WorkflowEngine.hqRejectApplication(activeArn, null, remarks);
-          toastMsg = 'Application rejected by HQ Officer.'; toastType = 'danger';
+          res = WorkflowEngine.hqRejectApplication(activeArn, null, remarks, activeRole);
+          toastMsg = 'Application rejected.'; toastType = 'danger';
         }
 
         if (res.success) { showToastAlert(toastMsg, toastType); loadAndRenderReviewScreen(); }
@@ -1701,6 +1803,10 @@
       // TO Actions
       window.executeToForward = function (target) {
         openUnifiedActionModal('to_forward', target);
+      };
+
+      window.executeToForwardExtension = function () {
+        openUnifiedActionModal('to_forward_ext');
       };
 
       // DTO Actions
@@ -1748,18 +1854,21 @@
 
       window.openExtensionDecisionModal = function () {
         const ext = currentApp.extensionRequest || {};
+        const reqDates = (ext.startDateFormatted && ext.endDateFormatted) ? `${ext.startDateFormatted} to ${ext.endDateFormatted} (+${ext.requestedDays} Days)` : `+${ext.requestedDays} Days`;
         document.getElementById('extModalSummary').innerHTML = `
           <strong>Application:</strong> ${currentApp.refNo} (${currentApp.category})<br>
-          <strong>Requested Extension:</strong> +${ext.requestedDays} Days<br>
-          <strong>Citizen Reason:</strong> ${ext.reason || '-'}
+          <strong>Original Validity:</strong> ${currentApp.originalValidityLabel || currentApp.validityLabel || '-'}<br>
+          <strong>Requested Extension:</strong> ${reqDates} <span class="text-success fw-semibold">(Max Permissible: 15 Days)</span><br>
+          <strong>Citizen Justification:</strong> ${ext.reason || '-'}
         `;
+        document.getElementById('extDecisionRemarks').value = '';
         new bootstrap.Modal(document.getElementById('modalDtoExtensionDecision')).show();
       };
 
       window.executeDtoExtensionDecision = function () {
         const decision = document.getElementById('extDecisionSelect').value;
         const remarks = document.getElementById('extDecisionRemarks').value.trim();
-        if (!remarks) { alert('Decision remarks are mandatory.'); return; }
+        if (decision === 'Rejected' && !remarks) { alert('Rejection remarks are mandatory when rejecting an extension request.'); return; }
         const modal = bootstrap.Modal.getInstance(document.getElementById('modalDtoExtensionDecision'));
         if (modal) modal.hide();
         const res = WorkflowEngine.dtoDecideExtension(activeArn, decision, null, remarks);
@@ -1783,8 +1892,8 @@
         openUnifiedActionModal('hq_under_review');
       };
 
-      window.executeHqForwardToDecision = function () {
-        openUnifiedActionModal('hq_forward_decision');
+      window.executeHqForwardToApprover = function () {
+        openUnifiedActionModal('hq_forward_approver');
       };
 
       window.executeHqReturnToToPrompt = function () {
@@ -1799,8 +1908,8 @@
         const fileName = document.getElementById('sheetCustomNameInput').value.trim() || `HQ_Approval_Sheet_${activeArn}.pdf`;
         const modal = bootstrap.Modal.getInstance(document.getElementById('modalUploadApprovalSheet'));
         if (modal) modal.hide();
-        const res = WorkflowEngine.hqUploadApprovalSheet(activeArn, null, fileName, '1.4 MB');
-        if (res.success) { showToastAlert('External Approval Sheet attached.', 'success'); loadAndRenderReviewScreen(); }
+        const res = WorkflowEngine.hqUploadApprovalSheet(activeArn, null, fileName, '1.4 MB', null, activeRole);
+        if (res.success) { showToastAlert('Approval Sheet attached.', 'success'); loadAndRenderReviewScreen(); }
         else showToastAlert(res.message, 'danger');
       };
 
@@ -1813,7 +1922,7 @@
         if (!remarks) { document.getElementById('hqReturnRemarksInput').classList.add('is-invalid'); return; }
         const modal = bootstrap.Modal.getInstance(document.getElementById('modalHqReturnToDto'));
         if (modal) modal.hide();
-        const res = WorkflowEngine.hqReturnToDto(activeArn, null, remarks);
+        const res = WorkflowEngine.hqReturnToDto(activeArn, null, remarks, activeRole);
         if (res.success) { showToastAlert('Returned to DTO.', 'warning'); loadAndRenderReviewScreen(); }
         else showToastAlert(res.message, 'danger');
       };
