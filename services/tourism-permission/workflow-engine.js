@@ -337,9 +337,38 @@
       return key === 'drone' || key === 'expedition';
     },
 
+    normalizeHqRole: function (role) {
+      const r = String(role || '').toLowerCase();
+      if (r === 'hq_approver' || r === 'approver') return 'hq_approver';
+      if (r === 'hq' || r === 'hq_reviewer' || r === 'reviewer') return 'hq_reviewer';
+      return r;
+    },
+
+    canPerformHqAction: function (role, action) {
+      const r = this.normalizeHqRole(role);
+      const reviewerOnly = ['mark_under_review', 'upload_approval_sheet', 'activate_payment', 'forward_to_approver', 'return_to_to', 'return_to_dto'];
+      const approverOnly = ['issue_certificate'];
+      const both = ['reject', 'view', 'return_to_citizen'];
+      if (both.includes(action)) return r === 'hq_reviewer' || r === 'hq_approver';
+      if (reviewerOnly.includes(action)) return r === 'hq_reviewer';
+      if (approverOnly.includes(action)) return r === 'hq_approver';
+      return false;
+    },
+
     isExtensionAllowed: function (category) {
       const key = normalizeCategoryKey(category);
-      return !!(CATEGORIES[key] && CATEGORIES[key].extensionAllowed);
+      return key === 'drone' && !!(CATEGORIES[key] && CATEGORIES[key].extensionAllowed);
+    },
+
+    canRequestExtension: function (app) {
+      if (!app) return false;
+      const isApproved = app.status === STATUSES.APPROVED || app.currentStage === STAGES.STAGE_12;
+      if (!isApproved) return false;
+      if (!this.isExtensionAllowed(app.categoryKey || app.category)) return false;
+      if (app.extensionRequest && (app.extensionRequest.status === 'Pending TO Verification' || app.extensionRequest.status === 'Pending DTO Decision')) return false;
+      if (app.extensionRequest && app.extensionRequest.status === 'Approved') return false;
+      if ((app.extensionGrantedDays || 0) >= 15) return false;
+      return true;
     },
 
     getCategoryConfig: function (category) {
@@ -731,22 +760,34 @@
           actionLabel: isHqRet ? 'Process HQ Return' : (isFinalDto ? 'Final Approval' : 'Review Application'),
           targetUrl: `review.html?arn=${encodeURIComponent(ref)}&role=dto`
         });
-      } else if (st === STAGES.STAGE_4 || st === STAGES.STAGE_4B || st === STAGES.STAGE_9 || st === STAGES.STAGE_10) {
-        const isPostPay = st === STAGES.STAGE_9 || st === STAGES.STAGE_10;
+      } else if (st === STAGES.STAGE_4 || st === STAGES.STAGE_4B || st === STAGES.STAGE_9) {
+        const isPostPay = st === STAGES.STAGE_9;
         this._pushNotification({
           refNo: ref,
-          targetRole: 'HQ',
+          targetRole: 'HQ_REVIEWER',
           district: 'all',
-          eventKey: isPostPay ? 'HQ_FINAL_VERIFY' : (st === STAGES.STAGE_4B ? 'HQ_DECISION' : 'HQ_INITIAL_REVIEW'),
+          eventKey: isPostPay ? 'HQ_REV_PAYMENT_DONE' : 'HQ_REV_INITIAL_REVIEW',
           title: isPostPay
-            ? `Payment Received – HQ Final Verification (${ref})`
-            : `Application Awaiting HQ Action (${ref})`,
+            ? `Payment Completed – Forward to HQ Approver (${ref})`
+            : `Application Awaiting HQ Review (${ref})`,
           message: isPostPay
-            ? `${applicant} (${cat}, ${dist}) completed payment. Complete final verification & issue Approval Letter.`
-            : `${cat} by ${applicant} (${dist} Circle) is ready for HQ review.`,
+            ? `${applicant} (${cat}, ${dist}) completed payment. Verify Approval Sheet and forward to HQ Approver.`
+            : `${cat} by ${applicant} (${dist} Circle) is ready for HQ Reviewer scrutiny.`,
           type: isPostPay ? 'success' : 'info',
-          actionLabel: isPostPay ? 'Final Verify & Issue' : 'Review Application',
-          targetUrl: `review.html?arn=${encodeURIComponent(ref)}&role=hq`
+          actionLabel: isPostPay ? 'Verify & Forward to Approver' : 'Review Application',
+          targetUrl: `review.html?arn=${encodeURIComponent(ref)}&role=hq_reviewer`
+        });
+      } else if (st === STAGES.STAGE_10) {
+        this._pushNotification({
+          refNo: ref,
+          targetRole: 'HQ_APPROVER',
+          district: 'all',
+          eventKey: 'HQ_APPROVER_FINAL',
+          title: `Awaiting Final HQ Approval (${ref})`,
+          message: `HQ Reviewer forwarded ${cat} (${applicant}, ${dist} Circle) with payment & Approval Sheet. Ready for final certificate issuance.`,
+          type: 'success',
+          actionLabel: 'Issue Certificate / Decide',
+          targetUrl: `review.html?arn=${encodeURIComponent(ref)}&role=hq_approver`
         });
       } else if (st === STAGES.STAGE_4_UNDER_REVIEW) {
         if (!isInitialSeed) {
@@ -790,17 +831,55 @@
           targetUrl: `dashboard.html?view=applications&arn=${encodeURIComponent(ref)}`
         });
       } else if (st === STAGES.STAGE_12) {
-        if (app.extensionRequest && app.extensionRequest.status === 'Pending DTO Decision') {
+        if (app.extensionRequest && app.extensionRequest.status === 'Pending TO Verification') {
+          this._pushNotification({
+            refNo: ref,
+            targetRole: 'TO',
+            district: dist,
+            eventKey: 'TO_EXTENSION_PENDING_' + (app.extensionRequest.id || ''),
+            title: `Drone Extension Request for TO Verification (${ref})`,
+            message: `${applicant} requested +${app.extensionRequest.requestedDays} day(s) extension for ${cat}. Verify and forward to DTO.`,
+            type: 'warning',
+            actionLabel: 'Verify & Forward to DTO',
+            targetUrl: `review.html?arn=${encodeURIComponent(ref)}&role=to`
+          });
+        } else if (app.extensionRequest && app.extensionRequest.status === 'Pending DTO Decision') {
           this._pushNotification({
             refNo: ref,
             targetRole: 'DTO',
             district: dist,
-            eventKey: 'DTO_EXTENSION_PENDING',
-            title: `Extension Request Pending (${ref})`,
-            message: `${applicant} requested a validity extension for ${cat}.`,
+            eventKey: 'DTO_EXTENSION_PENDING_' + (app.extensionRequest.id || ''),
+            title: `Drone Extension Request Pending (${ref})`,
+            message: `${applicant} requested +${app.extensionRequest.requestedDays} day(s) extension for ${cat}.`,
             type: 'warning',
             actionLabel: 'Decide Extension',
             targetUrl: `review.html?arn=${encodeURIComponent(ref)}&role=dto`
+          });
+        } else if (app.extensionRequest && app.extensionRequest.status === 'Approved') {
+          this._pushNotification({
+            refNo: ref,
+            targetRole: 'Citizen',
+            district: dist,
+            eventKey: 'CITIZEN_EXT_APPROVED_' + (app.extensionRequest.id || ''),
+            title: `Drone Extension Approved (${ref})`,
+            message: `DTO approved +${app.extensionRequest.requestedDays} day(s) extension. Revised Approval Letter is ready for download.`,
+            type: 'success',
+            actionType: 'DOWNLOAD_REVISED_CERT',
+            actionLabel: 'Download Revised Letter',
+            targetUrl: `permission-letter.html?arn=${encodeURIComponent(ref)}&version=revised`
+          });
+        } else if (app.extensionRequest && app.extensionRequest.status === 'Rejected') {
+          this._pushNotification({
+            refNo: ref,
+            targetRole: 'Citizen',
+            district: dist,
+            eventKey: 'CITIZEN_EXT_REJECTED_' + (app.extensionRequest.id || ''),
+            title: `Extension Request Rejected (${ref})`,
+            message: `DTO rejected extension request: ${app.extensionRequest.decisionRemarks || 'See remarks.'} Original permission remains valid.`,
+            type: 'danger',
+            actionType: 'TRACK',
+            actionLabel: 'View Remarks',
+            targetUrl: `dashboard.html?view=tracking&arn=${encodeURIComponent(ref)}`
           });
         } else if (!isInitialSeed) {
           this._pushNotification({
@@ -1022,12 +1101,12 @@
       app.status = STATUSES.SUBMITTED;
       app.currentStage = STAGES.STAGE_4;
       app.currentStageNum = 4;
-      app.assignedRole = 'hq';
+      app.assignedRole = 'hq_reviewer';
       app.hqOfficerName = HQ_OFFICER.name;
-      app.dtoRemarks = remarks || 'District review completed. Forwarded to HQ Officer for review and payment activation.';
+      app.dtoRemarks = (remarks && remarks.trim()) ? remarks.trim() : 'District review completed. Forwarded to HQ Reviewer.';
 
       this.addHistoryEntry(app, {
-        action: 'Forwarded to HQ Officer',
+        action: 'Forwarded to HQ Reviewer',
         role: 'District Tourism Officer (DTO)',
         officer: officerName || officeInfo.dtoName,
         office: officeInfo.office,
@@ -1262,7 +1341,10 @@
       return { success: true, application: app };
     },
 
-    hqReturnToTo: function (refNo, officerName, remarks) {
+    hqReturnToTo: function (refNo, officerName, remarks, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'return_to_to')) {
+        return { success: false, message: 'Access Denied: Only HQ Reviewer can return applications to TO.' };
+      }
       if (!remarks || !remarks.trim()) return { success: false, message: 'Mandatory remarks must be provided.' };
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
@@ -1275,8 +1357,8 @@
       app.hqRemarks = remarks.trim();
 
       this.addHistoryEntry(app, {
-        action: 'Returned by HQ to TO',
-        role: 'HQ Officer',
+        action: 'Returned by HQ Reviewer to TO',
+        role: 'HQ Reviewer',
         officer: officerName || app.hqOfficerName || HQ_OFFICER.name,
         office: HQ_OFFICER.office,
         previousStage: oldStage,
@@ -1288,7 +1370,10 @@
       return { success: true, application: app };
     },
 
-    hqMarkUnderReview: function (refNo, officerName, remarks) {
+    hqMarkUnderReview: function (refNo, officerName, remarks, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'mark_under_review')) {
+        return { success: false, message: 'Access Denied: Only HQ Reviewer can mark an application Under Review.' };
+      }
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
 
@@ -1298,12 +1383,12 @@
       app.status = STATUSES.UNDER_HQ_REVIEW;
       app.currentStage = STAGES.STAGE_4_UNDER_REVIEW;
       app.currentStageNum = 4;
-      app.assignedRole = 'hq';
-      app.hqRemarks = (remarks && remarks.trim()) ? remarks.trim() : 'Application summary downloaded & marked Under Review by Headquarters.';
+      app.assignedRole = 'hq_reviewer';
+      app.hqRemarks = (remarks && remarks.trim()) ? remarks.trim() : 'Application summary reviewed & marked Under HQ Review.';
 
       this.addHistoryEntry(app, {
-        action: 'Marked Under Review by Headquarters',
-        role: 'HQ Reviewing Officer',
+        action: 'Marked Under HQ Review',
+        role: 'HQ Reviewer',
         officer: actingOfficer,
         office: HQ_OFFICER.office,
         previousStage: oldStage,
@@ -1315,12 +1400,12 @@
       return { success: true, application: app };
     },
 
-    hqApproveForPayment: function (refNo, officerName, remarks) {
+    hqApproveForPayment: function (refNo, officerName, remarks, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'activate_payment')) {
+        return { success: false, message: 'Access Denied: Only HQ Reviewer can activate payment.' };
+      }
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
-      if (!app.approvalSheet) {
-        return { success: false, message: 'Please upload the signed External Approval Sheet before marking the application for payment.' };
-      }
 
       const oldStage = app.currentStage;
       const actingOfficer = officerName || app.hqOfficerName || HQ_OFFICER.name;
@@ -1330,14 +1415,14 @@
       app.currentStage = STAGES.STAGE_8;
       app.currentStageNum = 8;
       app.assignedRole = 'citizen';
-      app.returnToAfterPayment = 'hq';
+      app.returnToAfterPayment = 'hq_reviewer';
       app.paymentActivated = true;
       app.paymentStatus = 'PENDING';
-      app.hqRemarks = (remarks && remarks.trim()) ? remarks.trim() : 'External Approval Sheet uploaded & marked for payment. Application will automatically forward to HQ Final Verification after citizen payment.';
+      app.hqRemarks = (remarks && remarks.trim()) ? remarks.trim() : 'Activated for payment by HQ Reviewer. Application will return to HQ Reviewer upon citizen payment.';
 
       this.addHistoryEntry(app, {
-        action: 'Marked for Payment (Payment Activated)',
-        role: 'HQ Officer',
+        action: 'Activated for Payment by HQ Reviewer',
+        role: 'HQ Reviewer',
         officer: actingOfficer,
         office: HQ_OFFICER.office,
         previousStage: oldStage,
@@ -1349,7 +1434,10 @@
       return { success: true, application: app };
     },
 
-    hqUploadApprovalSheet: function (refNo, officerName, fileName, fileSize, sheetNo) {
+    hqUploadApprovalSheet: function (refNo, officerName, fileName, fileSize, sheetNo, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'upload_approval_sheet')) {
+        return { success: false, message: 'Access Denied: Only HQ Reviewer can upload the Approval Sheet.' };
+      }
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
 
@@ -1364,40 +1452,86 @@
         size: fileSize || '1.4 MB',
         uploadDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
         uploadedBy: actingOfficer,
-        designation: HQ_OFFICER.designation,
+        designation: 'HQ Reviewer',
         office: HQ_OFFICER.office,
         eOfficeNumber: app.eOfficeNumber || `EOF-2026-SK-TOUR-${refNo.split('-').pop()}`,
         concurrenceRemarks: app.hqRemarks || 'Headquarters approval sheet attached.'
       };
 
-      app.currentStage = (app.currentStage === STAGES.STAGE_9 || app.currentStage === STAGES.STAGE_10)
-        ? app.currentStage
-        : app.currentStage;
-      app.assignedRole = 'hq';
+      app.assignedRole = (app.currentStage === STAGES.STAGE_8) ? 'citizen' : 'hq_reviewer';
 
       this.addHistoryEntry(app, {
-        action: 'External Approval Sheet Uploaded',
-        role: 'HQ Officer',
+        action: 'Approval Sheet Uploaded by HQ Reviewer',
+        role: 'HQ Reviewer',
         officer: actingOfficer,
         office: HQ_OFFICER.office,
         previousStage: oldStage,
         newStage: app.currentStage,
-        remarks: `Official signed External Approval Sheet [${sheetName}] uploaded by HQ Officer.`
+        remarks: `Signed External Approval Sheet [${sheetName}] uploaded and attached.`
       });
 
       this.updateApplication(app);
       return { success: true, application: app };
     },
 
-    hqCompleteFinalApproval: function (refNo, officerName, remarks) {
+    hqForwardToApprover: function (refNo, officerName, remarks, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'forward_to_approver')) {
+        return { success: false, message: 'Access Denied: Only HQ Reviewer can forward to HQ Approver.' };
+      }
+      if (!remarks || !remarks.trim()) {
+        return { success: false, message: 'Mandatory remarks must be provided when forwarding to HQ Approver.' };
+      }
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
+      if (!app.isPaid) {
+        return { success: false, message: 'Cannot forward to HQ Approver before citizen payment is completed.' };
+      }
       if (!app.approvalSheet) {
-        return { success: false, message: 'Please upload the HQ Approval Sheet before completing final approval.' };
+        return { success: false, message: 'Please upload the signed Approval Sheet before forwarding to HQ Approver.' };
       }
 
       const oldStage = app.currentStage;
       const actingOfficer = officerName || app.hqOfficerName || HQ_OFFICER.name;
+      app.hqReviewerName = actingOfficer;
+      app.hqReviewerRemarks = remarks.trim();
+      app.hqRemarks = remarks.trim();
+      app.status = STATUSES.SUBMITTED;
+      app.currentStage = STAGES.STAGE_10;
+      app.currentStageNum = 10;
+      app.assignedRole = 'hq_approver';
+
+      this.addHistoryEntry(app, {
+        action: 'Forwarded to HQ Approver for Final Decision',
+        role: 'HQ Reviewer',
+        officer: actingOfficer,
+        office: HQ_OFFICER.office,
+        previousStage: oldStage,
+        newStage: STAGES.STAGE_10,
+        remarks: app.hqReviewerRemarks
+      });
+
+      this.updateApplication(app);
+      return { success: true, application: app };
+    },
+
+    hqCompleteFinalApproval: function (refNo, officerName, remarks, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'issue_certificate')) {
+        return { success: false, message: 'Access Denied: Only HQ Approver can issue the final Approval Certificate.' };
+      }
+      const app = this.getApplication(refNo);
+      if (!app) return { success: false, message: 'Application not found.' };
+      if (!app.isPaid) {
+        return { success: false, message: 'Payment must be completed before issuing the Approval Certificate.' };
+      }
+      if (!app.approvalSheet) {
+        return { success: false, message: 'Uploaded Approval Sheet is required before issuing the Approval Certificate.' };
+      }
+      if (app.currentStage !== STAGES.STAGE_10 && app.currentStage !== STAGES.STAGE_9) {
+        return { success: false, message: 'Application must be forwarded to HQ Approver before final certificate issuance.' };
+      }
+
+      const oldStage = app.currentStage;
+      const actingOfficer = officerName || 'Karma Sonam Bhutia (HQ Approver)';
       const catCode = (app.categoryKey || 'TP').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
 
       app.status = STATUSES.APPROVED;
@@ -1410,28 +1544,32 @@
       this._computeApprovedValidity(app, new Date());
       app.dtoNotifiedOfIssuance = true;
       app.approvingOfficer = actingOfficer;
-      app.approvingDesignation = HQ_OFFICER.designation;
+      app.approvingDesignation = 'HQ Approver (Director, Tourism)';
       app.approvingOffice = HQ_OFFICER.office;
       app.hqApprovalStatus = 'Approved';
       app.hqApprovalDate = app.approvalDate;
       app.hqApprovedBy = actingOfficer;
-      app.hqRemarks = remarks || 'Final HQ approval completed with Approval Sheet attached. Approval Letter / Permission Certificate issued.';
+      app.hqApproverRemarks = (remarks && remarks.trim()) ? remarks.trim() : 'Final HQ approval granted. Approval Certificate issued.';
+      app.hqRemarks = app.hqApproverRemarks;
 
       this.addHistoryEntry(app, {
-        action: 'HQ Final Approval Completed & Approval Letter Issued',
-        role: 'HQ Officer',
+        action: 'Approval Certificate Issued by HQ Approver',
+        role: 'HQ Approver',
         officer: actingOfficer,
         office: HQ_OFFICER.office,
         previousStage: oldStage,
         newStage: STAGES.STAGE_12,
-        remarks: app.hqRemarks
+        remarks: app.hqApproverRemarks
       });
 
       this.updateApplication(app);
       return { success: true, application: app };
     },
 
-    hqReturnToDto: function (refNo, officerName, remarks) {
+    hqReturnToDto: function (refNo, officerName, remarks, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'return_to_dto')) {
+        return { success: false, message: 'Access Denied: Only HQ Reviewer can return applications to DTO.' };
+      }
       if (!remarks || !remarks.trim()) return { success: false, message: 'Mandatory remarks must be provided.' };
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
@@ -1444,8 +1582,8 @@
       app.hqRemarks = remarks.trim();
 
       this.addHistoryEntry(app, {
-        action: 'Returned by HQ to DTO',
-        role: 'HQ Officer',
+        action: 'Returned by HQ Reviewer to DTO',
+        role: 'HQ Reviewer',
         officer: officerName || app.hqOfficerName || HQ_OFFICER.name,
         office: HQ_OFFICER.office,
         previousStage: oldStage,
@@ -1457,10 +1595,17 @@
       return { success: true, application: app };
     },
 
-    hqReturnToCitizen: function (refNo, officerName, remarks) {
+    hqReturnToCitizen: function (refNo, officerName, remarks, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'return_to_citizen')) {
+        return { success: false, message: 'Access Denied: Unauthorized role for returning application to Applicant.' };
+      }
       if (!remarks || !remarks.trim()) return { success: false, message: 'Mandatory remarks must be provided.' };
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
+
+      const normRole = this.normalizeHqRole(actingRole || (app.currentStage === STAGES.STAGE_10 ? 'hq_approver' : 'hq_reviewer'));
+      const roleLabel = normRole === 'hq_approver' ? 'HQ Approver' : 'HQ Reviewer';
+      const defaultName = normRole === 'hq_approver' ? 'Karma Sonam Bhutia (HQ Approver)' : (app.hqOfficerName || HQ_OFFICER.name);
 
       const oldStage = app.currentStage;
       app.status = STATUSES.RETURNED;
@@ -1471,9 +1616,9 @@
       app.returnRemarks = remarks.trim();
 
       this.addHistoryEntry(app, {
-        action: 'Returned by HQ Officer to Citizen for Correction',
-        role: 'HQ Officer',
-        officer: officerName || app.hqOfficerName || HQ_OFFICER.name,
+        action: `Returned by ${roleLabel} to Applicant for Correction`,
+        role: roleLabel,
+        officer: officerName || defaultName,
         office: HQ_OFFICER.office,
         previousStage: oldStage,
         newStage: STAGES.STAGE_6,
@@ -1484,10 +1629,17 @@
       return { success: true, application: app };
     },
 
-    hqRejectApplication: function (refNo, officerName, remarks) {
+    hqRejectApplication: function (refNo, officerName, remarks, actingRole) {
+      if (actingRole && !this.canPerformHqAction(actingRole, 'reject')) {
+        return { success: false, message: 'Access Denied: Unauthorized role for HQ rejection.' };
+      }
       if (!remarks || !remarks.trim()) return { success: false, message: 'Mandatory rejection remarks must be provided.' };
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
+
+      const normRole = this.normalizeHqRole(actingRole || (app.currentStage === STAGES.STAGE_10 ? 'hq_approver' : 'hq_reviewer'));
+      const roleLabel = normRole === 'hq_approver' ? 'HQ Approver' : 'HQ Reviewer';
+      const defaultName = normRole === 'hq_approver' ? 'Karma Sonam Bhutia (HQ Approver)' : (app.hqOfficerName || HQ_OFFICER.name);
 
       const oldStage = app.currentStage;
       app.status = STATUSES.REJECTED;
@@ -1497,9 +1649,9 @@
       app.hqRemarks = remarks.trim();
 
       this.addHistoryEntry(app, {
-        action: 'Application Rejected by HQ Officer',
-        role: 'HQ Officer',
-        officer: officerName || app.hqOfficerName || HQ_OFFICER.name,
+        action: `Application Rejected by ${roleLabel}`,
+        role: roleLabel,
+        officer: officerName || defaultName,
         office: HQ_OFFICER.office,
         previousStage: oldStage,
         newStage: STAGES.STAGE_13,
@@ -1520,7 +1672,7 @@
 
       const oldStage = app.currentStage;
       const isHq = this.isHqApprovalRequired(app.categoryKey || app.category);
-      const returnRole = isHq ? 'hq' : 'dto';
+      const returnRole = isHq ? 'hq_reviewer' : 'dto';
       const nextStage = isHq ? STAGES.STAGE_9 : STAGES.STAGE_11;
       const nextStageNum = isHq ? 9 : 11;
 
@@ -1580,94 +1732,238 @@
       return { success: true, application: app };
     },
 
-    // Citizen requests extension (Allowed ONLY for Drone up to 15 days, and Event/Fair/Mela/Rally up to 7 days)
-    citizenRequestExtension: function (refNo, requestedDays, reason) {
+    // Citizen requests extension (Allowed ONLY for approved Drone Permission up to 15 additional days)
+    citizenRequestExtension: function (refNo, payloadOrDays, reasonArg) {
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
-      if (app.status !== STATUSES.APPROVED) {
-        return { success: false, message: 'Extensions can only be requested for approved permissions.' };
+      if (app.status !== STATUSES.APPROVED && app.currentStage !== STAGES.STAGE_12) {
+        return { success: false, message: 'Extensions can only be requested after the Drone Permission is approved and Approval Letter is issued.' };
       }
       if (!this.isExtensionAllowed(app.categoryKey || app.category)) {
-        return { success: false, message: `Extension requests are not permitted for ${app.category}.` };
+        return { success: false, message: `Extension requests are only permitted for Drone Permission.` };
+      }
+      if (app.extensionRequest && (app.extensionRequest.status === 'Pending TO Verification' || app.extensionRequest.status === 'Pending DTO Decision')) {
+        return { success: false, message: 'An extension request is already pending departmental review for this application.' };
+      }
+      if ((app.extensionGrantedDays || 0) >= 15 || (app.extensionRequest && app.extensionRequest.status === 'Approved')) {
+        return { success: false, message: 'Maximum permissible extension (15 additional days) has already been granted for this permission.' };
       }
 
-      const catCfg = this.getCategoryConfig(app.categoryKey || app.category);
-      const maxDays = catCfg.maxExtensionDays || 7;
-      const days = parseInt(requestedDays, 10);
+      const payload = (payloadOrDays && typeof payloadOrDays === 'object')
+        ? payloadOrDays
+        : { requestedDays: payloadOrDays, reason: reasonArg };
+
+      const maxDays = 15;
+      const reason = String(payload.reason || reasonArg || '').trim();
+      if (!reason) {
+        return { success: false, message: 'Please provide a reason / justification for the extension request.' };
+      }
+
+      let days = parseInt(payload.requestedDays, 10) || 0;
+      let startDateIso = payload.startDate ? String(payload.startDate).trim() : '';
+      let endDateIso = payload.endDate ? String(payload.endDate).trim() : '';
+      let startFormatted = '';
+      let endFormatted = '';
+
+      if (startDateIso || endDateIso) {
+        if (!startDateIso || !endDateIso) {
+          return { success: false, message: 'Please select both extension start date and end date.' };
+        }
+        const sObj = new Date(startDateIso + 'T00:00:00');
+        const eObj = new Date(endDateIso + 'T00:00:00');
+        if (isNaN(sObj.getTime()) || isNaN(eObj.getTime())) {
+          return { success: false, message: 'Invalid extension start or end date.' };
+        }
+        if (eObj < sObj) {
+          return { success: false, message: 'Extension end date cannot be earlier than the start date.' };
+        }
+        days = Math.round((eObj.getTime() - sObj.getTime()) / (24 * 60 * 60 * 1000)) + 1;
+        const fmt = d => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        startFormatted = fmt(sObj);
+        endFormatted = fmt(eObj);
+      }
+
       if (!days || days < 1 || days > maxDays) {
-        return { success: false, message: `Requested extension must be between 1 and ${maxDays} days.` };
+        return { success: false, message: `Requested extension must be between 1 and ${maxDays} additional days.` };
       }
-      if (!reason || !reason.trim()) {
-        return { success: false, message: 'Please provide justification remarks for the extension request.' };
-      }
+
+      // Preserve original permission validity metadata if not yet captured
+      if (!app.originalApprovalDate) app.originalApprovalDate = app.approvalDate || app.lastUpdated || '-';
+      if (!app.originalStartDate) app.originalStartDate = app.approvedStartDate || '-';
+      if (!app.originalExpiryDate) app.originalExpiryDate = app.approvedExpiryDate || '-';
+      if (!app.originalValidityLabel) app.originalValidityLabel = app.validityLabel || '-';
 
       const nowStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const reqId = 'EXT-' + Date.now();
+      app.assignedRole = 'to';
       app.extensionRequest = {
+        id: reqId,
         requested: true,
-        status: 'Pending DTO Decision',
+        status: 'Pending TO Verification',
         requestedDays: days,
-        reason: reason.trim(),
+        startDate: startDateIso,
+        endDate: endDateIso,
+        startDateFormatted: startFormatted,
+        endDateFormatted: endFormatted,
+        reason: reason,
+        supportingDoc: payload.supportingDoc || null,
         requestedDate: nowStr,
+        toVerifiedBy: null,
+        toVerifiedDate: null,
+        toRemarks: null,
         decidedBy: null,
         decisionDate: null,
         decisionRemarks: null,
         revisedValidUntil: null
       };
 
+      if (!Array.isArray(app.extensionHistory)) app.extensionHistory = [];
+      app.extensionHistory.push({
+        id: reqId,
+        requestedDate: nowStr,
+        startDate: startFormatted || startDateIso || '-',
+        endDate: endFormatted || endDateIso || '-',
+        requestedDays: days,
+        reason: reason,
+        supportingDoc: payload.supportingDoc ? payload.supportingDoc.fileName : null,
+        status: 'Pending TO Verification',
+        decidedBy: null,
+        decisionDate: null,
+        decisionRemarks: null,
+        revisedValidity: null
+      });
+
+      const dateSpanText = (startFormatted && endFormatted) ? `${startFormatted} to ${endFormatted} (${days} days)` : `+${days} day(s)`;
       this.addHistoryEntry(app, {
-        action: `Extension Requested (+${days} Days)`,
+        action: `Extension Requested (${dateSpanText})`,
         role: 'Citizen',
         officer: app.applicantName,
         office: 'Applicant Portal',
         previousStage: app.currentStage,
         newStage: app.currentStage,
-        remarks: `Extension request of ${days} day(s) submitted and routed to DTO. Reason: ${reason.trim()}`
+        remarks: `Extension request (${dateSpanText}) submitted and routed to Tourism Officer (TO) for verification. Original validity (${app.originalValidityLabel}) remains unchanged. Reason: ${reason}`
       });
 
       this.updateApplication(app);
       return { success: true, application: app };
     },
 
-    // DTO decides extension request (Even for Drone Permission whose original approval is HQ-level)
+    // TO verifies Drone Extension Request and forwards to DTO
+    toForwardExtensionToDto: function (refNo, officerName, remarks) {
+      const app = this.getApplication(refNo);
+      if (!app) return { success: false, message: 'Application not found.' };
+      if (!app.extensionRequest || app.extensionRequest.status !== 'Pending TO Verification') {
+        return { success: false, message: 'No extension request pending TO verification.' };
+      }
+
+      const officeInfo = DISTRICT_OFFICES[app.district] || DISTRICT_OFFICES['Gangtok'];
+      const actingOfficer = officerName || officeInfo.toName || 'Tourism Officer (TO)';
+      const nowStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const cleanRemarks = (remarks && remarks.trim()) ? remarks.trim() : 'Verified by TO and forwarded to DTO for extension decision.';
+
+      app.extensionRequest.status = 'Pending DTO Decision';
+      app.extensionRequest.toVerifiedBy = actingOfficer;
+      app.extensionRequest.toVerifiedDate = nowStr;
+      app.extensionRequest.toRemarks = cleanRemarks;
+      app.assignedRole = 'dto';
+
+      if (Array.isArray(app.extensionHistory)) {
+        const hItem = app.extensionHistory.find(h => h.id === app.extensionRequest.id) || app.extensionHistory[app.extensionHistory.length - 1];
+        if (hItem) hItem.status = 'Pending DTO Decision';
+      }
+
+      this.addHistoryEntry(app, {
+        action: 'Extension Request Verified by TO & Forwarded to DTO',
+        role: 'Tourism Officer (TO)',
+        officer: actingOfficer,
+        office: officeInfo.office,
+        previousStage: app.currentStage,
+        newStage: app.currentStage,
+        remarks: cleanRemarks
+      });
+
+      this.updateApplication(app);
+      return { success: true, application: app };
+    },
+
+    // DTO decides extension request (for approved Drone Permission)
     dtoDecideExtension: function (refNo, decision, officerName, remarks) {
       const app = this.getApplication(refNo);
       if (!app) return { success: false, message: 'Application not found.' };
-      if (!app.extensionRequest || !app.extensionRequest.requested) {
-        return { success: false, message: 'No active extension request found for this application.' };
+      if (!app.extensionRequest || !app.extensionRequest.requested || app.extensionRequest.status !== 'Pending DTO Decision') {
+        return { success: false, message: 'No pending extension request found for this application.' };
       }
-      if (!remarks || !remarks.trim()) {
-        return { success: false, message: 'Mandatory remarks explaining the extension decision must be provided.' };
+
+      const approved = (decision === 'Approved');
+      const cleanRemarks = String(remarks || '').trim();
+      if (!approved && !cleanRemarks) {
+        return { success: false, message: 'Rejection remarks are mandatory when rejecting an extension request.' };
+      }
+      const days = parseInt(app.extensionRequest.requestedDays, 10) || 0;
+      if (approved && (days < 1 || days > 15 || ((app.extensionGrantedDays || 0) + days) > 15)) {
+        return { success: false, message: 'Cannot approve extension exceeding the maximum permissible 15 additional days.' };
       }
 
       const officeInfo = DISTRICT_OFFICES[app.district] || DISTRICT_OFFICES['Gangtok'];
       const actingOfficer = officerName || officeInfo.dtoName;
       const nowDate = new Date();
       const nowStr = nowDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-      const approved = (decision === 'Approved');
+      const finalRemarks = cleanRemarks || (approved ? `Extension of +${days} day(s) approved by DTO.` : '');
+
+      // Preserve original validity metadata before any update
+      if (!app.originalApprovalDate) app.originalApprovalDate = app.approvalDate || '-';
+      if (!app.originalStartDate) app.originalStartDate = app.approvedStartDate || '-';
+      if (!app.originalExpiryDate) app.originalExpiryDate = app.approvedExpiryDate || '-';
+      if (!app.originalValidityLabel) app.originalValidityLabel = app.validityLabel || '-';
 
       app.extensionRequest.status = approved ? 'Approved' : 'Rejected';
       app.extensionRequest.decidedBy = actingOfficer;
+      app.extensionRequest.decidedOffice = officeInfo.office;
       app.extensionRequest.decisionDate = nowStr;
-      app.extensionRequest.decisionRemarks = remarks.trim();
+      app.extensionRequest.decisionRemarks = finalRemarks;
 
+      let revisedValidityText = null;
       if (approved) {
-        const baseExp = app.approvedExpiryDateIso ? new Date(app.approvedExpiryDateIso) : new Date(nowDate.getTime() + (15 * 24 * 60 * 60 * 1000));
-        const revDate = new Date(baseExp.getTime() + (app.extensionRequest.requestedDays * 24 * 60 * 60 * 1000));
-        const revStr = revDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        let revStr = app.extensionRequest.endDateFormatted;
+        let revIso = app.extensionRequest.endDate;
+        if (!revStr || !revIso) {
+          const baseExp = app.approvedExpiryDateIso ? new Date(app.approvedExpiryDateIso) : new Date(nowDate.getTime() + (15 * 24 * 60 * 60 * 1000));
+          const revDate = new Date(baseExp.getTime() + (days * 24 * 60 * 60 * 1000));
+          revStr = revDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+          revIso = revDate.toISOString().slice(0, 10);
+        }
         app.extensionRequest.revisedValidUntil = revStr;
         app.approvedExpiryDate = revStr;
-        app.approvedExpiryDateIso = revDate.toISOString().slice(0, 10);
-        app.validityLabel = `${app.approvedStartDate || app.approvalDate || ''} to ${revStr} (Extended +${app.extensionRequest.requestedDays} Days)`.trim();
+        app.approvedExpiryDateIso = revIso;
+        revisedValidityText = `${app.originalStartDate !== '-' ? app.originalStartDate : (app.approvedStartDate || app.approvalDate || '')} to ${revStr} (Extended +${days} Days)`.trim();
+        app.validityLabel = revisedValidityText;
+        app.extensionGrantedDays = (app.extensionGrantedDays || 0) + days;
+        app.hasRevisedApprovalLetter = true;
+        app.revisedLetterGeneratedAt = nowStr;
+        app.extensionApprovalDate = nowStr;
+        app.extensionApprovedBy = actingOfficer;
+        app.extensionApprovedOffice = officeInfo.office;
+      }
+
+      if (Array.isArray(app.extensionHistory)) {
+        const hItem = app.extensionHistory.find(h => h.id === app.extensionRequest.id) || app.extensionHistory[app.extensionHistory.length - 1];
+        if (hItem) {
+          hItem.status = app.extensionRequest.status;
+          hItem.decidedBy = actingOfficer;
+          hItem.decisionDate = nowStr;
+          hItem.decisionRemarks = finalRemarks;
+          hItem.revisedValidity = revisedValidityText;
+        }
       }
 
       this.addHistoryEntry(app, {
-        action: `Extension Request ${approved ? 'Approved' : 'Rejected'} by DTO`,
+        action: approved ? `Extension Approved (+${days} Days) & Revised Letter Generated` : 'Extension Request Rejected by DTO',
         role: 'District Tourism Officer (DTO)',
         officer: actingOfficer,
         office: officeInfo.office,
         previousStage: app.currentStage,
         newStage: app.currentStage,
-        remarks: `${approved ? 'Extended by +' + app.extensionRequest.requestedDays + ' day(s).' : 'Extension rejected.'} Remarks: ${remarks.trim()}`
+        remarks: `${approved ? 'Extended validity to ' + app.approvedExpiryDate + '.' : 'Original validity unchanged (' + app.originalValidityLabel + ').'} Remarks: ${finalRemarks}`
       });
 
       this.updateApplication(app);
@@ -1841,8 +2137,29 @@
       const hasSheet = Boolean(app.approvalSheet);
 
       if (status === STATUSES.APPROVED || st === STAGES.STAGE_12) {
-        if (role === 'dto' && app.extensionRequest && app.extensionRequest.status === 'Pending DTO Decision') {
-          return { statusLabel: 'Drone Extension Requested', badgeClass: 'bg-warning text-dark', nextAction: 'Review Extension Request', authority: `DTO (${app.district})`, actionRequired: true };
+        if (app.extensionRequest && app.extensionRequest.status === 'Pending TO Verification') {
+          if (role === 'to') {
+            return { statusLabel: 'Drone Extension – Pending TO Verification', badgeClass: 'bg-warning text-dark', nextAction: 'Verify & Forward Extension to DTO', authority: `TO (${app.district})`, actionRequired: true };
+          }
+          return { statusLabel: 'Extension Request – Pending TO Verification', badgeClass: 'bg-warning text-dark', nextAction: 'Awaiting TO Verification & Forwarding to DTO', authority: `TO (${app.district})`, actionRequired: false };
+        }
+        if (app.extensionRequest && app.extensionRequest.status === 'Pending DTO Decision') {
+          if (role === 'dto') {
+            return { statusLabel: 'Drone Extension Requested', badgeClass: 'bg-warning text-dark', nextAction: 'Review Extension Request', authority: `DTO (${app.district})`, actionRequired: true };
+          }
+          return { statusLabel: 'Extension Request – Pending DTO Approval', badgeClass: 'bg-warning text-dark', nextAction: 'Awaiting DTO Extension Decision (Original permission remains active)', authority: `DTO (${app.district})`, actionRequired: false };
+        }
+        if (app.extensionRequest && app.extensionRequest.status === 'Approved') {
+          if (role === 'citizen') {
+            return { statusLabel: 'Extension Approved', badgeClass: 'bg-success text-white', nextAction: 'Download Revised Approval Letter', authority: `DTO (${app.district})`, actionRequired: true };
+          }
+          return { statusLabel: 'Extension Approved (Revised Letter Issued)', badgeClass: 'bg-success text-white', nextAction: 'Extension request completed', authority: `DTO (${app.district})`, actionRequired: false };
+        }
+        if (app.extensionRequest && app.extensionRequest.status === 'Rejected') {
+          if (role === 'citizen') {
+            return { statusLabel: 'Extension Rejected', badgeClass: 'bg-danger text-white', nextAction: 'Original permission remains valid (See DTO remarks)', authority: `DTO (${app.district})`, actionRequired: false };
+          }
+          return { statusLabel: 'Extension Rejected', badgeClass: 'bg-secondary text-white', nextAction: 'Extension request completed', authority: `DTO (${app.district})`, actionRequired: false };
         }
         return {
           statusLabel: 'Approval Letter Issued',
@@ -1855,7 +2172,7 @@
 
       if (status === STATUSES.REJECTED || st === STAGES.STAGE_13) {
         return {
-          statusLabel: 'Rejected',
+          statusLabel: role === 'citizen' ? 'Application Rejected' : 'Rejected',
           badgeClass: 'bg-danger text-white',
           nextAction: 'Application Rejected – View Remarks',
           authority: 'Closed',
@@ -1865,7 +2182,7 @@
 
       if (status === STATUSES.RETURNED || st === STAGES.STAGE_6) {
         return {
-          statusLabel: 'Returned to Applicant',
+          statusLabel: role === 'citizen' ? 'Returned for Correction' : 'Returned to Applicant',
           badgeClass: 'bg-warning text-dark',
           nextAction: role === 'citizen' ? 'Correct application and resubmit' : 'No action required – Await Applicant',
           authority: 'Citizen / Applicant',
@@ -1875,7 +2192,7 @@
 
       if (st === STAGES.STAGE_8 || status === STATUSES.PAYMENT_PENDING) {
         return {
-          statusLabel: 'Awaiting Payment',
+          statusLabel: role === 'citizen' ? 'Payment Pending' : 'Awaiting Payment',
           badgeClass: 'bg-warning text-dark',
           nextAction: role === 'citizen' ? 'Complete Online Payment' : 'No action required – Awaiting Citizen Payment',
           authority: 'Citizen / Applicant',
@@ -1933,45 +2250,60 @@
         };
       }
 
+      const isHqRev = (role === 'hq' || role === 'hq_reviewer');
+      const isHqApp = (role === 'hq_approver');
+
       if (st === STAGES.STAGE_4) {
         return {
-          statusLabel: 'Pending HQ Review',
+          statusLabel: role === 'citizen' ? 'Under HQ Review' : 'Pending HQ Review',
           badgeClass: 'bg-primary text-white',
-          nextAction: role === 'hq' ? (hasSheet ? 'Mark for Payment / Forward' : 'View Summary & Mark Under Review') : 'Awaiting Headquarters Review',
-          authority: 'HQ Reviewing Officer',
-          actionRequired: role === 'hq'
+          nextAction: isHqRev ? (hasSheet ? 'Activate Payment / Review' : 'View Summary, Upload Sheet & Activate Payment') : 'Awaiting HQ Reviewer',
+          authority: 'HQ Reviewer',
+          actionRequired: isHqRev
         };
       }
 
       if (st === STAGES.STAGE_4_UNDER_REVIEW || status === STATUSES.UNDER_HQ_REVIEW) {
         return {
-          statusLabel: 'Under Review by Headquarters',
+          statusLabel: role === 'citizen' ? 'Under HQ Review' : 'Under Review by Headquarters',
           badgeClass: 'bg-info-subtle text-info-emphasis border border-info-subtle',
-          nextAction: role === 'hq'
-            ? (hasSheet ? 'Mark for Payment' : 'Upload External Approval Sheet')
+          nextAction: isHqRev
+            ? (hasSheet ? 'Activate Payment' : 'Upload Approval Sheet & Activate Payment')
             : 'Under Review – No action required from applicant',
-          authority: 'HQ Reviewing Officer',
-          actionRequired: role === 'hq'
+          authority: 'HQ Reviewer',
+          actionRequired: isHqRev
         };
       }
 
       if (st === STAGES.STAGE_4B) {
         return {
-          statusLabel: 'Pending HQ Decision',
+          statusLabel: role === 'citizen' ? 'Under HQ Review' : 'Pending HQ Review',
           badgeClass: 'bg-primary text-white',
-          nextAction: role === 'hq' ? (hasSheet ? 'Mark for Payment / Return / Reject' : 'Upload External Approval Sheet & Mark for Payment') : 'Awaiting HQ Decision',
-          authority: 'HQ Decision Officer',
-          actionRequired: role === 'hq'
+          nextAction: isHqRev ? 'Upload Approval Sheet & Activate Payment' : 'Awaiting HQ Reviewer',
+          authority: 'HQ Reviewer',
+          actionRequired: isHqRev
         };
       }
 
-      if (st === STAGES.STAGE_9 || st === STAGES.STAGE_10) {
+      if (st === STAGES.STAGE_9) {
         return {
-          statusLabel: 'Payment Completed',
+          statusLabel: role === 'citizen' ? 'Payment Completed – Under HQ Review' : 'Payment Completed – Ready to Forward',
           badgeClass: 'bg-success-subtle text-success border border-success-subtle',
-          nextAction: role === 'hq' ? 'Perform Final Verification & Issue Approval Letter' : 'Awaiting HQ Final Verification',
-          authority: 'HQ Final Verification',
-          actionRequired: role === 'hq'
+          nextAction: isHqRev
+            ? (hasSheet ? 'Forward to HQ Approver' : 'Upload Approval Sheet, then Forward to HQ Approver')
+            : 'Awaiting HQ Reviewer Forwarding',
+          authority: 'HQ Reviewer',
+          actionRequired: isHqRev
+        };
+      }
+
+      if (st === STAGES.STAGE_10) {
+        return {
+          statusLabel: 'Awaiting Final HQ Approval',
+          badgeClass: 'bg-primary text-white',
+          nextAction: isHqApp ? 'Review & Issue Approval Certificate' : 'Awaiting HQ Approver Final Decision',
+          authority: 'HQ Approver',
+          actionRequired: isHqApp
         };
       }
 

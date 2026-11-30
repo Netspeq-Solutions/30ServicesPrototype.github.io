@@ -1481,34 +1481,49 @@
     </div>
   </div>
 
-  <!-- Modal 6: Citizen Extension Request Modal (Drone up to 15d; Event/Fair/Mela/Rally up to 1w) -->
+  <!-- Modal 6: Citizen Extension Request Modal (Drone Permission only, up to 15 additional days) -->
   <div class="modal fade" id="citizenExtensionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header bg-warning text-dark py-2.5">
-          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-clock-history me-2"></i>Request Permission Validity Extension</h5>
+          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-clock-history me-2"></i>Apply for Drone Permission Extension</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body small">
           <input type="hidden" id="extModalArn">
           <div class="p-2.5 bg-light border rounded mb-3">
-            <div><strong>Application ID:</strong> <span class="font-monospace text-primary" id="extModalArnText">-</span></div>
+            <div><strong>Original Application Reference (ARN):</strong> <span class="font-monospace text-primary" id="extModalArnText">-</span></div>
             <div><strong>Category:</strong> <span id="extModalCategory">-</span></div>
-            <div><strong>Permissible Extension:</strong> <span class="text-success fw-semibold" id="extModalMaxNote">-</span></div>
+            <div><strong>Original Permission Validity:</strong> <span class="fw-semibold text-dark" id="extModalOrigValidity">-</span></div>
+            <div><strong>Maximum Permissible Extension:</strong> <span class="text-success fw-semibold" id="extModalMaxNote">Up to 15 additional day(s)</span></div>
+          </div>
+          <div class="row g-2 mb-2.5">
+            <div class="col-6">
+              <label for="extStartDate" class="form-label fw-semibold">Requested Start Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control form-control-sm" id="extStartDate" onchange="updateExtensionDurationPreview()">
+            </div>
+            <div class="col-6">
+              <label for="extEndDate" class="form-label fw-semibold">Requested End Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control form-control-sm" id="extEndDate" onchange="updateExtensionDurationPreview()">
+            </div>
+            <div class="col-12">
+              <div id="extCalcDaysBadge" class="small fw-semibold text-primary">Select start and end dates (max 15 additional days).</div>
+            </div>
           </div>
           <div class="mb-2.5">
-            <label for="extDaysInput" class="form-label fw-semibold">Additional Days Requested <span class="text-danger">*</span></label>
-            <input type="number" class="form-control form-control-sm" id="extDaysInput" min="1" max="15" value="7">
+            <label for="extReasonInput" class="form-label fw-semibold">Reason / Justification for Extension <span class="text-danger">*</span></label>
+            <textarea class="form-control form-control-sm" id="extReasonInput" rows="3" required placeholder="Explain why the Drone Permission validity extension is required..."></textarea>
           </div>
           <div class="mb-2">
-            <label for="extReasonInput" class="form-label fw-semibold">Justification / Reason for Extension <span class="text-danger">*</span></label>
-            <textarea class="form-control form-control-sm" id="extReasonInput" rows="3" required placeholder="Explain why the validity extension is required..."></textarea>
+            <label for="extSupportDocInput" class="form-label fw-semibold">Supporting Document <span class="text-muted fw-normal">(Optional)</span></label>
+            <input type="file" class="form-control form-control-sm" id="extSupportDocInput" accept=".pdf,.jpg,.jpeg,.png">
           </div>
-          <div class="text-muted" style="font-size: 0.75rem;">Extension requests are decided by the District Tourism Officer (DTO), including for Drone Permission.</div>
+          <div id="extValidationAlert" class="alert alert-danger py-1.5 px-2.5 small d-none mb-2"></div>
+          <div class="text-muted" style="font-size: 0.75rem;">Original permission validity remains unchanged until the extension request is approved.</div>
         </div>
         <div class="modal-footer bg-light py-2">
           <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-sm btn-warning text-dark fw-semibold" onclick="executeCitizenExtension()">Submit Extension Request to DTO</button>
+          <button type="button" class="btn btn-sm btn-warning text-dark fw-semibold" onclick="executeCitizenExtension()">Submit Request</button>
         </div>
       </div>
     </div>
@@ -1626,17 +1641,24 @@
         const stats = scenario.stats;
         let apps = [];
 
-        // Build applications strictly according to the active scenario level
+        // Build applications according to active scenario + live submissions
         if (scenarioKey === 'scenarioA') {
-          // Scenario A: First-time citizen has 0 applications
+          // Live Portal: start empty, then hydrate any citizen submissions & live WorkflowEngine records
           apps = [];
+          const storedSubs = getStoredSubmissions();
+          const existingRefs = new Set();
+          storedSubs.forEach(sub => {
+            if (sub && sub.refNo && !existingRefs.has(sub.refNo)) {
+              existingRefs.add(sub.refNo);
+              apps.unshift(sub);
+            }
+          });
         } else if (scenarioKey === 'scenarioB') {
           // Scenario B: Citizen with 1 Draft application
           apps = JSON.parse(JSON.stringify(scenario.applications));
         } else if (scenarioKey === 'scenarioC') {
           // Scenario C: Citizen with Submitted / Ongoing / Approved applications
           apps = JSON.parse(JSON.stringify(scenario.applications));
-          // Prepend any session citizen submissions that match this citizen or are newly submitted
           const storedSubs = getStoredSubmissions();
           const existingRefs = new Set(apps.map(a => a.refNo));
           storedSubs.forEach(sub => {
@@ -1657,9 +1679,11 @@
             const live = allEngineApps.find(e => e.refNo === a.refNo);
             return live ? Object.assign({}, a, live) : a;
           });
-          if (scenarioKey === 'scenarioC') {
-            allEngineApps.filter(e => e.currentStage === WorkflowEngine.STAGES.STAGE_8).forEach(payApp => {
-              if (!apps.some(a => a.refNo === payApp.refNo)) apps.unshift(payApp);
+          if (scenarioKey === 'scenarioA' || scenarioKey === 'scenarioC') {
+            allEngineApps.forEach(engApp => {
+              if (engApp && engApp.refNo && !apps.some(a => a.refNo === engApp.refNo)) {
+                apps.unshift(engApp);
+              }
             });
           }
           if (scenarioKey === 'scenarioE') {
@@ -1785,14 +1809,12 @@
           window.activeOngoingRef = null;
         }
 
-        // Priority 2: Approved Application Card & Table Banners (Scenario C & Scenario E)
+        // Priority 2: Approved Application Card & Table Banners
         const approvedCard = document.getElementById('approvedApplicationCard');
-        const approvedApp = (scenarioKey === 'scenarioC' || scenarioKey === 'scenarioE')
-          ? apps.find(a => {
-              const st = (a.status || '').toUpperCase();
-              return st === 'APPROVED' || (typeof WorkflowEngine !== 'undefined' && a.currentStage === WorkflowEngine.STAGES.STAGE_12);
-            })
-          : null;
+        const approvedApp = apps.find(a => {
+          const st = (a.status || '').toUpperCase();
+          return st === 'APPROVED' || (typeof WorkflowEngine !== 'undefined' && a.currentStage === WorkflowEngine.STAGES.STAGE_12);
+        });
 
         const tableBanner = document.getElementById('tableApprovedCertBanner');
         const fullTableBanner = document.getElementById('fullTableApprovedCertBanner');
@@ -2043,11 +2065,14 @@
           const retNote = (latestRemarks && (app.status === WorkflowEngine.STATUSES.RETURNED || (app.status || '').toUpperCase().includes('RETURN')))
             ? `<div class="text-danger small mt-1" style="font-size: 0.72rem;"><i class="bi bi-chat-left-text me-1"></i><strong>Remarks:</strong> ${latestRemarks}</div>`
             : '';
+          const extRejNote = (app.extensionRequest && app.extensionRequest.status === 'Rejected' && app.extensionRequest.decisionRemarks)
+            ? `<div class="text-danger small mt-1" style="font-size: 0.72rem;"><i class="bi bi-x-circle me-1"></i><strong>Extension Rejected:</strong> ${app.extensionRequest.decisionRemarks}</div>`
+            : '';
           return `
             <div>
               <span class="badge ${sn.badgeClass}">${sn.statusLabel}</span>
               <div class="text-muted small mt-1" style="font-size: 0.73rem;"><strong>Next:</strong> ${sn.nextAction}</div>
-              ${retNote}
+              ${retNote}${extRejNote}
             </div>
           `;
         }
@@ -2089,23 +2114,38 @@
             </div>
           `;
         } else if (isAppApproved) {
+          const canApplyExt = typeof WorkflowEngine !== 'undefined' && typeof WorkflowEngine.canRequestExtension === 'function'
+            ? WorkflowEngine.canRequestExtension(app)
+            : (isExtEligible && !extStatus);
+          const hasRevised = Boolean(app.hasRevisedApprovalLetter && extStatus === 'Approved');
           html += `
-            <div class="d-inline-flex align-items-center justify-content-end gap-1.5 text-nowrap">
-              <button type="button" class="btn btn-sm btn-success py-1 px-2.5 fw-semibold shadow-xs d-inline-flex align-items-center gap-1 text-nowrap" title="Download Official Permission Letter" onclick="downloadCertificateDirect('${app.refNo}')">
-                <i class="bi bi-file-earmark-arrow-down-fill"></i>
-                <span>Letter</span>
-              </button>
+            <div class="d-inline-flex align-items-center justify-content-end gap-1.5 text-nowrap flex-wrap">
+              ${hasRevised ? `
+                <a href="permission-letter.html?arn=${encodeURIComponent(app.refNo)}&version=revised" target="_blank" class="btn btn-sm btn-success py-1 px-2.5 fw-semibold shadow-xs d-inline-flex align-items-center gap-1 text-nowrap" title="Download Revised Approval Letter">
+                  <i class="bi bi-file-earmark-arrow-down-fill"></i>
+                  <span>Revised Letter</span>
+                </a>
+                <a href="permission-letter.html?arn=${encodeURIComponent(app.refNo)}&version=original" target="_blank" class="btn btn-sm btn-outline-secondary py-1 px-2 fw-semibold d-inline-flex align-items-center gap-1 text-nowrap" title="View Original Approval Letter">
+                  <i class="bi bi-file-earmark-text"></i>
+                  <span>Original</span>
+                </a>
+              ` : `
+                <button type="button" class="btn btn-sm btn-success py-1 px-2.5 fw-semibold shadow-xs d-inline-flex align-items-center gap-1 text-nowrap" title="Download Official Permission Letter" onclick="downloadCertificateDirect('${app.refNo}')">
+                  <i class="bi bi-file-earmark-arrow-down-fill"></i>
+                  <span>Letter</span>
+                </button>
+              `}
               ${app.approvalSheet ? `
                 <button type="button" class="btn btn-sm btn-outline-primary py-1 px-2 fw-semibold d-inline-flex align-items-center gap-1 text-nowrap" title="Download HQ Approval Sheet" onclick="downloadApprovalSheetDirect('${app.refNo}')">
                   <i class="bi bi-file-earmark-text"></i>
                   <span>Sheet</span>
                 </button>
               ` : ''}
-              ${isExtEligible && !extStatus ? `
-                <button type="button" class="btn btn-sm btn-outline-warning text-dark py-1 px-2 fw-semibold" title="Request Extension" onclick="openCitizenExtensionModal('${app.refNo}')">
-                  <i class="bi bi-clock-history"></i> Extend
+              ${canApplyExt ? `
+                <button type="button" class="btn btn-sm btn-outline-warning text-dark py-1 px-2 fw-semibold" title="Apply for Drone Permission Extension (Max 15 Days)" onclick="openCitizenExtensionModal('${app.refNo}')">
+                  <i class="bi bi-clock-history"></i> Apply for Extension
                 </button>
-              ` : (extStatus ? `<span class="badge bg-info-subtle text-info border small">Ext: ${extStatus}</span>` : '')}
+              ` : ''}
               <button type="button" class="btn btn-sm btn-outline-primary py-1 px-2 fw-semibold shadow-xs d-inline-flex align-items-center gap-1 text-nowrap" title="Track Application Lifecycle" onclick="openTrackingFor('${app.refNo}')">
                 <i class="bi bi-geo-alt"></i>
                 <span>Track</span>
@@ -2198,7 +2238,11 @@
           } else if (n.actionType === 'PAY_NOW' || lbl.includes('pay')) {
             actionBtn = `<button type="button" class="btn btn-sm btn-warning text-dark py-0 px-2 fw-semibold" onclick="openNotifAction('${n.id || ''}', '${n.refNo || ''}', 'pay')">Pay Now</button>`;
           } else if (n.actionType === 'DOWNLOAD_CERT' || lbl.includes('letter') || lbl.includes('certificate')) {
-            actionBtn = `<button type="button" class="btn btn-sm btn-success py-0 px-2" onclick="openNotifAction('${n.id || ''}', '${n.refNo || ''}', 'cert')">Download Letter</button>`;
+            const liveApp = (n.refNo && typeof WorkflowEngine !== 'undefined') ? WorkflowEngine.getApplication(n.refNo) : null;
+            const extBtn = (liveApp && WorkflowEngine.canRequestExtension(liveApp))
+              ? ` <button type="button" class="btn btn-sm btn-outline-warning text-dark py-0 px-2 fw-semibold" onclick="openCitizenExtensionModal('${n.refNo}')"><i class="bi bi-clock-history me-1"></i>Apply for Extension</button>`
+              : '';
+            actionBtn = `<button type="button" class="btn btn-sm btn-success py-0 px-2" onclick="openNotifAction('${n.id || ''}', '${n.refNo || ''}', 'cert')">Download Letter</button>${extBtn}`;
           }
 
           const item = document.createElement('div');
@@ -2856,35 +2900,107 @@
       function openCitizenExtensionModal(refNo) {
         const app = window.WorkflowEngine ? WorkflowEngine.getApplication(refNo) : null;
         if (!app) return;
-        const cfg = WorkflowEngine.getCategoryConfig(app.categoryKey || app.category);
-        if (!cfg.extensionAllowed) {
-          alert('Extension requests are not permitted for ' + app.category + '.');
+        if (!WorkflowEngine.canRequestExtension(app)) {
+          alert('This application is not eligible for an extension request.');
           return;
         }
-        const maxDays = cfg.maxExtensionDays || 7;
         document.getElementById('extModalArn').value = app.refNo;
         document.getElementById('extModalArnText').textContent = app.refNo;
         document.getElementById('extModalCategory').textContent = app.category;
-        document.getElementById('extModalMaxNote').textContent = 'Up to ' + maxDays + ' additional day(s)';
-        const inp = document.getElementById('extDaysInput');
-        inp.max = maxDays;
-        inp.value = Math.min(7, maxDays);
+        document.getElementById('extModalOrigValidity').textContent = app.originalValidityLabel || app.validityLabel || ((app.approvedStartDate || '-') + ' to ' + (app.approvedExpiryDate || '-'));
+        document.getElementById('extModalMaxNote').textContent = 'Up to 15 additional day(s) maximum';
+
+        const baseExp = app.approvedExpiryDateIso ? new Date(app.approvedExpiryDateIso + 'T00:00:00') : new Date();
+        const defStart = new Date(baseExp.getTime() + (1 * 24 * 60 * 60 * 1000));
+        const defEnd = new Date(defStart.getTime() + (6 * 24 * 60 * 60 * 1000)); // 7 days inclusive
+        document.getElementById('extStartDate').value = defStart.toISOString().slice(0, 10);
+        document.getElementById('extEndDate').value = defEnd.toISOString().slice(0, 10);
         document.getElementById('extReasonInput').value = '';
-        new bootstrap.Modal(document.getElementById('citizenExtensionModal')).show();
+        const fileInp = document.getElementById('extSupportDocInput');
+        if (fileInp) fileInp.value = '';
+        const errBox = document.getElementById('extValidationAlert');
+        if (errBox) { errBox.classList.add('d-none'); errBox.textContent = ''; }
+        updateExtensionDurationPreview();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('citizenExtensionModal')).show();
+      }
+
+      function updateExtensionDurationPreview() {
+        const sVal = document.getElementById('extStartDate').value;
+        const eVal = document.getElementById('extEndDate').value;
+        const badgeEl = document.getElementById('extCalcDaysBadge');
+        if (!sVal || !eVal) {
+          badgeEl.className = 'small fw-semibold text-muted';
+          badgeEl.textContent = 'Select start and end dates (max 15 additional days).';
+          return 0;
+        }
+        const sObj = new Date(sVal + 'T00:00:00');
+        const eObj = new Date(eVal + 'T00:00:00');
+        if (eObj < sObj) {
+          badgeEl.className = 'small fw-semibold text-danger';
+          badgeEl.textContent = 'End date cannot be earlier than start date.';
+          return -1;
+        }
+        const days = Math.round((eObj.getTime() - sObj.getTime()) / (24 * 60 * 60 * 1000)) + 1;
+        if (days > 15) {
+          badgeEl.className = 'small fw-semibold text-danger';
+          badgeEl.textContent = `Requested ${days} days exceeds the maximum permissible 15 additional days.`;
+        } else {
+          badgeEl.className = 'small fw-semibold text-success';
+          badgeEl.textContent = `Requested Extension Duration: ${days} day(s) (within 15-day limit).`;
+        }
+        return days;
       }
 
       function executeCitizenExtension() {
         const refNo = document.getElementById('extModalArn').value;
-        const days = document.getElementById('extDaysInput').value;
+        const startDate = document.getElementById('extStartDate').value;
+        const endDate = document.getElementById('extEndDate').value;
         const reason = document.getElementById('extReasonInput').value.trim();
-        const res = WorkflowEngine.citizenRequestExtension(refNo, days, reason);
+        const errBox = document.getElementById('extValidationAlert');
+        const showErr = (msg) => {
+          if (errBox) { errBox.textContent = msg; errBox.classList.remove('d-none'); }
+          else alert(msg);
+        };
+
+        const days = updateExtensionDurationPreview();
+        if (!startDate || !endDate || days < 1) {
+          showErr('Please select valid extension start and end dates.');
+          return;
+        }
+        if (days > 15) {
+          showErr('Requested extension cannot exceed the maximum permissible 15 additional days.');
+          return;
+        }
+        if (!reason) {
+          showErr('Please enter a reason / justification for the extension request.');
+          return;
+        }
+
+        const fileInp = document.getElementById('extSupportDocInput');
+        let supportingDoc = null;
+        if (fileInp && fileInp.files && fileInp.files[0]) {
+          const f = fileInp.files[0];
+          supportingDoc = {
+            name: 'Extension Supporting Document',
+            fileName: f.name,
+            size: Math.max(1, Math.round(f.size / 1024)) + ' KB',
+            date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+          };
+        }
+
+        const res = WorkflowEngine.citizenRequestExtension(refNo, {
+          startDate: startDate,
+          endDate: endDate,
+          requestedDays: days,
+          reason: reason,
+          supportingDoc: supportingDoc
+        });
         if (res.success) {
           const m = bootstrap.Modal.getInstance(document.getElementById('citizenExtensionModal'));
           if (m) m.hide();
-          alert('Extension request for +' + days + ' day(s) submitted and routed to District Tourism Officer (DTO) for decision.');
           renderActiveScenario(activeScenarioKey);
         } else {
-          alert(res.message);
+          showErr(res.message);
         }
       }
 
@@ -2892,6 +3008,7 @@
       window.openCitizenPaymentModal = openCitizenPaymentModal;
       window.executeCitizenPayment = executeCitizenPayment;
       window.openCitizenExtensionModal = openCitizenExtensionModal;
+      window.updateExtensionDurationPreview = updateExtensionDurationPreview;
       window.executeCitizenExtension = executeCitizenExtension;
       window.renderActiveScenario = renderActiveScenario;
       window.renderTrackingView = renderTrackingView;
