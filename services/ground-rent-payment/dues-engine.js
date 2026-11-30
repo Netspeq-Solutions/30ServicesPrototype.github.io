@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Online Ground Rent Payment System – dues calculation engine
+   e-Ground Rent Payment – dues calculation engine
    computeDues(site, asOfDate, data) is a pure function: it never mutates
    its inputs and never stores a computed amount.
 

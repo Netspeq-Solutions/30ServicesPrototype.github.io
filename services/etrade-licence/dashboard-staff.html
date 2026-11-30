@@ -37,8 +37,8 @@
       App.shell({ type: 'staff', active: 'dash' });
       var u = App.me(session), me = session.userId;
       var visible = D.applications.filter(function (a) { return F.visibleTo(a, me); });
-      var mine = visible.filter(function (a) { return F.canAct(a, me) && a.status !== ST.BR_UPLOADED; });
-      var br = visible.filter(function (a) { return F.canAct(a, me) && a.status === ST.BR_UPLOADED; });
+      var mine = visible.filter(function (a) { return F.canAct(a, me) && !F.paymentCheck(a); });
+      var br = visible.filter(function (a) { return F.canAct(a, me) && F.paymentCheck(a); });
       function by(st) { return visible.filter(function (a) { return st.indexOf(a.status) !== -1; }); }
       function sortQ(list) { return list.slice().sort(function (a, b) { return (a.updatedOn || '') < (b.updatedOn || '') ? -1 : 1; }); } // oldest first
 
@@ -78,15 +78,15 @@
       var first = queue[0] || brQ[0] || null;
       var next = first ? { label: 'Next up &bull; waiting ' + plural(daysWaiting(first), 'day', 'days'), title: esc(App.appName(first)),
         meta: '<span class="tl-ref-id">' + esc(first.appId) + '</span> &bull; ' + esc(first.kind) + ' &bull; ' + esc(App.category(first.category).short),
-        pillHtml: App.pill(first.status), href: 'review.html?app=' + encodeURIComponent(first.appId), button: first.status === ST.BR_UPLOADED ? 'Verify BR' : 'Open' } : null;
+        pillHtml: App.pill(first.status), href: 'review.html?app=' + encodeURIComponent(first.appId), button: first.status === ST.BR_UPLOADED ? 'Verify BR' : (first.status === ST.PAID_ONLINE ? 'Issue Licence' : 'Open') } : null;
       var roleTitle = App.ROLE_TITLES[u.role];
       var summary = pending ? '<strong>' + plural(pending, 'application', 'applications') + '</strong> pending with ' + roleTitle + '.' : 'Nothing pending with ' + roleTitle + ' right now.';
       var chips = [];
       if (u.role === 'inspector') chips = [['bi-search', by([ST.UNDER_INSPECTION]).length + ' under inspection'], ['bi-arrow-return-left', by([ST.RETURNED]).length + ' with applicants'], ['bi-patch-check', issuedFy + ' issued this FY']];
       else if (u.role === 'bo') chips = [['bi-arrow-clockwise', mine.filter(function (a) { return a.kind === 'Renewal'; }).length + ' renewals to approve'], ['bi-hourglass-split', by([ST.WITH_JD, ST.WITH_SS, ST.WITH_HOD]).length + ' with senior officers'], ['bi-patch-check', issuedFy + ' issued this FY']];
-      else if (u.role === 'jd') chips = [['bi-hourglass-split', by([ST.WITH_SS, ST.WITH_HOD]).length + ' with senior officers'], ['bi-currency-rupee', by([ST.PAYMENT, ST.BR_UPLOADED]).length + ' at payment stage'], ['bi-patch-check', issuedFy + ' issued this FY']];
-      else if (u.role === 'ss') chips = [['bi-hourglass-split', by([ST.WITH_HOD]).length + ' with Issuing Authority'], ['bi-currency-rupee', by([ST.PAYMENT, ST.BR_UPLOADED]).length + ' at payment stage'], ['bi-patch-check', issuedFy + ' issued this FY']];
-      else chips = [['bi-currency-rupee', by([ST.PAYMENT, ST.BR_UPLOADED, ST.BR_INVALID]).length + ' at payment stage'], ['bi-patch-check', issuedFy + ' issued this FY']];
+      else if (u.role === 'jd') chips = [['bi-hourglass-split', by([ST.WITH_SS, ST.WITH_HOD]).length + ' with senior officers'], ['bi-currency-rupee', by([ST.PAYMENT, ST.BR_UPLOADED, ST.PAID_ONLINE]).length + ' at payment stage'], ['bi-patch-check', issuedFy + ' issued this FY']];
+      else if (u.role === 'ss') chips = [['bi-hourglass-split', by([ST.WITH_HOD]).length + ' with Issuing Authority'], ['bi-currency-rupee', by([ST.PAYMENT, ST.BR_UPLOADED, ST.PAID_ONLINE]).length + ' at payment stage'], ['bi-patch-check', issuedFy + ' issued this FY']];
+      else chips = [['bi-currency-rupee', by([ST.PAYMENT, ST.BR_UPLOADED, ST.BR_INVALID, ST.PAID_ONLINE]).length + ' at payment stage'], ['bi-patch-check', issuedFy + ' issued this FY']];
 
       var reviewSub = { inspector: 'New applications, renewal requests and resubmissions', bo: 'Forwarded by Inspectors, and renewals to approve', jd: 'Forwarded by the BOs &ndash; approve and forward', ss: 'Approve, or approve and forward to the Issuing Authority', hod: 'Final approval of new licences and changes' }[u.role];
       // Tiles in order of importance: your work first, with how long the oldest item has waited.
@@ -101,7 +101,7 @@
         App.dashNext(next, 'New applications will appear here as soon as they reach ' + roleTitle + '.') +
         App.sectionTitle('Go to') + '<div class="row g-3">' +
         tile('bi-inbox', 'primary', u.role === 'hod' ? 'Approve Applications' : 'Review Applications', reviewSub + oldest(mine), 'applications.html?view=mine', mine.length) +
-        (u.role === 'inspector' || u.role === 'bo' ? tile('bi-receipt', 'info', 'Verify Bank Receipts', 'Check the BR and originals, then generate the licence' + oldest(br), 'applications.html?view=br', br.length) : '') +
+        (u.role === 'inspector' || u.role === 'bo' ? tile('bi-receipt', 'info', 'Verify Payments', 'Check the BR (or online payment) and originals, then generate the licence' + oldest(br), 'applications.html?view=br', br.length) : '') +
         (withApplicant.length ? tile('bi-hourglass-split', 'warning', 'Payment pending with applicants', 'Approved, BR not yet uploaded' + (canExempt ? ' &bull; you may exempt charges' : '') + oldest(withApplicant), all + '&amp;status=' + encodeURIComponent(ST.PAYMENT), withApplicant.length) : '') +
         tile('bi-list-ul', 'secondary', 'All Applications', 'Search any application, at any stage', all, visible.length) +
         tile('bi-patch-check', 'success', 'Licence Register', 'Issued licences, renewals and versions', 'licences.html', activeLics) +

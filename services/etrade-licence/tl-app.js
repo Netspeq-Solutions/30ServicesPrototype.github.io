@@ -177,6 +177,7 @@
     'With Issuing Authority': ['review', 'bi-hourglass-split'],
     'Approved – Payment Pending': ['due', 'bi-currency-rupee'],
     'BR Uploaded': ['submitted', 'bi-receipt'],
+    'Paid Online': ['submitted', 'bi-credit-card'],
     'BR Invalid': ['overdue', 'bi-x-octagon-fill'],
     'Licence Issued': ['approved', 'bi-patch-check-fill'],
     'Active': ['approved', 'bi-check-circle-fill'],
@@ -623,7 +624,7 @@
     ['Overview', [{ key: 'dash', icon: 'bi-speedometer2', label: 'Dashboard', href: 'dashboard-staff.html' }]],
     ['Applications', [
       { key: 'mine', icon: 'bi-inbox', label: 'My Work Queue', href: 'applications.html?view=mine', badge: 'mine', roles: ['inspector', 'bo', 'jd', 'ss', 'hod'] },
-      { key: 'br', icon: 'bi-receipt', label: 'BR Verification', href: 'applications.html?view=br', badge: 'br', roles: ['inspector', 'bo'] },
+      { key: 'br', icon: 'bi-receipt', label: 'Payment Verification', href: 'applications.html?view=br', badge: 'br', roles: ['inspector', 'bo'] },
       { key: 'all', icon: 'bi-list-ul', label: 'All Applications', href: 'applications.html?view=all' }
     ]],
     ['Licences', [{ key: 'licences', icon: 'bi-patch-check', label: 'Licence Register', href: 'licences.html' }]],
@@ -650,7 +651,7 @@
     var mine = 0, br = 0;
     data.applications.forEach(function (a) {
       if (!F.canAct(a, userId)) return;
-      if (a.status === F.ST.BR_UPLOADED) br++; else mine++;
+      if (F.paymentCheck(a)) br++; else mine++;
     });
     return { mine: mine, br: br };
   }

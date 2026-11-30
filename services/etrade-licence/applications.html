@@ -52,7 +52,7 @@
       var $ = function (id) { return document.getElementById(id); };
       var me = session.userId, u = App.me(session);
 
-      var TITLES = { mine: ['My Work Queue', 'Applications pending with ' + App.ROLE_TITLES[u.role] + '. Oldest first.'], br: ['BR Verification', 'Bank Receipts uploaded by applicants. Verify the BR and originals to generate the licence.'], all: ['All Applications', u.role === 'bo' ? 'Applications forwarded to you, at any stage.' : 'All applications of the ' + App.circle(u.circle).name + ', at any stage.'] };
+      var TITLES = { mine: ['My Work Queue', 'Applications pending with ' + App.ROLE_TITLES[u.role] + '. Oldest first.'], br: ['Payment Verification', 'Bank Receipts uploaded by applicants, and online payments waiting for the original documents. Verify the BR and originals to generate the licence.'], all: ['All Applications', u.role === 'bo' ? 'Applications forwarded to you, at any stage.' : 'All applications of the ' + App.circle(u.circle).name + ', at any stage.'] };
       $('pageTitle').textContent = TITLES[view][0];
       $('pageSubtitle').textContent = TITLES[view][1];
 
@@ -63,8 +63,8 @@
       function base() {
         return D.applications.filter(function (a) {
           if (!F.visibleTo(a, me)) return false;
-          if (view === 'mine') return F.canAct(a, me) && a.status !== ST.BR_UPLOADED;
-          if (view === 'br') return F.canAct(a, me) && a.status === ST.BR_UPLOADED;
+          if (view === 'mine') return F.canAct(a, me) && !F.paymentCheck(a);
+          if (view === 'br') return F.canAct(a, me) && F.paymentCheck(a);
           return true;
         });
       }

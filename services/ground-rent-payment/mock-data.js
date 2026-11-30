@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Online Ground Rent Payment System – prototype mock data (Stage 02)
+   e-Ground Rent Payment – prototype mock data (Stage 02)
    All names, mobiles, BR numbers and receipts below are DEMONSTRATION DATA.
    Goyal (Sl. 2) and Ibrahim (Sl. 4) follow the two register pages in the
    design document; every other account is a dummy record.
@@ -266,6 +266,22 @@
       flags: ['Site surrendered – account closed'],
       owners: [owner('Pasang Lepcha', 'S/o', 'Dorjee Lepcha', '9800000214')],
       structures: [st('Wooden shop house', 16, 25, null, 'Original allotment', null, '1990-91', '2025-26')],
+      opening: ob('2025-26', 0, 0) },
+
+    // Created by an Operator (register entries missed in the data load) – waiting for ATP approval.
+    // Not live yet: citizens cannot find or pay these until an ATP approves them.
+    { grId: 'GR-GMC-W03-00090', ulb: 'GMC', ward: 'W03', locality: 'Development Area', plotNo: 'DVA/90',
+      legacy: { book: 'Gangtok-I', page: 57, slNo: 90 }, address: 'Below Development Area Road, Gangtok', status: 'Pending Approval', dataVerified: false,
+      review: { submittedBy: 'Demo Operator', submittedAt: '2026-11-12 11:20', comment: 'Register entry missed in the GMC data load (Gangtok-I p.57).' },
+      owners: [owner('Karma Doma Bhutia', 'D/o', 'Pemba Bhutia', '9800000231')],
+      structures: [st('R.C.C. building', 20, 30, null, 'Original allotment', null, '2026-27')],
+      opening: ob('2019-20', 18000, 900) },
+
+    { grId: 'GR-GMC-W06-00091', ulb: 'GMC', ward: 'W06', locality: 'Tadong College Area', plotNo: null,
+      legacy: { book: 'Gangtok-II', page: 49, slNo: 91 }, address: 'College Valley, Tadong', status: 'Pending Approval', dataVerified: false,
+      review: { submittedBy: 'Demo Operator 2', submittedAt: '2026-11-14 15:05', comment: 'Found in the Tadong register during counter enquiry.' },
+      owners: [owner('Bishnu Prasad Sharma', 'S/o', 'Hari Prasad Sharma', '9800000232')],
+      structures: [st('Wooden shop house', 15, 20, null, 'Original allotment', null, '2026-27')],
       opening: ob('2025-26', 0, 0) }
   ];
 
@@ -274,12 +290,12 @@
   // payments reduce dues; "Pending" ones lock the bill (W2 step 8).
   // ---------------------------------------------------------------------
   var payments = [
-    { receiptNo: 'GRR-2026-000214', grId: 'GR-GMC-W01-00004', mode: 'Offline', ref: '2627N-11001-01452', bank: 'Designated bank (pending Q8)', amount: 14175, paidOn: '2026-06-21', recordedBy: 'Supervisor (GMC)', status: 'Success', note: 'FY 2025-26 paid late, recorded against certified opening balance' },
+    { receiptNo: 'GRR-2026-000214', grId: 'GR-GMC-W01-00004', mode: 'Offline', ref: '2627N-11001-01452', bank: 'Designated bank (pending Q8)', amount: 14175, paidOn: '2026-06-21', recordedBy: 'Operator (GMC)', status: 'Success', note: 'FY 2025-26 paid late, recorded against certified opening balance' },
     { receiptNo: 'GRR-2026-000087', grId: 'GR-GMC-W05-00021', mode: 'Online', ref: 'TXN2605120931', bank: 'Payment gateway (pending Q8)', amount: 4000, paidOn: '2026-05-12', recordedBy: 'Citizen', status: 'Success' },
     { receiptNo: 'GRR-2026-000121', grId: 'GR-GMC-W06-00039', mode: 'Online', ref: 'TXN2606021145', bank: 'Payment gateway (pending Q8)', amount: 6600, paidOn: '2026-06-02', recordedBy: 'Citizen', status: 'Success' },
-    { receiptNo: 'GRR-2026-000188', grId: 'GR-GMC-W06-00036', mode: 'Offline', ref: '2627N-11001-01877', bank: 'Designated bank (pending Q8)', amount: 5000, paidOn: '2026-08-14', recordedBy: 'Supervisor (GMC)', status: 'Success', note: 'Partial payment, allocated oldest dues first' },
+    { receiptNo: 'GRR-2026-000188', grId: 'GR-GMC-W06-00036', mode: 'Offline', ref: '2627N-11001-01877', bank: 'Designated bank (pending Q8)', amount: 5000, paidOn: '2026-08-14', recordedBy: 'Operator (GMC)', status: 'Success', note: 'Partial payment, allocated oldest dues first' },
     { receiptNo: 'GRR-2026-000301', grId: 'GR-GMC-W01-00007', mode: 'Online', ref: 'TXN2611160915', bank: 'Payment gateway (pending Q8)', amount: 6000, paidOn: '2026-11-16', recordedBy: 'Citizen', status: 'Success' },
-    { receiptNo: 'GRR-2026-000302', grId: 'GR-GMC-W02-00013', mode: 'Offline', ref: '2627N-11001-02210', bank: 'Designated bank (pending Q8)', amount: 21840, paidOn: '2026-11-16', recordedBy: 'Supervisor (GMC)', status: 'Success' },
+    { receiptNo: 'GRR-2026-000302', grId: 'GR-GMC-W02-00013', mode: 'Offline', ref: '2627N-11001-02210', bank: 'Designated bank (pending Q8)', amount: 21840, paidOn: '2026-11-16', recordedBy: 'Operator (GMC)', status: 'Success' },
     { receiptNo: 'GRR-2026-000303', grId: 'GR-GMC-W04-00063', mode: 'Online', ref: 'TXN2611161032', bank: 'Payment gateway (pending Q8)', amount: 7500, paidOn: '2026-11-16', recordedBy: 'Citizen', status: 'Success' },
     { receiptNo: null, intentNo: 'GRI-2026-004417', grId: 'GR-GMC-W01-00004', mode: 'Online', ref: 'TXN2611161042', bank: 'Payment gateway (pending Q8)', amount: 13500, paidOn: '2026-11-16', recordedBy: 'Citizen', status: 'Pending', note: 'Gateway result pending – reconciliation runs every 15 minutes' }
   ];
@@ -302,7 +318,7 @@
       description: 'No site is linked to this mobile number yet. Search an account to pay.',
       savedSites: [],
       notifications: [
-        { title: 'Welcome to the Online Ground Rent Payment System', body: 'Search by plot no., allottee\'s name or father\'s / husband\'s name to find a site and pay.', date: '2026-11-16', unread: true }
+        { title: 'Welcome to e-Ground Rent Payment', body: 'Search by plot no., allottee\'s name or father\'s / husband\'s name to find a site and pay.', date: '2026-11-16', unread: true }
       ]
     },
     scenarioB: {
@@ -351,11 +367,15 @@
   // ---------------------------------------------------------------------
   // Department demo users (role labels only – no real officer names)
   // ---------------------------------------------------------------------
+  // The ATP is mapped to a ward, but ATPs are transferred often, so the mapping is only the
+  // default filter on their screens – they can see and act on every ward of the ULB.
   var staffRoles = {
-    supervisor: { key: 'supervisor', title: 'Supervisor', user: 'Demo Supervisor', scope: 'ULB', icon: 'bi-person-workspace',
-      description: 'Approve Bank Receipts uploaded by citizens and maintain allottees, structures and transfers.' },
+    operator: { key: 'operator', title: 'Operator', user: 'Demo Operator', scope: 'ULB', icon: 'bi-person-workspace',
+      description: 'Verify Bank Receipts and maintain allottees, structures and transfers. New accounts are forwarded to an ATP for approval.' },
+    atp: { key: 'atp', title: 'ATP', longTitle: 'Assistant Town Planner', user: 'Demo ATP', scope: 'ULB', ward: 'W03', icon: 'bi-person-check',
+      description: 'Assistant Town Planner. Approves or corrects new allottee accounts forwarded by Operators, verifies Bank Receipts and does everything an Operator does. Mapped to a ward, but can act on all wards.' },
     deptAdmin: { key: 'deptAdmin', title: 'Dept. Admin', user: 'Demo Dept. Admin', scope: 'ULB', icon: 'bi-person-gear',
-      description: 'Everything a Supervisor does, plus adjustments and approvals.' },
+      description: 'Everything an Operator does, plus adjustments and approvals.' },
     hq: { key: 'hq', title: 'HQ', user: 'Demo HQ Officer', scope: 'STATE', icon: 'bi-globe2',
       description: 'Read-only view of every ULB: dashboards, reports with state totals and ULB-wise comparison, and the audit log.' },
     sysAdmin: { key: 'sysAdmin', title: 'System Admin', user: 'Demo System Admin', scope: 'STATE', icon: 'bi-sliders',
@@ -364,9 +384,11 @@
 
   // Recent staff-side audit entries for the dashboard activity panel.
   var auditLog = [
-    { at: '2026-11-16 11:05', user: 'Demo Supervisor', role: 'Supervisor', grId: 'GR-GMC-W02-00013', action: 'Offline payment recorded · BR 2627N-11001-02210 · ₹21,840' },
+    { at: '2026-11-16 11:05', user: 'Demo Operator', role: 'Operator', grId: 'GR-GMC-W02-00013', action: 'Offline payment recorded · BR 2627N-11001-02210 · ₹21,840' },
+    { at: '2026-11-14 15:05', user: 'Demo Operator 2', role: 'Operator', grId: 'GR-GMC-W06-00091', action: 'Account created with GR ID GR-GMC-W06-00091 · forwarded to ATP for approval' },
+    { at: '2026-11-12 11:20', user: 'Demo Operator', role: 'Operator', grId: 'GR-GMC-W03-00090', action: 'Account created with GR ID GR-GMC-W03-00090 · forwarded to ATP for approval' },
     { at: '2026-11-06 15:42', user: 'Citizen', role: 'Citizen', grId: 'GR-GMC-W03-00048', action: 'BR uploaded against challan GRC-2026-000322 · awaiting verification' },
-    { at: '2026-05-20 12:10', user: 'Demo Supervisor', role: 'Supervisor', grId: 'GR-GMC-W05-00027', action: 'Structure added 10×20 = 200 sq ft · Mutation 3/DCE · file attached' },
+    { at: '2026-05-20 12:10', user: 'Demo Operator', role: 'Operator', grId: 'GR-GMC-W05-00027', action: 'Structure added 10×20 = 200 sq ft · Mutation 3/DCE · file attached' },
     { at: '2026-04-01 09:00', user: 'Demo Dept. Admin', role: 'Dept. Admin', grId: null, action: 'GMC register data loaded (manual migration) · accounts created with GR IDs' }
   ];
 
@@ -390,19 +412,21 @@
 
   // Staff users (A5) – demonstration accounts only
   var users = [
-    { id: 'U-001', name: 'Demo Supervisor', role: 'supervisor', ulbs: ['GMC'], login: 'Sikkim GO', active: true },
-    { id: 'U-002', name: 'Demo Supervisor 2', role: 'supervisor', ulbs: ['GMC'], login: 'Local + OTP', active: true },
+    { id: 'U-001', name: 'Demo Operator', role: 'operator', ulbs: ['GMC'], login: 'Sikkim GO', active: true },
+    { id: 'U-002', name: 'Demo Operator 2', role: 'operator', ulbs: ['GMC'], login: 'Local + OTP', active: true },
+    { id: 'U-006', name: 'Demo ATP', role: 'atp', ulbs: ['GMC'], ward: 'W03', login: 'Sikkim GO', active: true },
+    { id: 'U-007', name: 'Demo ATP 2', role: 'atp', ulbs: ['GMC'], ward: 'W06', login: 'Sikkim GO', active: true },
     { id: 'U-003', name: 'Demo Dept. Admin', role: 'deptAdmin', ulbs: ['GMC'], login: 'Sikkim GO', active: true },
     { id: 'U-004', name: 'Demo HQ Officer', role: 'hq', ulbs: ['ALL'], login: 'Sikkim GO', active: true },
     { id: 'U-005', name: 'Demo System Admin', role: 'sysAdmin', ulbs: ['ALL'], login: 'Local + OTP', active: true }
   ];
 
   var attachments = [
-    { id: 'F-0001', grId: 'GR-GMC-W05-00027', docType: 'Mutation order / plan', file: 'Mutation_3-DCE_2026.pdf', uploadedBy: 'Demo Supervisor', at: '2026-05-20' },
-    { id: 'F-0002', grId: 'GR-GMC-W02-00013', docType: 'Bank Receipt scan', file: 'BR_2627N-11001-02210.jpg', uploadedBy: 'Demo Supervisor', at: '2026-11-16' },
+    { id: 'F-0001', grId: 'GR-GMC-W05-00027', docType: 'Mutation order / plan', file: 'Mutation_3-DCE_2026.pdf', uploadedBy: 'Demo Operator', at: '2026-05-20' },
+    { id: 'F-0002', grId: 'GR-GMC-W02-00013', docType: 'Bank Receipt scan', file: 'BR_2627N-11001-02210.jpg', uploadedBy: 'Demo Operator', at: '2026-11-16' },
     { id: 'F-0005', grId: 'GR-GMC-W07-00074', docType: 'Bank Receipt scan', file: 'BR_2627N-11001-02260.pdf', uploadedBy: 'Citizen', at: '2026-11-16' },
     { id: 'F-0004', grId: 'GR-GMC-W03-00048', docType: 'Bank Receipt scan', file: 'BR_2627N-11001-02231.jpg', uploadedBy: 'Citizen', at: '2026-11-06' },
-    { id: 'F-0003', grId: 'GR-GMC-W01-00004', docType: 'Bank Receipt scan', file: 'BR_2627N-11001-01452.jpg', uploadedBy: 'Demo Supervisor', at: '2026-06-21' }
+    { id: 'F-0003', grId: 'GR-GMC-W01-00004', docType: 'Bank Receipt scan', file: 'BR_2627N-11001-01452.jpg', uploadedBy: 'Demo Operator', at: '2026-06-21' }
   ];
 
   global.GR_DATA = {

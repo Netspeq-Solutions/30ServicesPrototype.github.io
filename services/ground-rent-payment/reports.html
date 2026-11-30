@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Reports | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Reports | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -170,7 +170,7 @@
         var ids = siteIds();
         var list = D.auditLog.filter(function (a) {
           if (a.grId && ids.indexOf(a.grId) === -1) return false;
-          if (!a.grId && !statewide && session.role !== 'deptAdmin' && session.role !== 'supervisor') return false;
+          if (!a.grId && !statewide && session.role !== 'deptAdmin' && session.role !== 'operator' && session.role !== 'atp') return false;
           if (F.user && a.user !== F.user) return false;
           if (F.gr && (!a.grId || a.grId.toLowerCase().indexOf(F.gr.toLowerCase()) === -1)) return false;
           if (F.action && a.action.toLowerCase().indexOf(F.action.toLowerCase()) === -1) return false;

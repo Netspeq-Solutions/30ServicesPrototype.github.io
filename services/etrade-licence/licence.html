@@ -69,6 +69,8 @@
       var lines = F.feeLines(charges || {}).filter(function (l) { return !l.exempt && l.amount > 0; });
       var total = F.feeTotal(charges || {});
       var brNo = renewed ? lastRenewal.brNo : v.brNo, brDate = srcApp && srcApp.br ? srcApp.br.brDate : (renewed ? lastRenewal.on : v.issuedOn);
+      // Paid online: the transaction reference is printed instead of a BR / challan number.
+      var paidOnline = srcApp && srcApp.br ? srcApp.br.mode === 'Online' : /^TXN/.test(brNo || '');
       var paid = srcApp && srcApp.br ? srcApp.br.amount : total;
       function ln(val) { return '<span class="tl-form-fill">' + (val ? esc(val) : '&nbsp;') + '</span>'; }
       // Applicant photo uploaded with the application (individuals).
@@ -127,7 +129,7 @@
           articles.map(function (t, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(t) + '</td><td></td></tr>'; }).join('') +
           lines.map(function (l) { return '<tr><td></td><td class="text-muted">' + esc(l.label) + '</td><td class="text-end">' + inr(l.amount) + '</td></tr>'; }).join('') +
         '</tbody><tfoot><tr><th scope="row">Total items: ' + articles.length + '</th><th class="text-end">Total amount</th><th class="text-end">' + inr(total) + '</th></tr></tfoot></table></div>' +
-        '<p class="mb-3">A sum of Rs. ' + ln(Math.round(paid).toLocaleString('en-IN')) + ' (Rupees ' + ln(App.amountWords(paid) + ' only') + ') has been received vide BR No. / Challan No. ' + ln(brNo || '—') + ' dated ' + ln(App.fmtDate(brDate)) + ' as license fee.</p>' +
+        '<p class="mb-3">A sum of Rs. ' + ln(Math.round(paid).toLocaleString('en-IN')) + ' (Rupees ' + ln(App.amountWords(paid) + ' only') + ') has been received vide ' + (paidOnline ? 'online payment, Txn Ref. ' : 'BR No. / Challan No. ') + ln(brNo || '—') + ' dated ' + ln(App.fmtDate(brDate)) + ' as license fee.</p>' +
         '<div class="d-flex justify-content-between align-items-end flex-wrap gap-3 small">' +
           '<div class="text-muted">Version v' + v.v + (v.change ? ' &ndash; ' + v.change.types.map(function (t) { return esc(F.CHANGE_TYPES[t].label.toLowerCase()); }).join(', ') : '') + '<br>First issued ' + App.fmtDate(lic.firstIssuedOn) + ' &bull; ' + esc(App.circle(lic.circle).name) +
             '<br>Approved by ' + esc(renewed && lastRenewal.approvedBy ? lastRenewal.approvedBy : v.approvedBy) + '</div>' +

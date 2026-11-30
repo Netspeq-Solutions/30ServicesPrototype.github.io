@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <meta name="description" content="Online Ground Rent Payment System - Urban Development Department, Government of Sikkim. Find your ground rent account, view year-wise dues and pay online or through a Bank Receipt.">
-  <title>Online Ground Rent Payment System | Urban Development Department | Government of Sikkim</title>
+  <meta name="description" content="e-Ground Rent Payment - Urban Development Department, Government of Sikkim. Find your ground rent account, view year-wise dues and pay online or through a Bank Receipt.">
+  <title>e-Ground Rent Payment | Urban Development Department | Government of Sikkim</title>
 
   <!-- Google Fonts: Noto Sans & Noto Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,12 +145,12 @@
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
         <!-- Left: Official Department & Service Identity -->
         <div class="d-flex align-items-center gap-3">
-          <a href="index.html" class="d-inline-block text-decoration-none" title="Return to Online Ground Rent Payment System Home">
+          <a href="index.html" class="d-inline-block text-decoration-none" title="Return to e-Ground Rent Payment Home">
             <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Official Emblem of the Government of Sikkim" class="gov-header-emblem">
           </a>
           <div>
             <div class="gov-header-dept-eyebrow">Urban Development Department</div>
-            <h1 class="gov-header-title">Online Ground Rent Payment System</h1>
+            <h1 class="gov-header-title">e-Ground Rent Payment</h1>
             <div class="gov-header-subtitle">Unified Citizen Services &amp; Digital Governance Gateway &bull; Government of Sikkim</div>
           </div>
         </div>
@@ -733,7 +733,7 @@
               <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
                 <h3 class="accordion-header" id="faqOneHeading">
                   <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
-                    What is the Online Ground Rent Payment System?
+                    What is e-Ground Rent Payment?
                   </button>
                 </h3>
                 <div id="faqOne" class="accordion-collapse collapse show" aria-labelledby="faqOneHeading" data-bs-parent="#portalFaqAccordion">
@@ -1109,7 +1109,7 @@
           <div class="d-flex align-items-center gap-3">
             <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="" aria-hidden="true" style="height: 44px; filter: brightness(0) invert(1);">
             <div>
-              <h2 class="modal-title h5 fw-bold text-white mb-0" id="loginModalLabel"><i class="fas fa-user-shield me-2 text-warning" aria-hidden="true"></i>Login &ndash; Online Ground Rent Payment System</h2>
+              <h2 class="modal-title h5 fw-bold text-white mb-0" id="loginModalLabel"><i class="fas fa-user-shield me-2 text-warning" aria-hidden="true"></i>Login &ndash; e-Ground Rent Payment</h2>
               <p class="small mb-0 text-white-50">Prototype login &bull; Sikkim GO is not connected</p>
             </div>
           </div>
@@ -1211,7 +1211,7 @@
         col.className = 'col-md-6';
         col.innerHTML = '<div class="gr-role-card p-3">' +
           '<div class="d-flex align-items-center gap-2 mb-2"><span class="gr-icon-circle bg-primary-subtle text-primary" style="width:40px;height:40px;min-width:40px;font-size:1.1rem;"><i class="bi ' + r.icon + '" aria-hidden="true"></i></span>' +
-          '<div><h4 class="h6 fw-bold mb-0">' + esc(r.title) + '</h4><div class="small text-muted">' + esc(r.user) + ' (demo)</div></div></div>' +
+          '<div><h4 class="h6 fw-bold mb-0">' + esc(r.longTitle ? r.longTitle + ' (' + r.title + ')' : r.title) + '</h4><div class="small text-muted">' + esc(r.user) + ' (demo)</div></div></div>' +
           '<p class="small text-secondary mb-3">' + esc(r.description) + '</p>' +
           '<div class="mt-auto"><div><button type="button" class="btn btn-sm btn-primary" data-role="' + key + '">Continue as ' + esc(r.title) + ' <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button></div></div></div>';
         grid.appendChild(col);
@@ -1220,7 +1220,7 @@
         var btn = e.target.closest('[data-role]');
         if (!btn) return;
         var key = btn.getAttribute('data-role');
-        App.setSession({ type: 'staff', role: key, ulb: D.staffRoles[key].scope === 'ULB' ? App.defaultUlb() : 'ALL', loggedInAt: new Date().toISOString() });
+        App.setSession({ type: 'staff', role: key, ulb: D.staffRoles[key].scope === 'ULB' ? App.defaultUlb() : 'ALL', ward: D.staffRoles[key].ward || null, loggedInAt: new Date().toISOString() });
         window.location.href = 'dashboard-staff.html';
       });
 

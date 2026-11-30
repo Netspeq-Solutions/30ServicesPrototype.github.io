@@ -49,14 +49,14 @@
       "Special Secretary (optional) – final approval, or approves and forwards to Issuing Authority; notes (no visit date); returns to BO or Joint Director / Director",
       "Issuing Authority (CCS / Secretary) – final approval, or return to the officer who sent it",
       "Approved – Payment Pending: Inspector / BO may exempt late fee, backlog fee, penalties or other charges",
-      "Applicant generates challan, pays at the bank, uploads BR",
-      "BR (+ originals for new / change) verified – licence generated"
+      "Applicant pays online (payment gateway – simulated) or generates challan, pays at the bank, uploads BR",
+      "Online: licence generated once the originals are seen (status Paid Online until then). Offline: BR (+ originals) verified – licence generated"
     ],
     "renewal": [
       "Applicant submits renewal request: GST certificate; may add / remove items (documents of added items not already on the licence are asked); no fee shown",
       "Inspector works out the fee: renewal fee + garbage fee (from the licence), late fee (system suggestion), backlog, penalties, other charges; forwards to BO",
       "BO approves (fee fixed) – may revise the fee first",
-      "Applicant generates challan, pays, uploads BR; Inspector / BO verify BR",
+      "Applicant pays online (renewed at once) or generates challan, pays, uploads BR; Inspector / BO verify BR",
       "Licence renewed (same number); new version if items changed"
     ],
     "remarksMandatory": "On every return; and on every action of the Joint Director / Director, Special Secretary and Issuing Authority",

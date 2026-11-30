@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Verify Receipt or Challan | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Verify Receipt or Challan | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -61,7 +61,7 @@
             s = App.site(doc.grId);
             var ok = doc.status === 'Success';
             lines = [['Receipt No.', doc.receiptNo], ['GR ID', doc.grId], ['Allottee', maskName(App.ownersText(s))], ['Amount', inr(doc.amount)], ['Paid on', App.fmtDate(doc.paidOn)], ['Mode', doc.mode]];
-            out.innerHTML = card(ok ? 'success' : 'danger', ok ? 'Genuine receipt' : 'Receipt ' + doc.status.toLowerCase(), ok ? 'This receipt was issued by the Online Ground Rent Payment System.' : 'This payment is marked ' + doc.status + (doc.reversalReason ? ': ' + doc.reversalReason : '') + '.', lines);
+            out.innerHTML = card(ok ? 'success' : 'danger', ok ? 'Genuine receipt' : 'Receipt ' + doc.status.toLowerCase(), ok ? 'This receipt was issued by e-Ground Rent Payment.' : 'This payment is marked ' + doc.status + (doc.reversalReason ? ': ' + doc.reversalReason : '') + '.', lines);
             return;
           }
         } else {

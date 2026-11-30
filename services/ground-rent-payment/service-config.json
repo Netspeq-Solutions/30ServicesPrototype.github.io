@@ -1,6 +1,6 @@
 {
   "serviceId": "ground-rent-payment",
-  "serviceName": "Online Ground Rent Payment System",
+  "serviceName": "e-Ground Rent Payment",
   "currentStage": "Stages 01–06 Complete – awaiting review",
   "screens": {
     "landing": "index.html",
@@ -37,13 +37,15 @@
   "prototypeLogin": {
     "citizen": "Login popup on index.html: one click on a demo citizen (no OTP, no Sikkim GO)",
     "staffRoles": [
-      "supervisor",
+      "operator",
+      "atp",
       "deptAdmin",
       "hq",
       "sysAdmin"
     ],
     "demoDate": "2026-11-16",
-    "offlineBrScan": "Uploaded by the citizen / allottee on the challan page and approved by the supervisor after checking the original BR; or uploaded by the supervisor at the counter (counter-payment.html) and approved directly. Supervisors can also generate the challan for the allottee."
+    "offlineBrScan": "Uploaded by the citizen / allottee on the challan page and verified by an Operator or an ATP after checking the original BR; or uploaded by the Operator / ATP at the counter (counter-payment.html) and approved directly. Operators and ATPs can also generate the challan for the allottee.",
+    "accountApproval": "New accounts created by an Operator (or Dept. Admin) are saved as Pending Approval and forwarded to an ATP (Assistant Town Planner). The ATP approves them as entered or corrects and approves (account-approvals.html). Until then the account is not visible to citizens and takes no payments. Each ATP is mapped to a ward, but the mapping is only the default filter - ATPs are transferred often and can act on every ward."
   },
   "departmentName": "Urban Development Department",
   "departmentShortName": "UDD",
@@ -294,7 +296,7 @@
     "stage01": "Landing page and public portal registration",
     "stage02": "Role selection, Sikkim GO login stub, citizen dashboard (C1, C2) and staff dashboard (S1)",
     "stage03": "Citizen account search, bill and payment (C3, C4, C5a, C5b, C6)",
-    "stage04": "Staff workflows: ledger, structures, transfer, BR approval (citizen uploads, supervisor approves), adjustment, approvals (S2–S10). S11 migration removed – register data is loaded manually by the Department.",
+    "stage04": "Staff workflows: ledger, structures, transfer, BR approval (citizen uploads, Operator / ATP verifies), new-account approval by ATP, adjustment, approvals (S2–S10). S11 migration removed – register data is loaded manually by the Department.",
     "stage05": "Receipt and offline challan documents with QR",
     "stage06": "Configuration masters and reports (A1–A5, R1)"
   }

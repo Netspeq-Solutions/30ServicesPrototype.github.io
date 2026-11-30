@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Uploaded Document | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Uploaded Document | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
       var a = id ? D.attachments.filter(function (x) { return x.id === id; })[0] : App.attachmentFor(name);
       if (!a && !name) { root.innerHTML = '<div class="gr-doc"><div class="alert alert-warning mb-0">Document not found.</div></div>'; return; }
       a = a || { id: null, file: name, docType: 'Document', uploadedBy: '—', at: null, grId: null };
-      document.title = a.file + ' | Online Ground Rent Payment System';
+      document.title = a.file + ' | e-Ground Rent Payment';
 
       function shell(body) {
         root.innerHTML = '<article class="gr-doc" aria-label="Uploaded document ' + esc(a.file) + '">' +

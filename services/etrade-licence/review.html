@@ -69,7 +69,7 @@
         var renewal = a.kind === 'Renewal', needsAssess = !a.assessment;
         var origMine = !!F.originalsBy(a, u.role);
         var feeNow = a.assessment ? inr(F.feeTotal(a.assessment)) : '';
-        if (u.role === 'inspector' && s !== ST.BR_UPLOADED) {
+        if (u.role === 'inspector' && !F.paymentCheck(a)) {
           if (s === ST.SUBMITTED || s === ST.RESUBMITTED) {
             primary = btn('start', 'btn-primary', 'bi-play-circle', 'Start Verification');
             secondary = btn('return', 'btn-outline-warning', 'bi-arrow-return-left', 'Return for Correction');
@@ -82,11 +82,11 @@
                 : 'Visit the site and add the inspection report with the fee assessment (licence fee, garbage fee and any late fee, backlog' + (F.isOldRenewal(a) ? ' for the years the old licence was not renewed' : '') + ' or penalties) before forwarding.')
               : 'Fee assessed: ' + feeNow + '. Choose one of the BOs when forwarding.';
           }
-        } else if (u.role === 'bo' && s !== ST.BR_UPLOADED) {
+        } else if (u.role === 'bo' && !F.paymentCheck(a)) {
           primary = renewal ? btn('approve', 'btn-success', 'bi-check2-circle', 'Approve Renewal') : btn('forward', 'btn-primary', 'bi-send', 'Forward for Approval');
           secondary = btn('assess', 'btn-outline-primary', 'bi-calculator', 'Revise Fee Assessment') + btn('note', 'btn-outline-primary', 'bi-journal-plus', renewal ? 'Add Site Inspection Note' : 'Add Re-inspection Note') + reassign + btn('return', 'btn-outline-warning', 'bi-arrow-return-left', 'Return for Correction');
           hint = (s === ST.RETURNED_BO ? 'Returned to you &ndash; see the remarks in the history. ' : '') + 'Fee assessed: ' + feeNow + ' by ' + esc(a.assessment ? a.assessment.by : 'the Inspector') + '. ' +
-            (renewal ? 'On approval the fee is fixed; the applicant generates the challan, pays and uploads the Bank Receipt.' : 'Forward to the Joint Director / Director, the Special Secretary, or directly to the Issuing Authority.');
+            (renewal ? 'On approval the fee is fixed; the applicant pays online, or by challan and Bank Receipt.' : 'Forward to the Joint Director / Director, the Special Secretary, or directly to the Issuing Authority.');
         } else if (u.role === 'jd') {
           primary = btn('forward', 'btn-primary', 'bi-send-check', 'Approve &amp; Forward');
           secondary = btn('note', 'btn-outline-primary', 'bi-journal-plus', 'Add Note') + returnBtns();
@@ -98,7 +98,7 @@
         } else if (u.role === 'hod') {
           primary = btn('approve', 'btn-success', 'bi-check2-circle', 'Approve');
           secondary = returnBtns();
-          hint = 'On approval the fee assessed (' + feeNow + ') is fixed and the applicant generates the challan and pays. Remarks are mandatory.';
+          hint = 'On approval the fee assessed (' + feeNow + ') is fixed and the applicant pays online or by challan. Remarks are mandatory.';
         }
         if (s === ST.BR_UPLOADED) {
           var pr = F.brProblem(a), needO = F.needsOriginals(a);
@@ -108,10 +108,16 @@
           hint = pr ? esc(pr) + ' Open Verify BR to mark it invalid.'
             : (!needO || a.originalsVerified ? 'Open Verify BR to check the receipt against the challan and the bank record.' : 'The licence is generated only after the originals are seen. Mark originals verified first.');
         }
+        if (s === ST.PAID_ONLINE) {
+          // Fee already confirmed by the payment gateway: only the originals are left before the licence.
+          primary = btn('issueOnline', 'btn-success', 'bi-patch-check', renewal ? 'Renew Licence' : 'Generate Licence', !a.originalsVerified);
+          secondary = !origMine ? btn('originals', 'btn-outline-primary', 'bi-folder-check', 'Mark Originals Verified') : '';
+          hint = 'Fee of ' + inr(a.br.amount) + ' paid online (txn ' + esc(a.br.brNo) + '). ' + (a.originalsVerified ? 'Originals seen &ndash; generate the licence.' : 'The licence is generated only after the originals are seen. Mark originals verified first.');
+        }
         return '<div id="workflowActionsContainer">' + primary + (secondary ? '<div class="gov-action-subgroup">' + secondary + '</div>' : '') + '</div>' + (hint ? '<p class="small text-muted mt-2 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>' + hint + '</p>' : '');
       }
       function deskTitle() {
-        if (!F.canAct(a, me) || a.status === ST.BR_UPLOADED) return ['Verification Decision', 'Remarks are mandatory on every return. No outright rejection.'];
+        if (!F.canAct(a, me) || F.paymentCheck(a)) return ['Verification Decision', 'Remarks are mandatory on every return. No outright rejection.'];
         if (u.role === 'jd' || u.role === 'ss') return ['Approve and Forward', 'Remarks are mandatory on every action. No outright rejection.'];
         if (u.role === 'hod') return ['Final Approval', 'Remarks are mandatory on every action. No outright rejection.'];
         return ['Verification Decision', 'Remarks are mandatory on every return. No outright rejection.'];
@@ -144,7 +150,7 @@
             '<div class="gov-workflow-panel mb-3"><div class="gov-workflow-panel-header"><h2 class="h6 fw-bold mb-0">' + dt[0] + '</h2><div class="small text-muted">' + dt[1] + '</div></div>' + desk() + '</div>' +
             V.card('Summary', V.summary(a)) +
             V.card('Fee', V.fee(a)) +
-            (a.br || a.brHistory.length ? V.card('Bank Receipt', V.br(a)) : '') +
+            (a.br || a.brHistory.length ? V.card(a.br && a.br.mode === 'Online' ? 'Payment' : 'Bank Receipt', V.br(a)) : '') +
           '</div></div></div>';
         root.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('shown.bs.tab', function () { activeTab = b.getAttribute('data-tab'); }); });
         root.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-act')); }); });
@@ -195,6 +201,7 @@
         if (act === 'exempt') return exemptModal();
         if (act === 'editNotes') { activeTab = 'notes'; render(); document.getElementById('pane-notes').scrollIntoView({ behavior: 'smooth' }); return; }
         if (act === 'brVerify') return brVerifyModal();
+        if (act === 'issueOnline') return issueOnlineModal();
       }
 
       // ---------- Fee assessment fields (Inspector and BO – the same fields) ----------
@@ -281,7 +288,7 @@
         var fee = F.computeFee(a), renewal = a.kind === 'Renewal';
         var body = '<div class="alert alert-light border"><div class="fw-semibold mb-1">Fee to be fixed now</div>' + V.feeTable(fee) + '<div class="text-muted">Assessed by ' + esc(fee.assessedBy) + ' (' + esc(fee.assessedRole) + ') on ' + App.fmtDate(fee.assessedOn) + '.' +
           (a.kind === 'New' ? ' The licence fee becomes the renewal amount of the licence; the department can revise it later.' : '') + '</div></div>' +
-          '<p>' + (renewal ? 'The applicant then generates the challan, pays at the bank and uploads the Bank Receipt. The licence is renewed once the BR is verified.' : 'This is the final approval. The applicant then generates the challan, pays at the bank and uploads the Bank Receipt.') + '</p>';
+          '<p>' + (renewal ? 'The applicant then pays online (licence renewed at once), or generates the challan, pays at the bank and uploads the Bank Receipt (renewed once the BR is verified).' : 'This is the final approval. The applicant then pays online, or generates the challan, pays at the bank and uploads the Bank Receipt.') + '</p>';
         return simple('approve', renewal ? 'Approve renewal' : 'Final approval', renewal ? 'Approve Renewal' : 'Approve', 'btn-success', senior, body, senior ? 'Approval remarks (mandatory)' : '');
       }
       // BO: Joint Director / Director, Special Secretary or Issuing Authority. Joint Director / Director: SS or IA. SS: IA.
@@ -364,6 +371,17 @@
               if (run('brInvalid', { remarks: rr.value.trim() })) bootstrap.Modal.getInstance(el).hide();
             });
           },
+          onOk: function (el) { var r = readRemarks(el, false); return run('brVerify', { remarks: r }); } });
+      }
+
+      // Paid online: the gateway has confirmed the amount, so there is no receipt to check – only the originals.
+      function issueOnlineModal() {
+        var b = a.br;
+        var outcome = a.kind === 'Renewal' ? 'Same licence number; new validity to the next 31 March.' : (a.kind === 'Change' ? 'A new version is generated with the same licence number and validity; the old version is marked Superseded.' : 'A new licence number is generated, valid to ' + App.fmtDate(F.fyEnd(D.demoToday)) + '.');
+        App.modal({ title: (a.kind === 'Renewal' ? 'Renew' : 'Generate') + ' licence &ndash; paid online', ok: '<i class="bi bi-patch-check me-1" aria-hidden="true"></i>' + (a.kind === 'Renewal' ? 'Renew Licence' : 'Generate Licence'), okClass: 'btn-success',
+          body: '<dl class="tl-dl"><dt>Paid online</dt><dd>' + inr(b.amount) + ' &bull; ' + esc(b.method || 'Online') + '</dd><dt>Transaction ref.</dt><dd class="font-monospace">' + esc(b.brNo) + '</dd><dt>Paid on</dt><dd>' + App.fmtDate(b.brDate) + '</dd><dt>Fee payable</dt><dd>' + inr(a.fee.total) + '</dd></dl>' +
+            '<div class="small fw-semibold mb-1">Originals verified</div>' + V.originals(a, { empty: 'None recorded yet' }) +
+            '<p class="small text-muted mt-2 mb-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>' + outcome + '</p>' + remarksField(false, 'Originals seen at the department'),
           onOk: function (el) { var r = readRemarks(el, false); return run('brVerify', { remarks: r }); } });
       }
 

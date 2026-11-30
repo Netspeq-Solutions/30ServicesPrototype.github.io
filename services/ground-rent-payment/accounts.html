@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Account Search | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Account Search | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
         <div class="col-6 col-md-3"><label for="fWard" class="form-label small fw-semibold mb-1">Ward</label><select id="fWard" class="form-select form-select-sm"></select></div>
         <div class="col-6 col-md-3"><label for="fLoc" class="form-label small fw-semibold mb-1">Locality</label><select id="fLoc" class="form-select form-select-sm"></select></div>
         <div class="col-6 col-md-3"><label for="fStatus" class="form-label small fw-semibold mb-1">Status</label>
-          <select id="fStatus" class="form-select form-select-sm"><option value="">All</option><option value="due">Due</option><option value="paid">Paid</option><option value="closed">Closed</option><option value="unverified">Not verified against register</option></select></div>
+          <select id="fStatus" class="form-select form-select-sm"><option value="">All</option><option value="due">Due</option><option value="paid">Paid</option><option value="pending">Pending ATP approval</option><option value="closed">Closed</option><option value="unverified">Not verified against register</option></select></div>
         <div class="col-md-9"><label for="fText" class="form-label small fw-semibold mb-1">Name, GR ID, plot or mobile</label>
           <input id="fText" type="search" class="form-control form-control-sm" placeholder="e.g. Goyal, GR-GMC-W01-00002, DEO/114, 98000…"></div>
       </div>
@@ -76,15 +76,17 @@
 
       // District → ULB → Ward → Locality; ULB-level staff see their own ULB fixed.
       var place = App.cascadeFilters({ district: 'fDist', ulb: 'fUlb', ward: 'fWard', locality: 'fLoc' }, { lockUlb: scope, onChange: function () { render(); } });
-      if (['due', 'paid', 'closed', 'unverified'].indexOf(App.qs('status')) !== -1) document.getElementById('fStatus').value = App.qs('status');
+      if (['due', 'paid', 'pending', 'closed', 'unverified'].indexOf(App.qs('status')) !== -1) document.getElementById('fStatus').value = App.qs('status');
 
       function matches(s) {
+        if (intent === 'challan' && App.isPending(s)) return false; // no challan until the ATP approves the account
         if (!App.inScope(s, session)) return false;
         if (!place.match(s)) return false;
         var st = document.getElementById('fStatus').value;
         if (st === 'closed') { if (s.status !== 'Closed') return false; }
-        else if (st === 'unverified') { if (s.status === 'Closed' || (s.dataVerified && s.status !== 'Draft')) return false; }
-        else if (st) { if (s.status === 'Closed' || (App.dues(s).totalPayable > 0 ? 'due' : 'paid') !== st) return false; }
+        else if (st === 'pending') { if (!App.isPending(s)) return false; }
+        else if (st === 'unverified') { if (s.status === 'Closed' || App.isPending(s) || (s.dataVerified && s.status !== 'Draft')) return false; }
+        else if (st) { if (s.status === 'Closed' || App.isPending(s) || (App.dues(s).totalPayable > 0 ? 'due' : 'paid') !== st) return false; }
         var t = App.norm(document.getElementById('fText').value);
         if (!t) return true;
         var tc = t.replace(/\s/g, '');

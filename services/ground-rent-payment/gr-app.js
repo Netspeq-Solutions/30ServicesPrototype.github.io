@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Online Ground Rent Payment System – shared page helpers
+   e-Ground Rent Payment – shared page helpers
    - Prototype session (no real authentication)
    - Demo data store: the seed in mock-data.js is copied into localStorage on
      first use so payments, challans and staff changes persist between pages.
@@ -10,7 +10,7 @@
   'use strict';
 
   var SESSION_KEY = 'gr_demo_session';
-  var STATE_KEY = 'gr_demo_state_v7';
+  var STATE_KEY = 'gr_demo_state_v8';
   var FILE_DB = 'gr_demo_files';
   var SEED = global.GR_DATA;
 
@@ -230,7 +230,7 @@
   function citizenSites(citizen) {
     var saved = (citizen.savedSites || []).concat(data.savedSites[citizen.mobile] || []);
     return data.sites.filter(function (s) {
-      if (s.status === 'Closed') return false;
+      if (s.status === 'Closed' || isPending(s)) return false;
       var match = s.owners.some(function (o) { return o.mobile && o.mobile === citizen.mobile; });
       return match || saved.indexOf(s.grId) !== -1;
     });
@@ -294,10 +294,11 @@
 
   // ---------------- Role permissions (Section 4) ----------------
   var PERMS = {
-    supervisor: ['viewAccounts', 'editAccounts', 'structures', 'transferSubmit', 'payments', 'reportsOwn', 'auditOwn'],
+    operator: ['viewAccounts', 'editAccounts', 'structures', 'transferSubmit', 'payments', 'reportsOwn', 'auditOwn'],
+    atp: ['viewAccounts', 'editAccounts', 'structures', 'transferSubmit', 'payments', 'accountApprove', 'reportsOwn', 'auditOwn'],
     deptAdmin: ['viewAccounts', 'editAccounts', 'structures', 'transferSubmit', 'transferApprove', 'payments', 'adjust', 'approve', 'reportsOwn', 'auditOwn', 'configView'],
     hq: ['viewAccounts', 'reportsAll', 'auditAll', 'configView'],
-    sysAdmin: ['viewAccounts', 'editAccounts', 'structures', 'transferSubmit', 'transferApprove', 'payments', 'adjust', 'approve', 'reportsAll', 'auditAll', 'configView', 'configEdit', 'users']
+    sysAdmin: ['viewAccounts', 'editAccounts', 'structures', 'transferSubmit', 'transferApprove', 'payments', 'adjust', 'approve', 'reportsAll', 'auditAll', 'configView', 'configEdit', 'users', 'accountApprove']
   };
   function can(perm, session) {
     session = session || getSession();
@@ -310,9 +311,21 @@
   function inScope(s, session) { var u = staffScope(session); return !u || s.ulb === u; }
   // ULB-level roles work in the live ULB by default; it is not chosen or shown explicitly.
   function defaultUlb() { var u = data.config.ulbs.filter(function (x) { return x.active; })[0]; return u ? u.code : 'ALL'; }
-  // Maker–checker: when on, Supervisor changes to transfers and structures wait for approval.
+  // Maker–checker: when on, Operator / ATP changes to transfers and structures wait for approval.
   function needsApproval(session) {
-    return data.config.settings.makerChecker && session.role === 'supervisor';
+    return data.config.settings.makerChecker && (session.role === 'operator' || session.role === 'atp');
+  }
+  // New accounts: created by anyone who cannot approve them (Operator, Dept. Admin) they wait for an ATP.
+  var PENDING = 'Pending Approval';
+  function isPending(s) { return s.status === PENDING; }
+  function needsAccountApproval(session) { return !can('accountApprove', session); }
+  // Mapped ward of an ATP. Only a default filter – ATPs are transferred often and may act on every ward.
+  function mappedWard(session) {
+    if (!session || session.role !== 'atp') return null;
+    return session.ward || (data.staffRoles.atp && data.staffRoles.atp.ward) || null;
+  }
+  function pendingAccounts(session) {
+    return data.sites.filter(function (s) { return isPending(s) && inScope(s, session); });
   }
 
   // Guard a page: returns the session or redirects to login.
@@ -342,6 +355,7 @@
   // Staff screens show only two account states; the year-wise arrears breakup stays on the ledger.
   function duesPill(site, d) {
     if (site.status === 'Closed') return pill('closed', 'Closed');
+    if (isPending(site)) return pill('pending', 'Pending ATP approval');
     d = d || dues(site);
     return d.totalPayable > 0 ? pill('overdue', 'Due') : pill('paid', 'Paid');
   }
@@ -532,6 +546,7 @@
     challan: { icon: 'bi-file-earmark-text', label: 'Generate Challan', href: 'accounts.html?intent=challan', perm: 'payments' },
     verify: { icon: 'bi-patch-check', label: 'Approve Bank Payments', href: 'payment-desk.html', perm: 'payments', badge: 'challans' },
     adjust: { icon: 'bi-sliders2-vertical', label: 'Adjustments', href: 'accounts.html?intent=adjust', perm: 'adjust' },
+    accountApprovals: { icon: 'bi-person-check', label: 'New Accounts to Approve', href: 'account-approvals.html', perm: 'accountApprove', badge: 'accounts' },
     approvals: { icon: 'bi-check2-square', label: 'Approval Queue', href: 'approvals.html', perm: 'approve', makerChecker: true, badge: 'approvals' },
     config: { icon: 'bi-gear', label: 'Configuration', href: 'config.html', perm: 'configView' },
     reports: { icon: 'bi-bar-chart-line', label: 'Reports', href: 'reports.html' },
@@ -539,7 +554,7 @@
   };
   var STAFF_GROUPS = [
     ['Overview', ['dash']], ['Accounts', ['search', 'create']], ['Payments', ['challan', 'verify', 'adjust']],
-    ['Approvals', ['approvals']], ['Monitoring', ['reports', 'audit']], ['Settings', ['config']]
+    ['Approvals', ['accountApprovals', 'approvals']], ['Monitoring', ['reports', 'audit']], ['Settings', ['config']]
   ];
   var CITIZEN_MENU = [
     { key: 'dashboard', icon: 'bi-speedometer2', label: 'Dashboard', href: 'dashboard.html#dashboard', view: 'dashboard' },
@@ -639,7 +654,8 @@
     if (isStaff) {
       var r = data.staffRoles[session.role];
       userName = r.user + ' (demo)';
-      userSub = r.title;
+      var mw = mappedWard(session);
+      userSub = (r.longTitle ? r.longTitle + ' (' + r.title + ')' : r.title) + (mw ? ' · Mapped ward: ' + wardName(session.ulb, mw) : '');
       roleBadge = '<span class="badge bg-primary-subtle text-primary border border-primary-subtle d-none d-xl-inline-flex">' + esc(r.title) + '</span>';
     } else {
       var c = currentCitizen(session);
@@ -650,9 +666,9 @@
       '<header class="gr-workspace-header py-2" role="banner"><div class="container-fluid px-lg-4"><div class="d-flex align-items-center justify-content-between gap-2">' +
         '<div class="d-flex align-items-center gap-2 gap-sm-3 min-w-0">' +
           '<button class="btn btn-sm btn-outline-secondary d-lg-none" id="gov-sidebar-toggle" type="button" aria-controls="sidebar-nav" aria-expanded="false" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>' +
-          '<a href="index.html" title="Online Ground Rent Payment System home"><img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Official Emblem of the Government of Sikkim" class="gov-emblem"></a>' +
+          '<a href="index.html" title="e-Ground Rent Payment home"><img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Official Emblem of the Government of Sikkim" class="gov-emblem"></a>' +
           '<div class="min-w-0"><div class="gov-header-dept-eyebrow" style="font-size:0.75rem;">Urban Development Department</div>' +
-          '<div class="h6 fw-bold mb-0 text-dark text-truncate">Ground Rent &ndash; ' + (isStaff ? 'Department' : 'Citizen') + ' Workspace</div></div>' +
+          '<div class="h6 fw-bold mb-0 text-dark text-truncate">e-Ground Rent &ndash; ' + (isStaff ? 'Department' : 'Citizen') + ' Workspace</div></div>' +
         '</div>' +
         '<div class="d-flex align-items-center gap-2"><div class="text-end d-none d-sm-block"><div class="fw-bold text-dark small">' + esc(userName) + '</div><div class="text-muted" style="font-size:0.75rem;">' + esc(userSub) + '</div></div>' + roleBadge +
           '<a href="index.html#login" class="btn btn-sm btn-outline-danger" data-logout title="Logout"><i class="bi bi-box-arrow-left" aria-hidden="true"></i><span class="d-none d-md-inline ms-1">Logout</span></a></div>' +
@@ -667,7 +683,8 @@
       var scopeIds = data.sites.filter(function (s) { return inScope(s, session); }).map(function (s) { return s.grId; });
       var counts = {
         challans: data.challans.filter(function (c) { return scopeIds.indexOf(c.grId) !== -1 && c.status === 'BR Recorded'; }).length,
-        approvals: data.approvals.filter(function (a) { return a.status === 'Submitted' && scopeIds.indexOf(a.grId) !== -1; }).length
+        approvals: data.approvals.filter(function (a) { return a.status === 'Submitted' && scopeIds.indexOf(a.grId) !== -1; }).length,
+        accounts: pendingAccounts(session).length
       };
       STAFF_GROUPS.forEach(function (g) {
         var items = g[1].map(function (k) { return Object.assign({ key: k }, STAFF_MENU[k]); }).filter(function (m) {
@@ -743,7 +760,7 @@
     var rs = document.getElementById('roleSelector');
     if (rs) rs.addEventListener('change', function () {
       var r2 = data.staffRoles[rs.value];
-      setSession({ type: 'staff', role: rs.value, ulb: r2.scope === 'ULB' ? defaultUlb() : 'ALL', loggedInAt: session.loggedInAt });
+      setSession({ type: 'staff', role: rs.value, ulb: r2.scope === 'ULB' ? defaultUlb() : 'ALL', ward: r2.ward || null, loggedInAt: session.loggedInAt });
       window.location.href = 'dashboard-staff.html';
     });
     var ss = document.getElementById('scenarioSelector');
@@ -775,7 +792,7 @@
     site: site, ulb: ulb, ward: ward, wardsOf: wardsOf, localitiesOf: localitiesOf, wardName: wardName, cascadeFilters: cascadeFilters, defaultUlb: defaultUlb, dues: dues, ownersText: ownersText, ownersFull: ownersFull, totalArea: totalArea, legacyRef: legacyRef,
     challanFor: challanFor, closeChallans: closeChallans,citizenSites: citizenSites, saveSiteForCitizen: saveSiteForCitizen, currentCitizen: currentCitizen, siteMobiles: siteMobiles,
     newReceiptNo: newReceiptNo, newChallanNo: newChallanNo, newIntentNo: newIntentNo, audit: audit, notify: notify, challanValidTill: challanValidTill,
-    can: can, staffScope: staffScope, inScope: inScope, needsApproval: needsApproval, requireSession: requireSession,
+    can: can, staffScope: staffScope, inScope: inScope, needsApproval: needsApproval, PENDING: PENDING, isPending: isPending, needsAccountApproval: needsAccountApproval, mappedWard: mappedWard, pendingAccounts: pendingAccounts, requireSession: requireSession,
     pill: pill, paymentPill: paymentPill, challanPill: challanPill, duesPill: duesPill,
     toast: toast, checkFile: checkFile, fieldError: fieldError, addAttachment: addAttachment, attachmentFor: attachmentFor, fileLink: fileLink, getFile: getFile, filesReady: filesReady, downloadCsv: downloadCsv, renderQr: renderQr, verifyUrl: verifyUrl,
     initAccessibility: initAccessibility, initSidebar: initSidebar, initViews: initViews, shell: shell

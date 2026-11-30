@@ -282,13 +282,13 @@
           function baseCount(t) { return F.docTypes().filter(function (d) { return d.base && d.base[t]; }).length; }
           var how, docs;
           if (kind === 'Renewal') {
-            how = ['Check the licence and your contact details', 'Add or remove items, if needed', 'Upload the GST certificate and other documents', 'Submit &ndash; no fee is paid now', 'The Inspector works out the fee (late fee ₹' + D.config.renewalFine.perDay + '/day after ' + D.config.renewalFine.graceDays + ' days); the BO approves', 'Pay the challan, upload the Bank Receipt, download the licence'];
+            how = ['Check the licence and your contact details', 'Add or remove items, if needed', 'Upload the GST certificate and other documents', 'Submit &ndash; no fee is paid now', 'The Inspector works out the fee (late fee ₹' + D.config.renewalFine.perDay + '/day after ' + D.config.renewalFine.graceDays + ' days); the BO approves', 'Pay online (or by challan and Bank Receipt), download the licence'];
             docs = V.renewalDocList();
           } else if (kind === 'Change') {
-            how = ['Choose what to change', 'Enter the new details', 'Upload the documents for the change', 'Submit &ndash; your licence stays valid meanwhile', 'After approval, pay the challan and upload the Bank Receipt', 'Download the updated licence (same number and validity)'];
+            how = ['Choose what to change', 'Enter the new details', 'Upload the documents for the change', 'Submit &ndash; your licence stays valid meanwhile', 'After approval, pay online or by challan and Bank Receipt', 'Download the updated licence (same number and validity)'];
             docs = Object.keys(F.CHANGE_TYPES).map(function (t) { return fold(esc(F.CHANGE_TYPES[t].label), V.changeDocList(t)); }).join('');
           } else {
-            how = [(oldLic ? 'Enter the old licence details, circle' : 'Choose the circle') + ', applicant type and items', 'Fill in applicant and premises details', 'Upload the documents', 'Review and submit', 'An Inspector visits; officers approve', 'Pay the challan, upload the Bank Receipt, download the licence'];
+            how = [(oldLic ? 'Enter the old licence details, circle' : 'Choose the circle') + ', applicant type and items', 'Fill in applicant and premises details', 'Upload the documents', 'Review and submit', 'An Inspector visits; officers approve', 'Pay online (or by challan and Bank Receipt), download the licence'];
             docs = fold('<i class="bi ' + F.TYPES.IND.icon + ' text-primary" aria-hidden="true"></i>' + esc(F.TYPES.IND.label), V.baseDocList('IND'), baseCount('IND')) +
               fold('<i class="bi ' + F.TYPES.COMP.icon + ' text-primary" aria-hidden="true"></i>' + esc(F.TYPES.COMP.label), V.baseDocList('COMP'), baseCount('COMP')) +
               fold('<i class="bi bi-ui-checks text-primary" aria-hidden="true"></i>Depending on your answers', V.whenDocList()) +

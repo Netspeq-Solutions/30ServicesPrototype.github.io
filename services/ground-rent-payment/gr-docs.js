@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Online Ground Rent Payment System – shared document helpers (Stage 05)
+   e-Ground Rent Payment – shared document helpers (Stage 05)
    Used by receipt.html, challan.html, verify.html, document.html and payment-review.html.
    ========================================================================== */
 (function (global) {
@@ -9,7 +9,7 @@
   function header(title) {
     return '<header class="gr-doc-head"><img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Official Emblem of the Government of Sikkim">' +
       '<div class="fw-bold mt-1">Government of Sikkim</div><div class="small">Urban Development Department</div>' +
-      '<div class="small text-muted">Online Ground Rent Payment System</div><h1 class="gr-doc-title">' + App.esc(title) + '</h1></header>';
+      '<div class="small text-muted">e-Ground Rent Payment</div><h1 class="gr-doc-title">' + App.esc(title) + '</h1></header>';
   }
   function row(label, valueHtml) {
     return '<tr><th scope="row" class="text-muted fw-semibold" style="width:38%;">' + App.esc(label) + '</th><td>' + valueHtml + '</td></tr>';

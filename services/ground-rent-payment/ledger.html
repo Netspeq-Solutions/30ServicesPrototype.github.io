@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <title>Site Account | Online Ground Rent Payment System | Government of Sikkim</title>
+  <title>Site Account | e-Ground Rent Payment | Government of Sikkim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -106,12 +106,15 @@
       function header() {
         var d = App.dues(site), u = App.ulb(site.ulb);
         var st = d.blocked ? '' : App.duesPill(site, d);
-        var actions = '';
-        if (canEdit && site.status !== 'Closed') {
+        var actions = '', pending = App.isPending(site), rv = site.review || {};
+        if (pending && App.can('accountApprove')) {
+          actions += '<button type="button" class="btn btn-sm btn-success" id="btnApproveAcct"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Approve Account</button>' +
+            '<a class="btn btn-sm btn-outline-primary" href="account-form.html?gr=' + encodeURIComponent(site.grId) + '"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Correct &amp; Approve</a>';
+        } else if (canEdit && site.status !== 'Closed') {
           actions += '<a class="btn btn-sm btn-outline-primary" href="account-form.html?gr=' + encodeURIComponent(site.grId) + '"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit Account</a>';
         }
         // Challan for the allottee; the BR they bring to the counter is uploaded and approved on the same page.
-        if (App.can('payments') && site.status !== 'Closed') {
+        if (App.can('payments') && site.status !== 'Closed' && !pending) {
           var och = App.challanFor(site.grId);
           actions = '<a class="btn btn-sm btn-primary" href="counter-payment.html?gr=' + encodeURIComponent(site.grId) + '"><i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>' +
             (och && och.status === 'Generated' ? 'Challan ' + esc(och.challanNo) + ' &bull; Upload BR' : 'Generate Challan') + '</a>' + actions;
@@ -120,7 +123,9 @@
           '<div class="card border-0 shadow-xs mb-3"><div class="card-body d-flex justify-content-between align-items-start flex-wrap gap-3">' +
           '<div class="min-w-0"><div class="d-flex align-items-center gap-2 flex-wrap mb-1"><h1 class="h5 fw-bold mb-0 gr-gr-id">' + esc(site.grId) + '</h1>' + st + (readOnly ? App.pill('info', 'Read-only') : '') + '</div>' +
           '<div class="fw-semibold">' + esc(App.ownersFull(site)) + '</div><div class="small text-muted">' + esc(site.address) + ' &bull; ' + esc(site.locality) + ' &bull; ' + esc(u.name) + ' &bull; ' + esc(App.legacyRef(site)) + '</div>' +
-          (site.flags && site.flags.length ? '<div class="small text-danger mt-1"><i class="bi bi-flag-fill me-1" aria-hidden="true"></i>' + site.flags.map(esc).join(' &bull; ') + '</div>' : '') + '</div>' +
+          (site.flags && site.flags.length ? '<div class="small text-danger mt-1"><i class="bi bi-flag-fill me-1" aria-hidden="true"></i>' + site.flags.map(esc).join(' &bull; ') + '</div>' : '') +
+          (pending ? '<div class="alert alert-info small py-2 mt-2 mb-0"><i class="bi bi-person-check me-1" aria-hidden="true"></i>New account forwarded by <strong>' + esc(rv.submittedBy || 'Operator') + '</strong> on ' + esc(rv.submittedAt || '') + ' &ndash; waiting for ATP approval. The allottee cannot see or pay it until it is approved.</div>' : '') +
+          (rv.approvedBy ? '<div class="small text-success mt-1"><i class="bi bi-person-check-fill me-1" aria-hidden="true"></i>Approved by ' + esc(rv.approvedBy) + ' on ' + esc(rv.approvedAt) + (rv.corrected ? ' after correction' : '') + '</div>' : '') + '</div>' +
           '<div class="text-end"><div class="small text-muted">Outstanding</div><div class="gr-amount">' + (d.blocked ? '—' : inr(d.totalPayable)) + '</div><div class="small text-muted">Paid up to FY ' + esc(d.paidUpToFy || '—') + '</div></div>' +
           '</div>' + (actions ? '<div class="card-footer bg-white d-flex flex-wrap gap-2">' + actions + '</div>' : '') + '</div>';
       }
@@ -148,7 +153,7 @@
         var ob = site.opening;
         var act = '';
         if (canEdit && !readOnly && site.status !== 'Closed') {
-          if (!site.dataVerified || site.status === 'Draft') act += '<button type="button" class="btn btn-sm btn-success" id="btnVerify"><i class="bi bi-patch-check me-1" aria-hidden="true"></i>' + (site.status === 'Draft' ? 'Verify &amp; Activate' : 'Mark Data Verified') + '</button>';
+          if (!App.isPending(site) && (!site.dataVerified || site.status === 'Draft')) act += '<button type="button" class="btn btn-sm btn-success" id="btnVerify"><i class="bi bi-patch-check me-1" aria-hidden="true"></i>' + (site.status === 'Draft' ? 'Verify &amp; Activate' : 'Mark Data Verified') + '</button>';
           act += '<button type="button" class="btn btn-sm btn-outline-warning" id="btnFlag">' + ((site.flags || []).some(function (f) { return f.indexOf('Transfer pending') !== -1; }) ? 'Clear "Transfer pending"' : 'Flag "Transfer pending"') + '</button>';
         }
         return '<div class="row g-3"><div class="col-lg-7">' +
@@ -260,6 +265,13 @@
       // ---------- Actions ----------
       function bindActions() {
         var b;
+        if ((b = document.getElementById('btnApproveAcct'))) b.addEventListener('click', function () {
+          openModal('Approve account', '<p class="small">Approve ' + esc(site.grId) + ' as it is. To change any detail first, use Correct &amp; Approve. Once approved the account goes live and the allottee is told by SMS.</p>' + commentField('Remarks'), 'Approve Account', function () {
+            if (!req('mComment', 'Remarks are required.')) return false;
+            S.approveAccount(site, session, val('mComment'), null);
+            App.toast('Account approved. It is now live for the allottee.');
+          }, 'success');
+        });
         if ((b = document.getElementById('btnVerify'))) b.addEventListener('click', function () {
           openModal(site.status === 'Draft' ? 'Verify &amp; activate account' : 'Mark data verified', '<p class="small">Confirm the site, allottee, structures and opening balance were checked against the paper register (' + esc(App.legacyRef(site)) + ').</p>' + commentField(), 'Confirm', function () {
             if (!req('mComment', 'A comment is required.')) return false;

@@ -25,7 +25,7 @@
       <li class="breadcrumb-item active" aria-current="page">Pay Fee</li>
     </ol></nav>
     <h1 class="h4 fw-bold mb-1">Pay Fee</h1>
-    <p class="text-muted small mb-3">Your application is approved. Generate the challan, pay it at the bank, then upload the Bank Receipt (BR) here.</p>
+    <p class="text-muted small mb-3">Your application is approved. Pay online, or generate the challan, pay it at the bank and upload the Bank Receipt (BR) here.</p>
     <div id="brRoot" class="mx-auto" style="max-width: 820px;"></div>
   </main>
 
@@ -59,8 +59,50 @@
         return;
       }
       var bank = D.config.banks[0], needO = F.needsOriginals(a) && !a.originalsVerified;
+      // Two ways to pay: online through the payment gateway, or at the bank with a challan and BR upload.
+      // Opens on the bank route when a challan is already out or a BR was returned; otherwise online.
+      var mode = App.qs('mode') === 'bank' || App.qs('mode') === 'online' ? App.qs('mode') : (F.challanValid(a) || a.status === ST.BR_INVALID ? 'bank' : 'online');
+      var failedRef = null;
 
-      // Step 1: challan for the fee payable. Step 2: pay at the bank and upload the BR (only once a valid challan exists).
+      function choice(value, icon, title, sub) {
+        return '<div class="col-md-6"><label class="tl-choice h-100" for="pm_' + value + '"><input class="form-check-input" type="radio" name="payMode" id="pm_' + value + '" value="' + value + '"' + (mode === value ? ' checked' : '') + '>' +
+          '<span class="tl-choice-icon"><i class="bi ' + icon + '" aria-hidden="true"></i></span><span class="min-w-0"><span class="tl-choice-title">' + title + '</span><span class="tl-choice-sub">' + sub + '</span></span></label></div>';
+      }
+      // Online: simulated gateway. On success the licence is generated at once, or after the originals are seen.
+      function onlineHtml() {
+        return '<div class="card border-0 shadow-xs mb-3" id="payOnline"><div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2"><h2 class="h6 fw-bold mb-0"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Pay online</h2><span class="badge bg-warning text-dark">SIMULATED &ndash; gateway to be confirmed</span></div><div class="card-body">' +
+          (failedRef ? '<div class="alert alert-danger small"><i class="bi bi-x-octagon-fill me-1" aria-hidden="true"></i>The payment did not go through (ref. <span class="font-monospace">' + esc(failedRef) + '</span>). No amount has been recorded. Try again, or pay at the bank.</div>' : '') +
+          '<fieldset class="mb-3"><legend class="form-label small fw-semibold">Choose a payment method</legend>' +
+          ['UPI', 'Debit / Credit Card', 'Net Banking'].map(function (m, i) {
+            return '<div class="form-check"><input class="form-check-input" type="radio" name="payMethod" id="pmm' + i + '" value="' + m + '"' + (i === 0 ? ' checked' : '') + '><label class="form-check-label" for="pmm' + i + '">' + m + '</label></div>';
+          }).join('') + '</fieldset>' +
+          '<p class="small text-muted"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>' + (needO
+            ? 'After payment, bring your <strong>original documents</strong> to the department. The licence is generated once they are seen; no Bank Receipt is needed.'
+            : 'The ' + (a.kind === 'Renewal' ? 'renewed licence' : 'licence') + ' is generated as soon as the payment is confirmed.') + '</p>' +
+          '<div class="alert alert-light border small"><i class="bi bi-flask me-1" aria-hidden="true"></i>Prototype: no money moves. Choose the result the gateway should return.</div>' +
+          '<div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-sm btn-success" data-pay="Success"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>Pay ' + inr(a.fee.total) + ' (success)</button>' +
+          '<button type="button" class="btn btn-sm btn-outline-danger" data-pay="Failed">Simulate failure</button>' +
+          '<a class="btn btn-sm btn-outline-secondary" href="application.html?app=' + encodeURIComponent(a.appId) + '">Cancel</a></div></div></div>';
+      }
+      function payOnline(result) {
+        var m = root.querySelector('input[name="payMethod"]:checked');
+        var r = F.payOnline(a, m ? m.value : 'UPI', result);
+        App.save();
+        if (!r.ok) { failedRef = r.ref; App.toast('Payment failed. No amount has been recorded.', 'danger'); render(); return; }
+        var title = r.issued ? (a.kind === 'Renewal' ? 'Payment successful &ndash; licence renewed' : (a.kind === 'Change' ? 'Payment successful &ndash; licence updated' : 'Payment successful &ndash; licence generated')) : 'Payment successful';
+        root.innerHTML = '<div class="card border-success border-2 shadow-sm"><div class="card-body p-4 text-center">' +
+          '<span class="tl-icon-circle bg-success-subtle text-success mb-3"><i class="bi bi-check-lg" aria-hidden="true"></i></span>' +
+          '<h2 class="h4 fw-bold text-success">' + title + '</h2><p class="text-muted">' + inr(a.br.amount) + ' paid online for ' + esc(a.appId) + '.</p>' +
+          '<dl class="tl-dl text-start mx-auto mb-3" style="max-width:420px;"><dt>Transaction ref.</dt><dd class="font-monospace">' + esc(a.br.brNo) + '</dd><dt>Method</dt><dd>' + esc(a.br.method) + '</dd><dt>Paid on</dt><dd>' + App.fmtDate(a.br.brDate) + '</dd>' +
+            (r.issued ? '<dt>Licence No.</dt><dd class="font-monospace">' + esc(r.licenceNo) + '</dd>' : '') + '</dl>' +
+          (r.issued ? '' : '<div class="alert alert-info small text-start"><i class="bi bi-folder-check me-1" aria-hidden="true"></i><strong>Next:</strong> bring your original documents to the department. The Inspector / BO generates your licence once they are seen.</div>') +
+          '<div class="d-flex justify-content-center flex-wrap gap-2">' + (r.issued ? '<a class="btn btn-sm btn-success" href="licence.html?no=' + encodeURIComponent(r.licenceNo) + '"><i class="bi bi-download me-1" aria-hidden="true"></i>View &amp; Download Licence</a>' : '') +
+          '<a class="btn btn-sm ' + (r.issued ? 'btn-outline-secondary' : 'btn-primary') + '" href="application.html?app=' + encodeURIComponent(a.appId) + '">Track Application</a></div></div></div>';
+        root.querySelector('h2').setAttribute('tabindex', '-1');
+        root.querySelector('h2').focus();
+      }
+
+      // Bank: Step 1 challan for the fee payable. Step 2: pay at the bank and upload the BR (only once a valid challan exists).
       function render() {
         var last = a.brHistory.length ? a.brHistory[a.brHistory.length - 1] : null, ok = F.challanValid(a), c = a.challan;
         var challanBody = ok
@@ -76,6 +118,12 @@
             V.feeTable(a.fee) + V.exemptions(a.fee) + '</div></div>' +
           (last && a.status === ST.BR_INVALID ? '<div class="alert alert-danger small"><i class="bi bi-x-octagon-fill me-1" aria-hidden="true"></i>Your earlier BR <strong>' + esc(last.brNo) + '</strong> was not accepted: <strong>' + esc(last.remarks) + '</strong>' +
             (last.amount < a.fee.total ? ' Pay the balance of <strong>' + inr(a.fee.total - last.amount) + '</strong> and upload the BRs again.' : ' Please upload a valid Bank Receipt.') + '</div>' : '') +
+          '<fieldset class="card border-0 shadow-xs mb-3"><legend class="card-header bg-white h6 fw-bold mb-0 float-none w-100">How do you want to pay?</legend><div class="card-body row g-3">' +
+            choice('online', 'bi-credit-card', 'Pay online', 'UPI, debit / credit card or net banking. No Bank Receipt to upload.') +
+            choice('bank', 'bi-bank', 'Pay at the bank', 'Generate a challan, pay at ' + esc(bank.name) + ' and upload the Bank Receipt.') +
+          '</div></fieldset>' +
+          onlineHtml() +
+          '<div id="payBank">' +
           '<div class="card border-0 shadow-xs mb-3"><div class="card-header bg-white"><h2 class="h6 fw-bold mb-0"><span class="tl-step-no" aria-hidden="true">1</span>Generate and download the challan</h2></div><div class="card-body">' + challanBody + '</div></div>' +
           '<form id="upForm" class="card border-0 shadow-xs" novalidate><div class="card-header bg-white"><h2 class="h6 fw-bold mb-0"><span class="tl-step-no" aria-hidden="true">2</span>Pay at the bank and upload the Bank Receipt</h2>' +
             '<div class="small text-muted">Pay at ' + esc(bank.name) + ', ' + esc(bank.branch) + ' (designated bank pending departmental confirmation) with the challan. ' + (needO ? 'Then bring the BR and your <strong>original documents</strong> to the department.' : 'Keep the original BR.') + '</div></div>' +
@@ -87,8 +135,15 @@
             '<div class="col-12" id="upWarn"></div>' +
           '</div></fieldset><div class="card-footer bg-white d-flex flex-wrap gap-2">' +
             '<button type="submit" class="btn btn-sm btn-primary"' + (ok ? '' : ' disabled') + '><i class="bi bi-upload me-1" aria-hidden="true"></i>Upload Bank Receipt</button>' +
-            '<a class="btn btn-sm btn-outline-secondary" href="application.html?app=' + encodeURIComponent(a.appId) + '">Cancel</a></div></form>';
+            '<a class="btn btn-sm btn-outline-secondary" href="application.html?app=' + encodeURIComponent(a.appId) + '">Cancel</a></div></form></div>';
         App.bindDropzones(root);
+        function showMode() {
+          $('payOnline').classList.toggle('d-none', mode !== 'online');
+          $('payBank').classList.toggle('d-none', mode !== 'bank');
+        }
+        root.querySelectorAll('input[name="payMode"]').forEach(function (r) { r.addEventListener('change', function () { mode = r.value; showMode(); }); });
+        root.querySelectorAll('[data-pay]').forEach(function (b) { b.addEventListener('click', function () { payOnline(b.getAttribute('data-pay')); }); });
+        showMode();
         var gen = $('btnChallan');
         if (gen) gen.addEventListener('click', function () {
           var ch = F.generateChallan(a);
