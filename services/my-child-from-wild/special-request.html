@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="normal">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114b3f">
+  <title>Make a Special Request &bull; My Child from Wild &bull; Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Shared Framework CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+
+  <style>
+    html,
+    body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .gov-scenario-bar {
+      background: #092c25;
+      color: #e2e8f0;
+      font-size: 0.8125rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gov-stepper-container {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .gov-stepper-list {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .gov-stepper-list::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      right: 30px;
+      height: 3px;
+      background: #e2e8f0;
+      z-index: 1;
+    }
+
+    .gov-stepper-step {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+    }
+
+    .gov-stepper-bubble {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      color: #64748b;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.4rem;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+    }
+
+    .gov-stepper-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      max-width: 120px;
+      line-height: 1.2;
+    }
+
+    .gov-stepper-step.active .gov-stepper-bubble {
+      background: #114b3f;
+      border-color: #114b3f;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(17, 75, 63, 0.15);
+    }
+
+    .gov-stepper-step.active .gov-stepper-title {
+      color: #114b3f;
+      font-weight: 700;
+    }
+
+    .gov-stepper-step.completed .gov-stepper-bubble {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .gov-stepper-step.completed .gov-stepper-title {
+      color: #10b981;
+    }
+
+    .form-step-section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .review-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .category-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #ffffff;
+      height: 100%;
+    }
+
+    .category-card:hover {
+      border-color: #114b3f;
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+
+    .category-card.selected {
+      border-color: #114b3f;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 2px #114b3f;
+    }
+
+    .gov-nav-active {
+      background-color: var(--gov-primary-light, #e6f4ea) !important;
+      color: var(--gov-primary, #114b3f) !important;
+      font-weight: 700 !important;
+      border-left: 4px solid var(--gov-primary, #114b3f) !important;
+    }
+  </style>
+</head>
+
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- Skip Link -->
+  <a class="gov-skip-link" href="#main-content">Skip to Main Content</a>
+
+  <!-- Top Tricolor Stripe -->
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <!-- Scenario Bar -->
+  <aside class="gov-scenario-bar" aria-label="Reviewer Scenario Controller">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark fw-bold px-2 py-0">PROTOTYPE DEMO</span>
+          <span class="small text-white-50 d-none d-md-inline">Role:</span>
+          <span class="badge bg-success-subtle text-success border border-success fw-semibold">Citizen / Applicant
+            (Sonam Lepcha)</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="instructions.html?service=request" class="btn btn-xs btn-outline-light py-0 px-2 small"
+            style="font-size: 0.75rem;">
+            <i class="bi bi-info-circle me-1"></i>View Special Request Instructions
+          </a>
+          <a href="dashboard.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-speedometer2 me-1"></i>Citizen Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Department Masthead -->
+  <header class="gov-header-wrapper" role="banner">
+    <div class="container-fluid px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Sikkim"
+            class="gov-emblem" style="height: 52px;">
+          <div>
+            <div class="gov-department-sub small text-muted">Himalayan Zoological Park, Bulbuley, Gangtok</div>
+            <div class="gov-department-title fs-5 fw-bold text-dark mb-0">Make a Special Wildlife Request</div>
+            <div class="small text-muted">Forest and Environment Department &bull; Government of Sikkim</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark small">Sonam Lepcha</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Gangtok, Sikkim &bull; Citizen</div>
+          </div>
+          <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold"
+            style="width: 40px; height: 40px;">
+            SL
+          </div>
+          <a href="dashboard.html" class="btn btn-outline-secondary btn-sm" title="Return to Dashboard">
+            <i class="bi bi-x-lg"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout with Role-Based Sidebar Shell -->
+  <div class="container-fluid px-lg-4 py-4 flex-grow-1">
+    <div class="row g-4">
+
+      <!-- Role-Based Citizen Sidebar -->
+      <aside class="col-lg-3 col-xl-2" id="sidebar-nav">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden sticky-top" style="top: 20px;">
+          <div class="card-header bg-white py-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-grid-fill text-success"></i>
+              <span class="fw-bold small text-dark text-uppercase">Citizen Menu</span>
+            </div>
+          </div>
+          <div class="list-group list-group-flush small" id="citizen-nav-tabs">
+            <a href="dashboard.html?tab=tab-dashboard" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </a>
+            <a href="instructions.html?service=ticket" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-ticket-perforated me-2 text-primary"></i>Book Zoo Ticket
+            </a>
+            <a href="dashboard.html?tab=tab-my-tickets" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-qr-code me-2"></i>My Ticket Bookings
+            </a>
+            <a href="instructions.html?service=adoption" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-heart me-2 text-danger"></i>Adopt an Animal
+            </a>
+            <a href="dashboard.html?tab=tab-my-adoptions" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-award me-2"></i>My Adoptions / Donations
+            </a>
+            <a href="instructions.html?service=request"
+              class="list-group-item list-group-item-action py-2 gov-nav-active">
+              <i class="bi bi-stars me-2 text-warning"></i>Make Special Request
+            </a>
+            <a href="dashboard.html?tab=tab-my-requests" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-journal-check me-2"></i>My Special Requests
+            </a>
+            <a href="dashboard.html?tab=tab-sponsor-wall" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-trophy me-2 text-success"></i>Official Sponsor Wall
+            </a>
+            <a href="dashboard.html?tab=tab-notifications" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-bell me-2"></i>Notifications
+            </a>
+            <a href="dashboard.html?tab=tab-help" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-person-circle me-2"></i>My Profile &amp; Help
+            </a>
+            <a href="role-select.html" class="list-group-item list-group-item-action py-2 text-danger">
+              <i class="bi bi-power me-2"></i>Switch Role / Logout
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Form Content Area -->
+      <main class="col-lg-9 col-xl-10" id="main-content">
+
+        <!-- Stepper (1 to 5) -->
+        <div class="gov-stepper-container">
+          <ol class="gov-stepper-list">
+            <li class="gov-stepper-step active" id="stepper-step-1">
+              <div class="gov-stepper-bubble">1</div>
+              <span class="gov-stepper-title">Select Category</span>
+            </li>
+            <li class="gov-stepper-step" id="stepper-step-2">
+              <div class="gov-stepper-bubble">2</div>
+              <span class="gov-stepper-title">Preview</span>
+            </li>
+            <li class="gov-stepper-step" id="stepper-step-3">
+              <div class="gov-stepper-bubble">3</div>
+              <span class="gov-stepper-title">Confirm</span>
+            </li>
+            <li class="gov-stepper-step" id="stepper-step-4">
+              <div class="gov-stepper-bubble">4</div>
+              <span class="gov-stepper-title">Payment</span>
+            </li>
+            <li class="gov-stepper-step" id="stepper-step-5">
+              <div class="gov-stepper-bubble">5</div>
+              <span class="gov-stepper-title">Confirmation</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- STEP 1: Select Request Category & Fill Details -->
+        <div id="step-1" class="form-step-section">
+          <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0">
+                <i class="bi bi-stars me-2 text-warning"></i>Step 1: Select Request Type &amp; Fill Application Details
+              </h2>
+              <div class="small text-muted">Request types and targets are configured and managed directly by Zoo
+                Administration.</div>
+            </div>
+            <span class="small text-muted"><span class="text-danger">*</span> Required fields</span>
+          </div>
+
+          <form id="formSpecialStep1" novalidate>
+
+            <!-- Category Selector Grid: DYNAMIC FROM ZOO ADMIN MASTER -->
+            <div class="mb-4">
+              <label class="form-label small fw-bold text-dark mb-2">1. Choose Special Request Category <span
+                  class="text-danger">*</span></label>
+              <div class="row g-3" id="specialReqCategoryGrid">
+                <!-- Dynamically generated from WildlifeData.getSpecialRequestMasters() -->
+              </div>
+            </div>
+
+            <!-- Conditional Target Dropdown & Details (Configured by Zoo Admin) -->
+            <div class="card border bg-light p-3 mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-dark mb-0" id="conditionalHeaderTitle">Target Baby Animal / Enclosure Details
+                </h6>
+                <span class="badge bg-primary-subtle text-primary border" id="targetAdminManagedBadge">Zoo Admin
+                  Configured Targets</span>
+              </div>
+
+              <div class="row g-3">
+
+                <!-- Target Dropdown (Snow Leopard Cub, Red Panda Baby, etc.) -->
+                <div class="col-md-6">
+                  <label for="reqTargetSelect" class="form-label small fw-bold text-dark" id="lblTarget">
+                    Select Target Offspring / Enclosure <span class="text-danger">*</span>
+                  </label>
+                  <select class="form-select" id="reqTargetSelect" onchange="onTargetSelected(this)" required>
+                    <!-- Populated dynamically based on selected request category -->
+                  </select>
+                  <div class="invalid-feedback">Target selection is mandatory.</div>
+                </div>
+
+                <!-- Proposed Name or Title -->
+                <div class="col-md-6">
+                  <label for="reqProposed" class="form-label small fw-bold text-dark" id="lblProposed">
+                    Proposed Name / Activity Title <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="reqProposed" value="Kanchen" required>
+                  <div class="invalid-feedback">Please provide a proposed name or title.</div>
+                </div>
+
+                <!-- Justification -->
+                <div class="col-12">
+                  <label for="reqJustification" class="form-label small fw-bold text-dark">Proposal Description &amp;
+                    Ecological Significance <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="reqJustification" rows="3" required
+                    placeholder="Describe the background, cultural or ecological significance of your proposal...">Proposed in celebration of Mount Khangchendzonga and the majestic snow peaks of Sikkim. The cub represents hope for high-altitude wildlife conservation.</textarea>
+                  <div class="invalid-feedback">Please provide application details.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Applicant & Contribution Details -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label for="reqApplicant" class="form-label small fw-bold text-dark">Applicant / Organization Name <span
+                    class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="reqApplicant" value="Sonam Lepcha" required>
+              </div>
+              <div class="col-md-4">
+                <label for="reqMobile" class="form-label small fw-bold text-dark">Contact Mobile Number <span
+                    class="text-danger">*</span></label>
+                <input type="tel" class="form-control" id="reqMobile" value="9832012345" pattern="[0-9]{10}" required>
+              </div>
+              <div class="col-md-4">
+                <label for="reqEmail" class="form-label small fw-bold text-dark">Email Address</label>
+                <input type="email" class="form-control" id="reqEmail" value="sonam.lepcha@gmail.com">
+              </div>
+              <div class="col-md-6">
+                <label for="reqAmount" class="form-label small fw-bold text-dark">Contribution Donation Amount (₹) <span
+                    class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="reqAmount" value="10000" min="7500" required
+                  onchange="validateReqAmount(this)">
+                <div class="small text-muted mt-1" id="minAmountHint">Configured minimum sanctioned contribution:
+                  ₹10,000.</div>
+              </div>
+            </div>
+
+            <!-- Summary Bar -->
+            <div
+              class="p-3 bg-success-subtle border border-success rounded-3 mb-4 d-flex justify-content-between align-items-center">
+              <div>
+                <span class="fw-bold text-success fs-6"><i class="bi bi-stars me-1"></i> Special Request
+                  Category:</span>
+                <div class="small text-secondary" id="displayReqCatText">Target Baby Animal &bull; Snow Leopard Cub
+                </div>
+              </div>
+              <div class="fs-3 fw-bold text-success" id="displayReqTotal">₹10,000</div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="instructions.html?service=request" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Back to Instructions
+              </a>
+              <button type="button" class="btn btn-success px-4 fw-semibold" onclick="goToStep2Preview()">
+                Preview Special Request <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- STEP 2: Preview Special Request -->
+        <div id="step-2" class="form-step-section d-none">
+          <div class="review-section-header">
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0"><i class="bi bi-eye me-2 text-primary"></i>Step 2: Preview Special
+                Request</h2>
+              <div class="small text-muted">Review your ceremonial / enrichment proposal before proceeding to
+                confirmation.</div>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" onclick="goToStep(1)">
+              <i class="bi bi-pencil-square me-1"></i>Edit Details
+            </button>
+          </div>
+
+          <div class="table-responsive mb-4">
+            <table class="table table-bordered align-middle small bg-white">
+              <tbody>
+                <tr>
+                  <th class="table-light" style="width: 25%;">Request Category</th>
+                  <td id="prevReqType" class="fw-bold text-primary">Target Baby Animal (Ceremonial Naming)</td>
+                  <th class="table-light" style="width: 25%;">Applicant Name</th>
+                  <td id="prevReqApplicant" class="fw-bold">Sonam Lepcha</td>
+                </tr>
+                <tr>
+                  <th class="table-light">Configured Target</th>
+                  <td id="prevReqTarget">Snow Leopard Cub (Born Oct 2026)</td>
+                  <th class="table-light">Proposed Name / Title</th>
+                  <td id="prevReqProposed" class="fw-bold text-dark">Kanchen</td>
+                </tr>
+                <tr>
+                  <th class="table-light">Contact Mobile</th>
+                  <td id="prevReqMobile">+91 98320 12345</td>
+                  <th class="table-light">Email Address</th>
+                  <td id="prevReqEmail">sonam.lepcha@gmail.com</td>
+                </tr>
+                <tr>
+                  <th class="table-light">Proposal Justification</th>
+                  <td colspan="3" id="prevReqJustification" class="fst-italic">"Proposed in celebration of Mount
+                    Khangchendzonga and the majestic snow peaks of Sikkim."</td>
+                </tr>
+                <tr class="table-success">
+                  <th class="fs-6 text-success">Sanctioned Contribution</th>
+                  <td colspan="3" class="fs-4 fw-bold text-success" id="prevReqAmount">₹10,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <button type="button" class="btn btn-outline-secondary" onclick="goToStep(1)">
+              <i class="bi bi-arrow-left me-1"></i>Back to Edit
+            </button>
+            <button type="button" class="btn btn-success px-4 fw-semibold" onclick="goToStep3Confirm()">
+              Continue to Confirmation <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Confirm Request -->
+        <div id="step-3" class="form-step-section d-none">
+          <div class="review-section-header">
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0"><i class="bi bi-check2-circle me-2 text-warning"></i>Step 3: Confirm
+                Application Details</h2>
+              <div class="small text-muted">Final declaration before proceeding to simulated payment.</div>
+            </div>
+          </div>
+
+          <div class="card border-warning bg-warning-subtle p-3 mb-4">
+            <div class="d-flex align-items-start gap-3">
+              <i class="bi bi-info-circle-fill text-warning fs-3"></i>
+              <div>
+                <h6 class="fw-bold text-dark mb-1">State Wildlife Advisory Board Review Notice</h6>
+                <p class="small text-secondary mb-0">
+                  Special ceremonial requests and baby animal naming proposals are subject to final scrutiny and formal
+                  sanction by the Zoo Administration and State Wildlife Wing. Upon successful contribution, your
+                  application will enter administrative review.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-check p-3 bg-light border rounded mb-4">
+            <input class="form-check-input ms-0 me-2" type="checkbox" id="chkReqConfirm">
+            <label class="form-check-label small fw-bold text-dark" for="chkReqConfirm">
+              I confirm that the proposal details, target selection, and contribution amount are correct and I agree to
+              the administrative scrutiny process.
+            </label>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <button type="button" class="btn btn-outline-secondary" onclick="goToStep(2)">
+              <i class="bi bi-arrow-left me-1"></i>Back to Preview
+            </button>
+            <button type="button" class="btn btn-success px-4 fw-semibold" onclick="goToStep4Payment()">
+              Confirm &amp; Proceed to Payment <i class="bi bi-credit-card ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Payment -->
+        <div id="step-4" class="form-step-section d-none">
+          <div class="review-section-header">
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0"><i class="bi bi-credit-card me-2 text-primary"></i>Step 4: Simulated
+                Payment Demonstration</h2>
+              <div class="small text-muted">Sikkim Government Special Wildlife Contribution Portal</div>
+            </div>
+            <span class="badge bg-warning text-dark px-3 py-2">SIMULATED GATEWAY</span>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-md-5">
+              <div class="card border bg-light p-3 h-100">
+                <h6 class="fw-bold text-dark mb-2 border-bottom pb-2">Request Contribution Summary</h6>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted">Category:</span>
+                  <strong id="payReqCat">Target Baby Animal</strong>
+                </div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted">Applicant:</span>
+                  <strong id="payReqApplicant">Sonam Lepcha</strong>
+                </div>
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="text-muted">Target / Proposed:</span>
+                  <strong id="payReqTitle">Snow Leopard Cub</strong>
+                </div>
+                <div class="p-3 bg-white rounded border d-flex justify-content-between align-items-center mt-auto">
+                  <span class="fw-bold text-dark">Contribution Total:</span>
+                  <span class="fs-4 fw-bold text-success" id="payReqAmount">₹10,000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-7">
+              <div class="card border p-3 h-100">
+                <h6 class="fw-bold text-dark mb-3">Select Simulated Payment Channel</h6>
+                <div class="d-flex flex-column gap-2 mb-3">
+                  <div class="p-2 border rounded bg-white">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="payReqMethod" id="payReqUPI" value="UPI"
+                        checked>
+                      <label class="form-check-label fw-bold text-dark" for="payReqUPI">
+                        <i class="bi bi-qr-code me-2 text-primary"></i>UPI / Sikkim e-Payment (GPay / PhonePe)
+                      </label>
+                    </div>
+                  </div>
+                  <div class="p-2 border rounded bg-white">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="payReqMethod" id="payReqCard" value="Card">
+                      <label class="form-check-label fw-bold text-dark" for="payReqCard">
+                        <i class="bi bi-credit-card me-2 text-success"></i>Debit / Credit Card
+                      </label>
+                    </div>
+                  </div>
+                  <div class="p-2 border rounded bg-white">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="payReqMethod" id="payReqNet"
+                        value="NetBanking">
+                      <label class="form-check-label fw-bold text-dark" for="payReqNet">
+                        <i class="bi bi-bank me-2 text-warning"></i>Internet Banking / Corporate RTGS
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-secondary py-2 px-3 small mb-0">
+                  <i class="bi bi-info-circle me-1"></i> Demonstration mode: Simulated receipt will be generated.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <button type="button" class="btn btn-outline-secondary" onclick="goToStep(3)">
+              <i class="bi bi-arrow-left me-1"></i>Back to Confirmation
+            </button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-danger" onclick="simulateReqFail()">
+                <i class="bi bi-x-circle me-1"></i>Simulate Failed Payment
+              </button>
+              <button type="button" class="btn btn-success px-4 fw-semibold" onclick="simulateReqSuccess()">
+                <i class="bi bi-check-circle me-1"></i>Simulate Successful Contribution
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Payment Success / Request Confirmation -->
+        <div id="step-5" class="form-step-section d-none">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex p-3 rounded-circle bg-success-subtle text-success mb-2">
+              <i class="bi bi-check2-circle" style="font-size: 3rem;"></i>
+            </div>
+            <h2 class="h4 fw-bold text-success mb-1">Special Request Successfully Registered!</h2>
+            <div class="small text-muted">Your application has been submitted to the Zoo Administration for board
+              review.</div>
+          </div>
+
+          <div class="card border-0 shadow-sm mx-auto mb-4 bg-white" style="max-width: 650px;">
+            <div class="card-header bg-dark text-white p-3 text-center">
+              <div class="small text-warning fw-bold text-uppercase">Himalayan Zoological Park, Bulbuley</div>
+              <div class="fs-5 fw-bold">Special Request Registration Receipt</div>
+            </div>
+            <div class="card-body p-4">
+
+              <div class="text-center mb-3">
+                <span class="badge bg-primary px-3 py-1 fs-6" id="confReqId">SR-2026-104</span>
+                <div class="small text-muted mt-1">Certificate No: <strong class="font-monospace text-success"
+                    id="confReqCertNo">MCFW/SR/2026/0005</strong></div>
+                <div class="small text-muted mt-1">Application Status: <strong class="text-warning text-dark">Under
+                    Review</strong></div>
+              </div>
+
+              <div class="table-responsive text-start small mb-3">
+                <table class="table table-bordered mb-0">
+                  <tbody>
+                    <tr>
+                      <th class="table-light" style="width: 35%;">Request Category</th>
+                      <td id="confReqCat" class="fw-bold text-primary">Target Baby Animal (Ceremonial Naming)</td>
+                    </tr>
+                    <tr>
+                      <th class="table-light">Applicant Name</th>
+                      <td id="confReqApplicant">Sonam Lepcha</td>
+                    </tr>
+                    <tr>
+                      <th class="table-light">Target &amp; Proposed Title</th>
+                      <td id="confReqTargetTitle">Snow Leopard Cub (Proposed: Kanchen)</td>
+                    </tr>
+                    <tr>
+                      <th class="table-light">Contribution Paid</th>
+                      <td class="fw-bold text-success fs-5" id="confReqAmount">₹10,000</td>
+                    </tr>
+                    <tr>
+                      <th class="table-light">Transaction Ref</th>
+                      <td id="confReqTxn" class="font-monospace">TXN-HZP-98421</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="alert alert-info py-2 px-3 small mb-0">
+                <i class="bi bi-clock-history me-1"></i>
+                <strong>Next Steps:</strong> Your proposal is now available in the Zoo Admin desk for review. You can
+                track status updates directly from your Citizen Dashboard.
+              </div>
+
+            </div>
+            <div class="card-footer bg-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <button type="button" class="btn btn-success btn-sm px-3 fw-semibold" id="btnConfOpenReqCert"
+                onclick="openConfirmedSpecialRequestCertificate()">
+                <i class="bi bi-award-fill me-1"></i>Preview / Download Certificate
+              </button>
+              <a href="dashboard.html?tab=tab-my-requests" class="btn btn-outline-success btn-sm px-3">
+                <i class="bi bi-speedometer2 me-1"></i>Go to Citizen Dashboard
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Mandatory Footer -->
+  <footer class="gov-footer-wrapper mt-auto py-3 bg-dark text-white-50" role="contentinfo">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+        <div>&copy; 2026 Forest and Environment Department, Government of Sikkim. All Rights Reserved.</div>
+        <div>Himalayan Zoological Park, Bulbuley, Gangtok &bull; GIGW 3.0 Standard</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/accessibility.js"></script>
+  <script src="wildlife-data.js"></script>
+  <script src="certificate-service.js"></script>
+
+  <script>
+    let reqState = {
+      typeId: 'name_baby',
+      typeLabel: 'Target Baby Animal (Ceremonial Naming)',
+      targetId: 'tgt_snow_cub',
+      targetName: 'Snow Leopard Cub (Born Oct 2026)',
+      minAmount: 10000,
+      amount: 10000,
+      proposed: 'Kanchen',
+      justification: 'Proposed in celebration of Mount Khangchendzonga and the majestic snow peaks of Sikkim.',
+      applicant: 'Sonam Lepcha',
+      mobile: '9832012345',
+      email: 'sonam.lepcha@gmail.com'
+    };
+
+    // Render Request Categories from Master
+    function renderRequestCategories() {
+      const masters = window.WildlifeData ? WildlifeData.getSpecialRequestMasters() : [];
+      const grid = document.getElementById('specialReqCategoryGrid');
+
+      if (!masters || masters.length === 0) return;
+
+      grid.innerHTML = masters.map((m, idx) => {
+        const isSelected = (idx === 0);
+        const minRate = m.targets && m.targets.length ? m.targets[0].minDonation : 10000;
+        return `
+          <div class="col-md-6">
+            <div class="category-card ${isSelected ? 'selected' : ''} p-3" onclick="selectReqCategory('${m.id}', '${m.label}', this)">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge ${idx === 0 ? 'bg-warning text-dark' : (idx === 1 ? 'bg-primary' : (idx === 2 ? 'bg-success' : 'bg-secondary'))} fw-bold">
+                  ${m.id === 'name_baby' ? 'Ceremonial Naming' : (m.id === 'foster_safari' ? 'Educational' : (m.id === 'csr_enrichment' ? 'Corporate CSR' : 'Memorial Tribute'))}
+                </span>
+                <span class="fw-bold text-success fs-6">From ₹${minRate.toLocaleString()}</span>
+              </div>
+              <h6 class="fw-bold text-dark mb-1">${m.label}</h6>
+              <p class="small text-secondary mb-0">
+                ${m.id === 'name_baby' ? 'Suggest official name for newly born wildlife offspring at HZP with naming ceremony.' :
+            (m.id === 'foster_safari' ? 'Curated guided wildlife educational safari for schools, colleges and nature eco-clubs.' :
+              (m.id === 'csr_enrichment' ? 'Sponsor night shelters, climbing logs or heating lamps for captive enclosures.' :
+                'Dedicate an eco-friendly teak wood visitors bench or indigenous tree plantation.'))}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      loadTargetsForCategory(masters[0].id);
+    }
+
+    function selectReqCategory(id, label, cardEl) {
+      reqState.typeId = id;
+      reqState.typeLabel = label;
+
+      document.querySelectorAll('.category-card').forEach(c => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+
+      loadTargetsForCategory(id);
+    }
+
+    function loadTargetsForCategory(typeId) {
+      const targets = window.WildlifeData ? WildlifeData.getTargetsForRequestType(typeId) : [];
+      const select = document.getElementById('reqTargetSelect');
+      const headerTitle = document.getElementById('conditionalHeaderTitle');
+      const lblTarget = document.getElementById('lblTarget');
+      const lblProposed = document.getElementById('lblProposed');
+      const proposedInput = document.getElementById('reqProposed');
+
+      if (!targets || targets.length === 0) {
+        select.innerHTML = '<option value="">No active targets configured</option>';
+        return;
+      }
+
+      select.innerHTML = targets.map((t, idx) => `
+        <option value="${t.targetId}" data-rate="${t.minDonation}" data-name="${t.name}" ${idx === 0 ? 'selected' : ''}>
+          ${t.name} (Min: ₹${t.minDonation.toLocaleString()})
+        </option>
+      `).join('');
+
+      const firstTarget = targets[0];
+      reqState.targetId = firstTarget.targetId;
+      reqState.targetName = firstTarget.name;
+      reqState.minAmount = firstTarget.minDonation;
+      reqState.amount = firstTarget.minDonation;
+
+      const amtInput = document.getElementById('reqAmount');
+      amtInput.value = firstTarget.minDonation;
+      amtInput.min = firstTarget.minDonation;
+      document.getElementById('minAmountHint').textContent = `Configured minimum sanctioned contribution: ₹${firstTarget.minDonation.toLocaleString()}.`;
+
+      if (typeId === 'name_baby') {
+        headerTitle.textContent = 'Target Baby Animal (Ceremonial Naming Details)';
+        lblTarget.textContent = 'Select Target Baby Animal *';
+        lblProposed.textContent = 'Proposed Official Baby Name *';
+        proposedInput.value = 'Kanchen';
+      } else if (typeId === 'foster_safari') {
+        headerTitle.textContent = 'Custom Foster & Eco-Club Safari Details';
+        lblTarget.textContent = 'Select Safari Module / Enclosures *';
+        lblProposed.textContent = 'Safari Group / School Name *';
+        proposedInput.value = 'Eco-Club Educational Tour';
+      } else if (typeId === 'csr_enrichment') {
+        headerTitle.textContent = 'Corporate CSR Enclosure Enrichment Details';
+        lblTarget.textContent = 'Select Target Enclosure / Moat *';
+        lblProposed.textContent = 'Enclosure Enrichment Structure *';
+        proposedInput.value = 'Climbing Wooden Log Setup';
+      } else {
+        headerTitle.textContent = 'Memorial Tree / Enclosure Bench Details';
+        lblTarget.textContent = 'Select Sanctuary Memorial Location *';
+        lblProposed.textContent = 'Memorial Inscription / Dedication Plaque *';
+        proposedInput.value = 'Eco Memorial Teak Wood Bench';
+      }
+
+      updateDisplayBar();
+    }
+
+    function onTargetSelected(select) {
+      const opt = select.options[select.selectedIndex];
+      const rate = parseInt(opt.getAttribute('data-rate')) || 10000;
+      const name = opt.getAttribute('data-name') || opt.text;
+
+      reqState.targetId = select.value;
+      reqState.targetName = name;
+      reqState.minAmount = rate;
+      reqState.amount = rate;
+
+      const amtInput = document.getElementById('reqAmount');
+      amtInput.value = rate;
+      amtInput.min = rate;
+      document.getElementById('minAmountHint').textContent = `Configured minimum sanctioned contribution: ₹${rate.toLocaleString()}.`;
+
+      updateDisplayBar();
+    }
+
+    function validateReqAmount(input) {
+      let val = parseInt(input.value) || reqState.minAmount;
+      if (val < reqState.minAmount) {
+        val = reqState.minAmount;
+        input.value = val;
+      }
+      reqState.amount = val;
+      updateDisplayBar();
+    }
+
+    function updateDisplayBar() {
+      document.getElementById('displayReqCatText').textContent = `${reqState.typeLabel} &bull; ${reqState.targetName}`;
+      document.getElementById('displayReqTotal').textContent = '₹' + reqState.amount.toLocaleString();
+    }
+
+    function goToStep(stepNumber) {
+      for (let i = 1; i <= 5; i++) {
+        const section = document.getElementById(`step-${i}`);
+        const stepper = document.getElementById(`stepper-step-${i}`);
+        if (section) section.classList.add('d-none');
+        if (stepper) {
+          stepper.classList.remove('active');
+          if (i < stepNumber) {
+            stepper.classList.add('completed');
+          } else {
+            stepper.classList.remove('completed');
+          }
+        }
+      }
+
+      const targetSection = document.getElementById(`step-${stepNumber}`);
+      const targetStepper = document.getElementById(`stepper-step-${stepNumber}`);
+      if (targetSection) targetSection.classList.remove('d-none');
+      if (targetStepper) targetStepper.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStep2Preview() {
+      const applicant = document.getElementById('reqApplicant');
+      const mobile = document.getElementById('reqMobile');
+      const proposed = document.getElementById('reqProposed');
+      const just = document.getElementById('reqJustification');
+
+      let valid = true;
+      if (!applicant.value.trim()) { applicant.classList.add('is-invalid'); valid = false; } else { applicant.classList.remove('is-invalid'); }
+      if (!mobile.value.trim() || mobile.value.length < 10) { mobile.classList.add('is-invalid'); valid = false; } else { mobile.classList.remove('is-invalid'); }
+      if (!proposed.value.trim()) { proposed.classList.add('is-invalid'); valid = false; } else { proposed.classList.remove('is-invalid'); }
+      if (!just.value.trim()) { just.classList.add('is-invalid'); valid = false; } else { just.classList.remove('is-invalid'); }
+
+      if (!valid) return;
+
+      reqState.applicant = applicant.value.trim();
+      reqState.mobile = mobile.value.trim();
+      reqState.email = document.getElementById('reqEmail').value.trim();
+      reqState.proposed = proposed.value.trim();
+      reqState.justification = just.value.trim();
+      reqState.amount = parseInt(document.getElementById('reqAmount').value) || reqState.minAmount;
+
+      document.getElementById('prevReqType').textContent = reqState.typeLabel;
+      document.getElementById('prevReqApplicant').textContent = reqState.applicant;
+      document.getElementById('prevReqTarget').textContent = reqState.targetName;
+      document.getElementById('prevReqProposed').textContent = reqState.proposed;
+      document.getElementById('prevReqMobile').textContent = '+91 ' + reqState.mobile;
+      document.getElementById('prevReqEmail').textContent = reqState.email || 'N/A';
+      document.getElementById('prevReqJustification').textContent = `"${reqState.justification}"`;
+      document.getElementById('prevReqAmount').textContent = '₹' + reqState.amount.toLocaleString();
+
+      goToStep(2);
+    }
+
+    function goToStep3Confirm() {
+      goToStep(3);
+    }
+
+    function goToStep4Payment() {
+      const chk = document.getElementById('chkReqConfirm');
+      if (!chk.checked) {
+        alert('Please confirm that you agree to the administrative scrutiny process.');
+        return;
+      }
+
+      document.getElementById('payReqCat').textContent = reqState.typeLabel;
+      document.getElementById('payReqApplicant').textContent = reqState.applicant;
+      document.getElementById('payReqTitle').textContent = reqState.targetName;
+      document.getElementById('payReqAmount').textContent = '₹' + reqState.amount.toLocaleString();
+
+      goToStep(4);
+    }
+
+    function simulateReqFail() {
+      alert('Simulated Payment Failed! (Transaction cancelled by user). No request record created. Please retry.');
+    }
+
+    function simulateReqSuccess() {
+      if (!window.WildlifeData) {
+        alert('Data engine not initialized.');
+        return;
+      }
+
+      const payMethod = document.querySelector('input[name="payReqMethod"]:checked').value;
+      const newReq = WildlifeData.createSpecialRequest({
+        applicantName: reqState.applicant,
+        phone: '+91 ' + reqState.mobile,
+        email: reqState.email,
+        requestType: reqState.typeId,
+        requestTypeLabel: reqState.typeLabel,
+        proposedName: reqState.proposed,
+        animalTarget: reqState.targetName,
+        donationAmount: reqState.amount,
+        paymentMode: payMethod === 'UPI' ? 'Online / UPI' : (payMethod === 'Card' ? 'Credit/Debit Card' : 'Net Banking'),
+        status: 'Under Review',
+        adminRemarks: 'Application received and submitted to Zoo Administration for review.',
+        channel: 'Citizen Portal'
+      });
+
+      // Populate Step 5
+      window._lastConfirmedRequestId = newReq.requestId;
+      document.getElementById('confReqId').textContent = newReq.requestId;
+      if (document.getElementById('confReqCertNo')) {
+        document.getElementById('confReqCertNo').textContent = newReq.certificateNo || 'Issued';
+      }
+      document.getElementById('confReqCat').textContent = newReq.requestTypeLabel;
+      document.getElementById('confReqApplicant').textContent = newReq.applicantName;
+      document.getElementById('confReqTargetTitle').textContent = `${newReq.animalTarget} (Proposed: ${newReq.proposedName})`;
+      document.getElementById('confReqAmount').textContent = '₹' + newReq.donationAmount.toLocaleString();
+      document.getElementById('confReqTxn').textContent = newReq.txnId || ('TXN-HZP-' + Math.floor(10000 + Math.random() * 90000));
+
+      goToStep(5);
+    }
+
+    function openConfirmedSpecialRequestCertificate() {
+      if (window.WildlifeCertService && window._lastConfirmedRequestId) {
+        WildlifeCertService.openCertificateModal('special_request', window._lastConfirmedRequestId, 'citizen');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderRequestCategories();
+    });
+  </script>
+</body>
+
+</html>

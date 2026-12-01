@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114b3f">
+  <title>Application Instructions &bull; My Child from Wild &bull; Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Shared Framework CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+
+  <style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .gov-scenario-bar {
+      background: #092c25;
+      color: #e2e8f0;
+      font-size: 0.8125rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .instruction-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .instruction-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #114b3f;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-right: 0.75rem;
+      flex-shrink: 0;
+    }
+    .agreement-container {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      transition: all 0.2s ease;
+    }
+    .agreement-container.checked {
+      border-color: #114b3f;
+      background: #e6f4ea;
+    }
+    .gov-nav-active {
+      background-color: var(--gov-primary-light, #e6f4ea) !important;
+      color: var(--gov-primary, #114b3f) !important;
+      font-weight: 700 !important;
+      border-left: 4px solid var(--gov-primary, #114b3f) !important;
+    }
+  </style>
+</head>
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- Skip Link -->
+  <a class="gov-skip-link" href="#main-instructions-content">Skip to Main Content</a>
+
+  <!-- Top Tricolor Stripe -->
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <!-- Scenario Bar -->
+  <aside class="gov-scenario-bar" aria-label="Reviewer Scenario Controller">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark fw-bold px-2 py-0">PROTOTYPE DEMO</span>
+          <span class="small text-white-50 d-none d-md-inline">Role:</span>
+          <span class="badge bg-success-subtle text-success border border-success fw-semibold">Citizen / Applicant (Sonam Lepcha)</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="role-select.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-arrow-left-right me-1"></i>Switch Role
+          </a>
+          <a href="dashboard.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-speedometer2 me-1"></i>Citizen Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Department Masthead -->
+  <header class="gov-header-wrapper" role="banner">
+    <div class="container-fluid px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Sikkim" class="gov-emblem" style="height: 52px;">
+          <div>
+            <div class="gov-department-sub small text-muted">Himalayan Zoological Park, Bulbuley, Gangtok</div>
+            <div class="gov-department-title fs-5 fw-bold text-dark mb-0">My Child from Wild &bull; Application Instructions</div>
+            <div class="small text-muted">Forest and Environment Department &bull; Government of Sikkim</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark small">Sonam Lepcha</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Gangtok, Sikkim &bull; Citizen</div>
+          </div>
+          <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">
+            SL
+          </div>
+          <a href="dashboard.html" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout with Citizen Sidebar -->
+  <div class="container-fluid px-lg-4 py-4 flex-grow-1">
+    <div class="row g-4">
+      
+      <!-- Left Sidebar Navigation -->
+      <aside class="col-lg-3 col-xl-2" id="sidebar-nav">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden sticky-top" style="top: 20px;">
+          <div class="card-header bg-white py-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-grid-fill text-success"></i>
+              <span class="fw-bold small text-dark text-uppercase">Citizen Menu</span>
+            </div>
+          </div>
+          <div class="list-group list-group-flush small" id="citizen-nav-tabs">
+            <a href="dashboard.html?tab=tab-dashboard" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </a>
+            <a href="instructions.html?service=ticket" class="list-group-item list-group-item-action py-2" id="nav-item-ticket">
+              <i class="bi bi-ticket-perforated me-2 text-primary"></i>Book Zoo Ticket
+            </a>
+            <a href="dashboard.html?tab=tab-my-tickets" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-qr-code me-2"></i>My Ticket Bookings
+            </a>
+            <a href="instructions.html?service=adoption" class="list-group-item list-group-item-action py-2" id="nav-item-adoption">
+              <i class="bi bi-heart me-2 text-danger"></i>Adopt an Animal
+            </a>
+            <a href="dashboard.html?tab=tab-my-adoptions" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-award me-2"></i>My Adoptions / Donations
+            </a>
+            <a href="instructions.html?service=request" class="list-group-item list-group-item-action py-2" id="nav-item-request">
+              <i class="bi bi-stars me-2 text-warning"></i>Make Special Request
+            </a>
+            <a href="dashboard.html?tab=tab-my-requests" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-journal-check me-2"></i>My Special Requests
+            </a>
+            <a href="dashboard.html?tab=tab-sponsor-wall" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-trophy me-2 text-success"></i>Official Sponsor Wall
+            </a>
+            <a href="dashboard.html?tab=tab-notifications" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-bell me-2"></i>Notifications
+            </a>
+            <a href="dashboard.html?tab=tab-help" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-person-circle me-2"></i>My Profile &amp; Help
+            </a>
+            <a href="role-select.html" class="list-group-item list-group-item-action py-2 text-danger">
+              <i class="bi bi-power me-2"></i>Switch Role / Logout
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Instruction Content Area -->
+      <main class="col-lg-9 col-xl-10" id="main-instructions-content">
+        
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="dashboard.html" class="text-decoration-none">Citizen Dashboard</a></li>
+            <li class="breadcrumb-item active" id="breadServiceTitle">Application Instructions</li>
+          </ol>
+        </nav>
+
+        <!-- Dynamic Header Card -->
+        <div class="bg-white p-4 rounded-3 border shadow-xs mb-4">
+          <div class="d-flex align-items-start gap-3">
+            <div class="p-3 bg-success-subtle text-success rounded-circle d-none d-sm-inline-flex flex-shrink-0">
+              <i class="bi bi-info-circle-fill fs-3"></i>
+            </div>
+            <div class="flex-grow-1">
+              <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold px-2.5 py-1 mb-2">
+                Mandatory Guidelines Before Applying
+              </span>
+              <h1 class="h4 fw-bold text-dark mb-2" id="instMainTitle">Instructions for Application</h1>
+              <p class="text-secondary small mb-0" id="instMainDesc">
+                Please review the guidelines, required information, and fee structure before proceeding to the step-by-step application form.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 1 INSTRUCTIONS: Book Zoo Ticket -->
+        <div id="inst-ticket-section" class="d-none">
+          <!-- Outside Sikkim Tourists Booking Channel Notice (Citizen Side Only) -->
+          <div class="alert border-0 border-start border-4 border-success rounded-3 p-3 small mb-3 d-flex align-items-start gap-2 shadow-xs"
+            role="note" style="background-color: #f0f7f4; color: #0f3d33;">
+            <i class="bi bi-info-circle-fill text-success fs-5 mt-0 flex-shrink-0" aria-hidden="true"></i>
+            <div>
+              <strong class="d-block mb-1">Important Booking Instruction for Outside Sikkim Visitors</strong>
+              <span>Visitors/Tourists from outside Sikkim may book their zoo tickets through an Authorized Travel Agent or directly at the Himalayan Zoological Park ticket counter (Single Window).</span>
+            </div>
+          </div>
+
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">1</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Visitor Category &amp; Tariff Structure</h3>
+            </div>
+            <p class="small text-secondary mb-2">
+              Ensure you choose the correct nationality category. Indian National tariff: Adult ₹50, Child (5–11 Yrs) ₹25, Student ₹20, Infants under 5 years free. Foreign National tariff: Adult ₹100, Child ₹50. Valid ID proof must be shown at the entrance scanner.
+            </p>
+          </div>
+
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">2</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Visit Date &amp; Sanctuary Timings</h3>
+            </div>
+            <p class="small text-secondary mb-2">
+              Tickets are valid exclusively for the chosen visit date between <strong>09:00 AM and 04:30 PM</strong>. Please note that Himalayan Zoological Park is <strong>closed on Thursdays</strong> for wildlife maintenance.
+            </p>
+          </div>
+
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">3</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Multiple Vehicles &amp; Parking Pass Rules</h3>
+            </div>
+            <p class="small text-secondary mb-2">
+              If parking inside the sanctuary premises is required, you may add one or multiple vehicles (Two-Wheeler ₹20, Car/SUV ₹40, Bus/Coach ₹100). <strong>Duplicate vehicle registration numbers within the same booking are strictly prohibited.</strong>
+            </p>
+          </div>
+
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">4</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Digital Pass &amp; Gate Entry</h3>
+            </div>
+            <p class="small text-secondary mb-0">
+              Upon successful payment, an official digital admission pass with an illustrative QR code and reference number will be generated. You can present this on your mobile or print it for entry at Gate No. 1 scanner.
+            </p>
+          </div>
+        </div>
+
+        <!-- SERVICE 2 INSTRUCTIONS: Adopt an Animal -->
+        <div id="inst-adoption-section" class="d-none">
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">A</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Wildlife Guardianship Concept</h3>
+            </div>
+            <p class="small text-secondary mb-2">
+              Adopting an animal is a symbolic conservation sponsorship contributing towards feed, veterinary medicine, and habitat enrichment at Himalayan Zoological Park. <strong>It does not mean taking the animal home.</strong>
+            </p>
+          </div>
+
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">B</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Animal-Specific Contribution Tiers</h3>
+            </div>
+            <p class="small text-secondary mb-2">
+              Each fauna species (Red Panda, Snow Leopard, Black Bear, Tibetan Wolf, Blue Sheep, Blood Pheasant) features its own designated duration tiers: Weekly, Monthly, Quarterly, Half-Yearly, and Annually. Custom donation amounts are accepted starting at a minimum of <strong>₹10</strong>.
+            </p>
+          </div>
+
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">C</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Sponsor Wall &amp; Moderation</h3>
+            </div>
+            <p class="small text-secondary mb-0">
+              If you consent to public recognition on the official Sponsor Wall, your donor citation message will be submitted to the Zoo Admin for review before public display. Donations without consent remain private.
+            </p>
+          </div>
+        </div>
+
+        <!-- SERVICE 3 INSTRUCTIONS: Make a Special Request -->
+        <div id="inst-request-section" class="d-none">
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">I</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Ceremonial &amp; Enrichment Initiatives</h3>
+            </div>
+            <p class="small text-secondary mb-2">
+              Citizens and corporate partners may apply for approved categories: <strong>Target Baby Animal (Ceremonial Naming)</strong>, <strong>Custom Foster &amp; Eco-Club Safari</strong>, <strong>Corporate CSR Enclosure Enrichment</strong>, or <strong>Memorial Tree / Enclosure Bench</strong>.
+            </p>
+          </div>
+
+          <div class="instruction-card">
+            <div class="d-flex align-items-center mb-2">
+              <span class="instruction-step-num">II</span>
+              <h3 class="h6 fw-bold text-dark mb-0">Configurable Targets &amp; Scrutiny</h3>
+            </div>
+            <p class="small text-secondary mb-2">
+              Available targets (such as Snow Leopard Cub or Red Panda Baby) and minimum contribution amounts are configured by Zoo Administration. All submissions are reviewed by the State Wildlife Advisory Board.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mandatory Agreement & Declaration Box -->
+        <div class="agreement-container shadow-xs mb-4" id="agreementBox">
+          <div class="form-check d-flex align-items-start gap-2 mb-0">
+            <input class="form-check-input mt-1 flex-shrink-0" type="checkbox" id="chkInstAgreement" style="width: 1.25rem; height: 1.25rem; cursor: pointer;">
+            <label class="form-check-label text-dark fw-semibold small" for="chkInstAgreement" style="cursor: pointer; line-height: 1.5;">
+              I have read and understood the instructions, guidelines, tariff rules, and sanctuary terms above and I am ready to proceed with the application.
+            </label>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pb-4">
+          <a href="dashboard.html" class="btn btn-outline-secondary btn-sm px-3 py-2 fw-semibold">
+            <i class="bi bi-arrow-left me-1"></i> Back to Citizen Dashboard
+          </a>
+          <button type="button" class="btn btn-success btn-sm px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-xs" id="btnProceedApp" disabled onclick="proceedToServiceForm()">
+            <span>Proceed to Application Form</span>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Mandatory Footer -->
+  <footer class="gov-footer-wrapper mt-auto py-3 bg-dark text-white-50" role="contentinfo">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+        <div>&copy; 2026 Forest and Environment Department, Government of Sikkim. All Rights Reserved.</div>
+        <div>Himalayan Zoological Park, Bulbuley, Gangtok &bull; GIGW 3.0 Standard</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/accessibility.js"></script>
+  <script src="wildlife-data.js"></script>
+
+  <script>
+    let activeService = 'ticket';
+
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const s = getQueryParam('service');
+      if (s === 'adoption' || s === 'request') {
+        activeService = s;
+      }
+
+      // Hide all
+      document.getElementById('inst-ticket-section').classList.add('d-none');
+      document.getElementById('inst-adoption-section').classList.add('d-none');
+      document.getElementById('inst-request-section').classList.add('d-none');
+
+      // Highlight sidebar
+      document.querySelectorAll('#citizen-nav-tabs a').forEach(a => a.classList.remove('gov-nav-active'));
+
+      if (activeService === 'ticket') {
+        document.getElementById('inst-ticket-section').classList.remove('d-none');
+        document.getElementById('nav-item-ticket').classList.add('gov-nav-active');
+        document.getElementById('breadServiceTitle').textContent = 'Book Zoo Ticket Instructions';
+        document.getElementById('instMainTitle').textContent = 'Instructions for Booking Zoo Entry Tickets';
+        document.getElementById('instMainDesc').textContent = 'Please review sanctuary timings, visitor nationality tariffs, vehicle parking passes, and gate scanner verification requirements.';
+      } else if (activeService === 'adoption') {
+        document.getElementById('inst-adoption-section').classList.remove('d-none');
+        document.getElementById('nav-item-adoption').classList.add('gov-nav-active');
+        document.getElementById('breadServiceTitle').textContent = 'Adopt an Animal Instructions';
+        document.getElementById('instMainTitle').textContent = 'Instructions for Wildlife Adoption & Sponsorship';
+        document.getElementById('instMainDesc').textContent = 'Please review captive fauna sponsorship terms, species-specific duration tiers, custom contribution options (min ₹10), and Sponsor Wall moderation.';
+      } else {
+        document.getElementById('inst-request-section').classList.remove('d-none');
+        document.getElementById('nav-item-request').classList.add('gov-nav-active');
+        document.getElementById('breadServiceTitle').textContent = 'Special Request Instructions';
+        document.getElementById('instMainTitle').textContent = 'Instructions for Making a Special Wildlife Request';
+        document.getElementById('instMainDesc').textContent = 'Please review approved ceremonial request types, baby animal naming targets, eco-club safaris, and State Wildlife Advisory Board scrutiny.';
+      }
+
+      // Checkbox agreement
+      const chk = document.getElementById('chkInstAgreement');
+      const btn = document.getElementById('btnProceedApp');
+      const box = document.getElementById('agreementBox');
+
+      if (chk && btn) {
+        chk.addEventListener('change', function () {
+          btn.disabled = !this.checked;
+          box.classList.toggle('checked', this.checked);
+        });
+      }
+    });
+
+    function proceedToServiceForm() {
+      if (activeService === 'ticket') {
+        window.location.href = 'book-ticket.html';
+      } else if (activeService === 'adoption') {
+        window.location.href = 'adopt-animal.html';
+      } else {
+        window.location.href = 'special-request.html';
+      }
+    }
+  </script>
+</body>
+</html>

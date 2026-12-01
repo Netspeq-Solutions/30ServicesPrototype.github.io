@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role Selection &bull; My Child from Wild &bull; Forest & Environment Department, Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Shared Framework CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+
+  <style>
+    .role-selection-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .role-selection-card:hover {
+      border-color: #114b3f;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(17, 75, 63, 0.14);
+    }
+    .role-icon-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      transition: all 0.25s ease;
+    }
+    .role-card-citizen .role-icon-circle { background-color: #e8f5e9; color: #1b5e20; }
+    .role-card-operator .role-icon-circle { background-color: #e0f2fe; color: #0369a1; }
+    .role-card-zoo-admin .role-icon-circle { background-color: #fef3c7; color: #b45309; }
+    .role-card-super-admin .role-icon-circle { background-color: #fee2e2; color: #b91c1c; }
+    .role-card-dept-admin .role-icon-circle { background-color: #ede9fe; color: #6d28d9; }
+
+    .role-selection-card:hover .role-icon-circle {
+      transform: scale(1.08);
+    }
+    .role-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 50rem;
+    }
+    .role-action-btn {
+      background-color: #114b3f;
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .role-action-btn:hover {
+      background-color: #0b332b;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- Skip Link for Accessibility -->
+  <a class="gov-skip-link" href="#main-role-content">Skip to Main Content</a>
+
+  <!-- Top Tricolor Stripe -->
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <!-- Accessibility Toolbar -->
+  <aside class="gov-utility-bar" aria-label="Accessibility Toolbar">
+    <div class="container-xl d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-warning text-dark fw-bold px-2 py-1">
+          <i class="bi bi-flask-fill me-1"></i> PROTOTYPE STAGE 02
+        </span>
+        <span class="small text-white-50 d-none d-sm-inline">Demonstration Environment &bull; Role Selection</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Text Size Controls">
+          <button type="button" class="btn btn-outline-light py-0 px-2 btn-sm" data-font-action="decrease" title="Decrease font size">A-</button>
+          <button type="button" class="btn btn-outline-light py-0 px-2 btn-sm" data-font-action="reset" title="Reset font size">A</button>
+          <button type="button" class="btn btn-outline-light py-0 px-2 btn-sm" data-font-action="increase" title="Increase font size">A+</button>
+        </div>
+        <button type="button" class="btn btn-outline-light py-0 px-2 btn-sm" id="btn-contrast-toggle" title="Toggle High Contrast">
+          <i class="bi bi-circle-half me-1"></i>Contrast
+        </button>
+        <a href="index.html" class="btn btn-outline-light py-0 px-2 btn-sm">
+          <i class="bi bi-house-door me-1"></i>Public Portal
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Government Masthead -->
+  <header class="gov-header-wrapper" role="banner">
+    <div class="container-xl">
+      <div class="row align-items-center py-2">
+        <div class="col-auto">
+          <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Sikkim" class="gov-emblem" style="height: 58px;">
+        </div>
+        <div class="col">
+          <div class="gov-department-sub">Himalayan Zoological Park, Bulbuley, Gangtok</div>
+          <div class="gov-department-title">Forest and Environment Department</div>
+          <div class="gov-department-sub text-muted">Government of Sikkim</div>
+        </div>
+        <div class="col-auto text-end d-none d-md-block">
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fw-semibold">
+            <i class="bi bi-shield-lock-fill me-1"></i> State Wildlife Portal Gateway
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="main-role-content" class="flex-grow-1 py-4">
+    <div class="container-xl">
+      
+      <!-- Page Title & Guidance -->
+      <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center gap-2 mb-2">
+          <span class="badge bg-success text-white px-3 py-1 rounded-pill">
+            <i class="bi bi-tree me-1"></i> My Child from Wild
+          </span>
+          <span class="text-muted">&bull;</span>
+          <span class="small text-muted fw-bold">Select User Access Persona</span>
+        </div>
+        <h1 class="h3 fw-bold text-dark mb-2">Himalayan Wildlife Adoption & Ticketing Service</h1>
+        <p class="text-secondary max-w-700 mx-auto mb-0" style="max-width: 680px;">
+          Choose your demonstration role below to access the citizen workspace, gate verification counter, zoo administration, super admin CMS or department executive monitoring desk.
+        </p>
+      </div>
+
+      <!-- Quick Scenario Switcher Strip -->
+      <div class="card border-0 shadow-sm mb-4 bg-white rounded-3">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-person-badge-fill text-success fs-5"></i>
+              <span class="small fw-bold text-dark">Active Demo Persona:</span>
+              <span id="current-role-indicator" class="badge bg-success-subtle text-success border border-success px-2 py-1">Citizen (Sonam Lepcha)</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn btn-sm btn-outline-secondary" onclick="resetPrototypeData()" title="Reset mock data to factory state">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Demo Data
+              </button>
+              <a href="index.html" class="btn btn-sm btn-outline-success">
+                <i class="bi bi-arrow-left me-1"></i>Back to Landing Page
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Role Cards Grid -->
+      <div class="row g-4 mb-4">
+        
+        <!-- Role 1: Citizen -->
+        <div class="col-lg-4 col-md-6">
+          <div class="role-selection-card role-card-citizen p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="role-icon-circle">
+                <i class="bi bi-person-heart"></i>
+              </div>
+              <span class="role-badge bg-success text-white">Public Access</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-1">Citizen / Visitor</h2>
+            <div class="small text-muted mb-2">Public User Portal</div>
+            <p class="small text-secondary flex-grow-1 mb-3">
+              Book entry tickets for Himalayan Zoological Park, adopt wild animals, make custom special requests (naming baby animals, eco-safaris), make simulated payments, and view the public Sponsor Wall.
+            </p>
+            <div class="bg-light p-2 rounded small mb-3">
+              <div class="fw-semibold text-dark mb-1"><i class="bi bi-person-circle me-1 text-success"></i> Sample Persona:</div>
+              <div class="text-muted">Sonam Lepcha &bull; Gangtok, Sikkim</div>
+              <div class="text-muted">History: 1 Ticket, 1 Red Panda Adoption</div>
+            </div>
+            <button class="btn role-action-btn w-100 py-2" onclick="enterRole('citizen', 'dashboard.html')">
+              Access Citizen Dashboard <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Role 2: Operator / Gate Keeper -->
+        <div class="col-lg-4 col-md-6">
+          <div class="role-selection-card role-card-operator p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="role-icon-circle">
+                <i class="bi bi-qr-code-scan"></i>
+              </div>
+              <span class="role-badge bg-primary text-white">Gate Operations</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-1">Operator / Gate Keeper</h2>
+            <div class="small text-muted mb-2">HZP Entrance Counter</div>
+            <p class="small text-secondary flex-grow-1 mb-3">
+              Fast QR code scanner and manual ticket lookup to verify visitor tickets at HZP gates. Prevents duplicate entry, checks validity timestamps, and issues counter entry tickets instantly.
+            </p>
+            <div class="bg-light p-2 rounded small mb-3">
+              <div class="fw-semibold text-dark mb-1"><i class="bi bi-person-circle me-1 text-primary"></i> Sample Persona:</div>
+              <div class="text-muted">Pema Bhutia &bull; Gate No. 1 Executive</div>
+              <div class="text-muted">ID: OP-HZP-004 &bull; Terminal 01</div>
+            </div>
+            <button class="btn role-action-btn w-100 py-2" onclick="enterRole('operator', 'dashboard-operator.html')">
+              Access Gate Operator Desk <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Role 3: Zoo Admin -->
+        <div class="col-lg-4 col-md-6">
+          <div class="role-selection-card role-card-zoo-admin p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="role-icon-circle">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <span class="role-badge bg-warning text-dark">Operational Admin</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-1">Zoo Admin</h2>
+            <div class="small text-muted mb-2">Curator & Operations Desk</div>
+            <p class="small text-secondary flex-grow-1 mb-3">
+              Manage day-to-day zoo operations, adopt/request on behalf of citizens, approve/moderate donor messages for the Sponsor Wall, log daily expense utilization vouchers, and review 9 operational reports.
+            </p>
+            <div class="bg-light p-2 rounded small mb-3">
+              <div class="fw-semibold text-dark mb-1"><i class="bi bi-person-circle me-1 text-warning"></i> Sample Persona:</div>
+              <div class="text-muted">Dr. T. Norbu &bull; Curator & Admin Officer</div>
+              <div class="text-muted">Himalayan Zoological Park, Bulbuley</div>
+            </div>
+            <button class="btn role-action-btn w-100 py-2" onclick="enterRole('zoo-admin', 'dashboard-zoo-admin.html')">
+              Access Zoo Admin Portal <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Role 4: Super Admin -->
+        <div class="col-lg-6 col-md-6">
+          <div class="role-selection-card role-card-super-admin p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="role-icon-circle">
+                <i class="bi bi-sliders2-vertical"></i>
+              </div>
+              <span class="role-badge bg-danger text-white">CMS & Masters</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-1">Super Admin</h2>
+            <div class="small text-muted mb-2">System & CMS Configuration</div>
+            <p class="small text-secondary flex-grow-1 mb-3">
+              Configure portal content management (About HZP, Animals list, Gallery, Sponsor Wall visibility), update entry ticket pricing master, and manage adoption duration tiers and rates.
+            </p>
+            <div class="bg-light p-2 rounded small mb-3">
+              <div class="fw-semibold text-dark mb-1"><i class="bi bi-person-circle me-1 text-danger"></i> Sample Persona:</div>
+              <div class="text-muted">K. W. Gyatso &bull; Director (IT & Wildlife Management)</div>
+              <div class="text-muted">Forest HQ, Deorali, Gangtok</div>
+            </div>
+            <button class="btn role-action-btn w-100 py-2" onclick="enterRole('super-admin', 'dashboard-super-admin.html')">
+              Access Super Admin CMS <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Role 5: Department Admin -->
+        <div class="col-lg-6 col-md-6">
+          <div class="role-selection-card role-card-dept-admin p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="role-icon-circle">
+                <i class="bi bi-bar-chart-steps"></i>
+              </div>
+              <span class="role-badge bg-purple text-white" style="background-color: #6d28d9;">Executive Desk</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-1">Department Admin</h2>
+            <div class="small text-muted mb-2">Executive Monitoring & Analytics</div>
+            <p class="small text-secondary flex-grow-1 mb-3">
+              High-level consolidated executive dashboard monitoring visitor footfall, ticket collections, wildlife adoption revenue, donation utilization transparency, and state-level wildlife conservation reports.
+            </p>
+            <div class="bg-light p-2 rounded small mb-3">
+              <div class="fw-semibold text-dark mb-1"><i class="bi bi-person-circle me-1" style="color: #6d28d9;"></i> Sample Persona:</div>
+              <div class="text-muted">Karma Loday Bhutia &bull; CCF (Wildlife) & Head of Department</div>
+              <div class="text-muted">Forest & Environment Department, Govt of Sikkim</div>
+            </div>
+            <button class="btn role-action-btn w-100 py-2" onclick="enterRole('dept-admin', 'dashboard-dept-admin.html')">
+              Access Dept Executive Desk <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Workflow Overview Infobox -->
+      <div class="card border-0 shadow-sm bg-white rounded-3 p-4">
+        <h3 class="h6 fw-bold text-dark mb-3"><i class="bi bi-diagram-3 me-2 text-success"></i> Integrated Service Flow Across Roles</h3>
+        <div class="row g-3 text-center">
+          <div class="col-md">
+            <div class="p-3 bg-light rounded-3 h-100">
+              <span class="badge bg-success rounded-circle p-2 mb-2"><i class="bi bi-ticket-perforated fs-5"></i></span>
+              <div class="fw-bold small text-dark">1. Ticket Booking</div>
+              <div class="text-muted small">Citizen or Operator books ticket &rarr; Receives QR pass</div>
+            </div>
+          </div>
+          <div class="col-md">
+            <div class="p-3 bg-light rounded-3 h-100">
+              <span class="badge bg-primary rounded-circle p-2 mb-2"><i class="bi bi-check2-circle fs-5"></i></span>
+              <div class="fw-bold small text-dark">2. Gate Entry</div>
+              <div class="text-muted small">Gate Keeper scans QR &rarr; Instant verification and timestamp</div>
+            </div>
+          </div>
+          <div class="col-md">
+            <div class="p-3 bg-light rounded-3 h-100">
+              <span class="badge bg-warning rounded-circle p-2 mb-2"><i class="bi bi-heart fs-5"></i></span>
+              <div class="fw-bold small text-dark">3. Wildlife Adoption</div>
+              <div class="text-muted small">Citizen selects animal & tier &rarr; Simulated e-Payment</div>
+            </div>
+          </div>
+          <div class="col-md">
+            <div class="p-3 bg-light rounded-3 h-100">
+              <span class="badge bg-danger rounded-circle p-2 mb-2"><i class="bi bi-chat-heart fs-5"></i></span>
+              <div class="fw-bold small text-dark">4. Message Moderation</div>
+              <div class="text-muted small">Zoo Admin reviews donor message &rarr; Publishes to Sponsor Wall</div>
+            </div>
+          </div>
+          <div class="col-md">
+            <div class="p-3 bg-light rounded-3 h-100">
+              <span class="badge bg-info rounded-circle p-2 mb-2 text-dark"><i class="bi bi-cash-stack fs-5"></i></span>
+              <div class="fw-bold small text-dark">5. Fund Utilization</div>
+              <div class="text-muted small">Admin records daily expenses &rarr; Dept Admin audits reports</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Government Mandatory Footer -->
+  <footer class="gov-footer-wrapper mt-auto py-4 bg-dark text-white-50" role="contentinfo">
+    <div class="container-xl">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-7">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem" style="height: 40px; filter: brightness(0) invert(1);">
+            <div>
+              <div class="text-white fw-bold">My Child from Wild &bull; Himalayan Zoological Park</div>
+              <div class="small">Forest and Environment Department, Government of Sikkim</div>
+            </div>
+          </div>
+          <p class="small mb-0">Designed in accordance with Guidelines for Indian Government Websites (GIGW 3.0). High-altitude wildlife conservation and citizen participation initiative.</p>
+        </div>
+        <div class="col-md-5 text-md-end small">
+          <div>Prototype Version: Stage 02 (Role Selection & Dashboards)</div>
+          <div>Location: Bulbuley, Gangtok, Sikkim - 737103</div>
+          <div class="text-white mt-1">&copy; 2026 Government of Sikkim. All Rights Reserved.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/accessibility.js"></script>
+  <script src="wildlife-data.js"></script>
+
+  <script>
+    function enterRole(roleId, targetUrl) {
+      if (window.WildlifeData) {
+        WildlifeData.setActiveRole(roleId);
+      }
+      window.location.href = targetUrl;
+    }
+
+    function resetPrototypeData() {
+      if (confirm('Are you sure you want to reset all prototype tickets, adoptions, and expense data to factory defaults?')) {
+        if (window.WildlifeData) {
+          WildlifeData.resetAll();
+        }
+        alert('Prototype mock data successfully reset to initial state.');
+        window.location.reload();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.WildlifeData) {
+        const activeRole = WildlifeData.getActiveRole();
+        const roleNames = {
+          'citizen': 'Citizen (Sonam Lepcha)',
+          'operator': 'Operator (Pema Bhutia)',
+          'zoo-admin': 'Zoo Admin (Dr. T. Norbu)',
+          'super-admin': 'Super Admin (K. W. Gyatso)',
+          'dept-admin': 'Dept Admin (Karma Loday Bhutia)'
+        };
+        const el = document.getElementById('current-role-indicator');
+        if (el && roleNames[activeRole]) {
+          el.textContent = roleNames[activeRole];
+        }
+      }
+    });
+  </script>
+</body>
+</html>

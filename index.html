@@ -121,7 +121,7 @@
           <button type="button" class="btn btn-sm btn-outline-secondary" data-dept="dac">DAC</button>
           <button type="button" class="btn btn-sm btn-outline-secondary" data-dept="education">Education Dept</button>
           <button type="button" class="btn btn-sm btn-outline-primary" data-dept="udd">UDD</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-dept="forest">Forest Dept</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" data-dept="forest">Forest Dept (2)</button>
         </div>
       </div>
 
@@ -387,9 +387,10 @@
                 online or through a Bank Receipt. Pilot: Gangtok Municipal Corporation.
               </p>
               <div class="border-top pt-3 mt-3 d-flex justify-content-between align-items-center">
-                <span class="small text-muted"><i class="bi bi-tags me-1"></i> Online / Offline &bull; Stages 01–06</span>
-                <a href="services/ground-rent-payment/index.html"
-                  class="btn btn-sm btn-gov-primary position-relative" style="z-index: 2;">
+                <span class="small text-muted"><i class="bi bi-tags me-1"></i> Online / Offline &bull; Stages
+                  01–06</span>
+                <a href="services/ground-rent-payment/index.html" class="btn btn-sm btn-gov-primary position-relative"
+                  style="z-index: 2;">
                   Open Service <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
@@ -406,7 +407,8 @@
                   <i class="bi bi-check-circle-fill me-1"></i> Active Prototype
                 </span>
               </div>
-              <div class="badge bg-warning-subtle text-warning border border-warning-subtle mb-2 align-self-start">Municipal Licensing</div>
+              <div class="badge bg-warning-subtle text-warning border border-warning-subtle mb-2 align-self-start">
+                Municipal Licensing</div>
               <h4 class="h5 fw-bold mb-1">
                 <a href="services/etrade-licence/index.html"
                   class="text-dark text-decoration-none stretched-link">e-Trade Licence</a>
@@ -416,12 +418,13 @@
               </div>
               <p class="text-muted small flex-grow-1">
                 New licence, yearly renewal and change of name / premises / address for pharmaceutical companies, petrol
-                pumps &amp; fuel depots and corporate entities. Inspector &rarr; BO &rarr; Special Secretary &rarr; HOD. North-East circle.
+                pumps &amp; fuel depots and corporate entities. Inspector &rarr; BO &rarr; Special Secretary &rarr; HOD.
+                North-East circle.
               </p>
               <div class="border-top pt-3 mt-3 d-flex justify-content-between align-items-center">
                 <span class="small text-muted"><i class="bi bi-tags me-1"></i> BR payment &bull; Stages 01–06</span>
-                <a href="services/etrade-licence/index.html"
-                  class="btn btn-sm btn-gov-primary position-relative" style="z-index: 2;">
+                <a href="services/etrade-licence/index.html" class="btn btn-sm btn-gov-primary position-relative"
+                  style="z-index: 2;">
                   Open Service <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
@@ -443,11 +446,11 @@
             <div>
               <h3 class="h5 fw-bold text-dark mb-0">Forest and Environment Department</h3>
               <span class="text-muted small">Forest &amp; Environment Department &bull; Forest Secretariat, Deorali
-                &bull; 1 Active Prototype</span>
+                &bull; 2 Active Prototypes</span>
             </div>
           </div>
           <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 small fw-semibold">
-            <i class="bi bi-check-circle-fill me-1"></i> 1 Service Active
+            <i class="bi bi-check-circle-fill me-1"></i> 2 Services Active
           </span>
         </div>
 
@@ -478,6 +481,38 @@
               <div class="border-top pt-3 mt-3 d-flex justify-content-between align-items-center">
                 <span class="small text-muted"><i class="bi bi-tree me-1"></i> Tree Marking </span>
                 <a href="services/marking-order/index.html" class="btn btn-sm btn-gov-primary position-relative"
+                  style="z-index: 2;">
+                  Open Service <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 2: My Child from Wild -->
+          <div class="col-md-6 col-lg-4 service-item" data-category="wildlife">
+            <div class="gov-service-card h-100 d-flex flex-column position-relative shadow-xs">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="gov-service-card-icon" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;"><i
+                    class="bi bi-heart-pulse-fill"></i></div>
+                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small">
+                  <i class="bi bi-check-circle-fill me-1"></i> Active Prototype
+                </span>
+              </div>
+              <div class="badge bg-success-subtle text-success border border-success-subtle mb-2 align-self-start">
+                Wildlife &amp; Conservation</div>
+              <h4 class="h5 fw-bold mb-1">
+                <a href="services/my-child-from-wild/index.html"
+                  class="text-dark text-decoration-none stretched-link">My Child from Wild</a>
+              </h4>
+              <div class="small text-muted fw-semibold mb-2">
+                <i class="bi bi-building me-1"></i> Forest and Environment Department
+              </div>
+              <p class="text-muted small flex-grow-1">
+                An initiative to support wildlife conservation in Sikkim through animal adoption and sponsorship.
+              </p>
+              <div class="border-top pt-3 mt-3 d-flex justify-content-between align-items-center">
+                <span class="small text-muted"><i class="bi bi-shield-check me-1"></i> Animal Adoption</span>
+                <a href="services/my-child-from-wild/index.html" class="btn btn-sm btn-gov-primary position-relative"
                   style="z-index: 2;">
                   Open Service <i class="bi bi-arrow-right"></i>
                 </a>
@@ -548,7 +583,7 @@
           deptButtons.forEach(b => {
             b.classList.remove('active', 'btn-primary');
             const deptKey = b.getAttribute('data-dept');
-            if (deptKey === 'tourism' || deptKey === 'udd' || deptKey === 'all') {
+            if (deptKey === 'tourism' || deptKey === 'udd' || deptKey === 'forest' || deptKey === 'all') {
               b.classList.add('btn-outline-primary');
             } else {
               b.classList.add('btn-outline-secondary');

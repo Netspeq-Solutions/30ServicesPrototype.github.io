@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="normal">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114b3f">
+  <meta name="description"
+    content="Citizen Dashboard - My Child from Wild, Himalayan Zoological Park, Forest and Environment Department, Government of Sikkim.">
+  <title>Citizen Dashboard | My Child from Wild | Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Framework Standard CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+
+  <style>
+    html,
+    body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .gov-scenario-bar {
+      background: #092c25;
+      color: #e2e8f0;
+      font-size: 0.8125rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gov-nav-active {
+      background-color: var(--gov-primary-light, #e6f4ea) !important;
+      color: var(--gov-primary, #114b3f) !important;
+      font-weight: 700 !important;
+      border-left: 4px solid var(--gov-primary, #114b3f) !important;
+    }
+
+    .cursor-pointer {
+      cursor: pointer;
+    }
+
+    .gov-icon-circle {
+      width: 52px !important;
+      height: 52px !important;
+      min-width: 52px !important;
+      min-height: 52px !important;
+      border-radius: 50% !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      font-size: 1.5rem !important;
+    }
+
+    .ticket-qr-box {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .adoption-animal-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .adoption-animal-card:hover,
+    .adoption-animal-card.selected {
+      border-color: #114b3f;
+      background-color: #f0fdf4;
+      transform: translateY(-2px);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 1.25rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -23px;
+      top: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #114b3f;
+      border: 3px solid #e6f4ea;
+    }
+
+    @media print {
+      body.modal-open > *:not(.modal.show) {
+        display: none !important;
+      }
+      body.modal-open .modal.show {
+        position: static !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      body.modal-open .modal.show .modal-dialog {
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      body.modal-open .modal.show .modal-footer,
+      body.modal-open .modal.show .btn-close {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- Skip Links -->
+  <a class="gov-skip-link" href="#main-content">Skip to Main Content</a>
+  <a class="gov-skip-link" href="#sidebar-nav">Skip to Navigation Menu</a>
+
+  <!-- Top Tricolor Ribbon -->
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <!-- Reviewer Scenario Control Bar -->
+  <aside class="gov-scenario-bar" aria-label="Reviewer Scenario Controller">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark fw-bold px-2 py-0">PROTOTYPE DEMO</span>
+          <span class="small text-white-50 d-none d-md-inline">Role:</span>
+          <span class="badge bg-success-subtle text-success border border-success fw-semibold">Citizen / Visitor (Sonam
+            Lepcha)</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="role-select.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-arrow-left-right me-1"></i>Switch Persona / Role
+          </a>
+          <a href="index.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-house me-1"></i>Service Landing Page
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Accessibility Toolbar -->
+  <aside class="gov-utility-bar" aria-label="Accessibility Toolbar">
+    <div class="container-fluid px-lg-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <span class="small text-white-50"><i class="bi bi-geo-alt-fill me-1 text-warning"></i> Himalayan Zoological
+          Park, Bulbuley, Gangtok</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="btn-group btn-group-sm" role="group">
+          <button type="button" class="btn btn-outline-light py-0 px-2 btn-sm" data-font-action="decrease">A-</button>
+          <button type="button" class="btn btn-outline-light py-0 px-2 btn-sm" data-font-action="reset">A</button>
+          <button type="button" class="btn btn-outline-light py-0 px-2 btn-sm" data-font-action="increase">A+</button>
+        </div>
+        <button type="button" class="btn btn-outline-light py-0 px-2 btn-sm" id="btn-contrast-toggle">
+          <i class="bi bi-circle-half me-1"></i>Contrast
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Department Masthead -->
+  <header class="gov-header-wrapper" role="banner">
+    <div class="container-fluid px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Sikkim"
+            class="gov-emblem" style="height: 52px;">
+          <div>
+            <div class="gov-department-sub small text-muted">Himalayan Zoological Park &bull; Forest and Environment
+              Department</div>
+            <div class="gov-department-title fs-5 fw-bold text-dark mb-0">My Child from Wild &bull; Citizen Portal</div>
+            <div class="small text-muted">Government of Sikkim</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark small">Sonam Lepcha</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Gangtok, Sikkim &bull; Citizen</div>
+          </div>
+          <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold"
+            style="width: 40px; height: 40px;">
+            SL
+          </div>
+          <a href="role-select.html" class="btn btn-outline-secondary btn-sm" title="Log out and change role">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Portal Layout -->
+  <div class="container-fluid px-lg-4 py-4 flex-grow-1">
+    <div class="row g-4">
+
+      <!-- Left Sidebar Navigation -->
+      <aside class="col-lg-3 col-xl-2" id="sidebar-nav">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden sticky-top" style="top: 20px;">
+          <div class="card-header bg-white py-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-grid-fill text-success"></i>
+              <span class="fw-bold small text-dark text-uppercase">Citizen Menu</span>
+            </div>
+          </div>
+          <div class="list-group list-group-flush small" id="citizen-nav-tabs">
+            <button class="list-group-item list-group-item-action gov-nav-active py-2" data-tab="tab-dashboard">
+              <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </button>
+            <!--<a href="instructions.html?service=ticket" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-ticket-perforated me-2 text-primary"></i>Book Zoo Ticket
+            </a>-->
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-my-tickets">
+              <i class="bi bi-qr-code me-2"></i>My Ticket Bookings
+            </button>
+            <!--<a href="instructions.html?service=adoption" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-heart me-2 text-danger"></i>Adopt an Animal
+            </a>-->
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-my-adoptions">
+              <i class="bi bi-award me-2"></i>My Adoptions / Donations
+            </button>
+            <!--<a href="instructions.html?service=request" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-stars me-2 text-warning"></i>Make Special Request
+            </a>-->
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-my-requests">
+              <i class="bi bi-journal-check me-2"></i>My Special Requests
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-sponsor-wall">
+              <i class="bi bi-trophy me-2 text-success"></i>Official Sponsor Wall
+            </button>
+            <button class="list-group-item list-group-item-action py-2 d-flex justify-content-between align-items-center" data-tab="tab-notifications">
+              <span><i class="bi bi-bell me-2"></i>Notifications</span>
+              <span class="badge bg-danger rounded-pill" id="citizenNotifBadge">0</span>
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-help">
+              <i class="bi bi-person-circle me-2"></i>My Profile &amp; Help
+            </button>
+            <a href="role-select.html" class="list-group-item list-group-item-action py-2 text-danger">
+              <i class="bi bi-power me-2"></i>Switch Role / Logout
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="col-lg-9 col-xl-10" id="main-content">
+
+        <!-- Tab 1: Dashboard Home -->
+        <div id="tab-dashboard" class="citizen-view">
+
+          <!-- Welcome Banner -->
+          <div class="card border-0 shadow-sm rounded-3 mb-4 bg-white overflow-hidden">
+            <div class="card-body p-4 position-relative"
+              style="background: linear-gradient(135deg, rgba(17,75,63,0.08) 0%, rgba(22,91,76,0.02) 100%);">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <div class="d-inline-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-success text-white px-2 py-1 rounded">Bulbuley Sanctuary</span>
+                    <span class="small text-muted">&bull; Open 09:00 AM – 04:30 PM (Except Thursdays)</span>
+                  </div>
+                  <h1 class="h4 fw-bold text-dark mb-1">Welcome back, Sonam Lepcha!</h1>
+                  <p class="text-secondary small mb-3">
+                    Thank you for supporting Himalayan wildlife conservation. Book visits, sponsor high-altitude fauna,
+                    or request naming and eco-tours directly from your citizen portal.
+                  </p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="instructions.html?service=ticket" class="btn btn-sm btn-success px-3">
+                      <i class="bi bi-ticket-perforated me-1"></i>Book Zoo Ticket
+                    </a>
+                    <a href="instructions.html?service=adoption" class="btn btn-sm btn-outline-success px-3">
+                      <i class="bi bi-heart me-1"></i>Adopt an Animal
+                    </a>
+                    <a href="instructions.html?service=request" class="btn btn-sm btn-outline-dark px-3">
+                      <i class="bi bi-stars me-1"></i>Special Request
+                    </a>
+                  </div>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0 d-none d-md-block">
+                  <img src="assets/images/red-panda-tree.jpg" alt="Red Panda" class="rounded-3 shadow-sm"
+                    style="width: 140px; height: 110px; object-fit: cover; border: 2px solid #ffffff;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Primary Action Cards -->
+          <div class="row g-4 mb-4">
+
+            <!-- Action Card 1: Book Zoo Ticket -->
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm rounded-3 h-100 bg-white">
+                <div class="card-body p-4 d-flex flex-column">
+                  <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="gov-icon-circle bg-primary-subtle text-primary">
+                      <i class="bi bi-ticket-perforated"></i>
+                    </div>
+                    <div>
+                      <h2 class="h6 fw-bold text-dark mb-0">Book Entry Ticket</h2>
+                      <span class="small text-muted">Adult ₹50 &bull; Child ₹25</span>
+                    </div>
+                  </div>
+                  <p class="small text-secondary flex-grow-1 mb-3">
+                    Reserve daytime admission passes to Himalayan Zoological Park. Instant digital ticket with QR code
+                    for gate entry.
+                  </p>
+                  <a href="instructions.html?service=ticket" class="btn btn-primary btn-sm w-100 py-2 fw-semibold">
+                    <i class="bi bi-calendar-plus me-1"></i>Book Ticket (Step-by-Step)
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Card 2: Adopt an Animal -->
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm rounded-3 h-100 bg-white">
+                <div class="card-body p-4 d-flex flex-column">
+                  <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="gov-icon-circle bg-success-subtle text-success">
+                      <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <div>
+                      <h2 class="h6 fw-bold text-dark mb-0">Adopt an Animal</h2>
+                      <span class="small text-muted">Weekly to Annual Tiers</span>
+                    </div>
+                  </div>
+                  <p class="small text-secondary flex-grow-1 mb-3">
+                    Sponsor nutrition and veterinary care for Red Pandas, Snow Leopards, Tibetan Wolves, or Black Bears
+                    with official citation.
+                  </p>
+                  <a href="instructions.html?service=adoption" class="btn btn-success btn-sm w-100 py-2 fw-semibold">
+                    <i class="bi bi-heart me-1"></i>Sponsor Fauna (Step-by-Step)
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Card 3: Special Request -->
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm rounded-3 h-100 bg-white">
+                <div class="card-body p-4 d-flex flex-column">
+                  <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="gov-icon-circle bg-warning-subtle text-warning">
+                      <i class="bi bi-stars"></i>
+                    </div>
+                    <div>
+                      <h2 class="h6 fw-bold text-dark mb-0">Make Special Request</h2>
+                      <span class="small text-muted">Baby Naming & Eco-Safari</span>
+                    </div>
+                  </div>
+                  <p class="small text-secondary flex-grow-1 mb-3">
+                    Submit ceremonial requests: Name newly born wildlife babies, request eco-club safaris, or corporate
+                    enclosure enrichment.
+                  </p>
+                  <a href="instructions.html?service=request"
+                    class="btn btn-warning text-dark btn-sm w-100 py-2 fw-semibold">
+                    <i class="bi bi-magic me-1"></i>Submit Request (Step-by-Step)
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Citizen Records Overview -->
+          <div class="row g-4 mb-4">
+
+            <!-- Recent Tickets Table -->
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-sm rounded-3 bg-white h-100">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                  <h3 class="h6 fw-bold text-dark mb-0"><i class="bi bi-qr-code me-2 text-primary"></i>My Recent Tickets
+                  </h3>
+                  <button class="btn btn-link btn-sm p-0 text-decoration-none"
+                    onclick="switchTab('tab-my-tickets')">View All</button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 small">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Ticket No</th>
+                          <th>Visit Date</th>
+                          <th>Persons</th>
+                          <th>Status</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="citizen-dashboard-tickets">
+                        <!-- Populated by JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Adoptions Table -->
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-sm rounded-3 bg-white h-100">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                  <h3 class="h6 fw-bold text-dark mb-0"><i class="bi bi-award me-2 text-success"></i>My Adoptions & Wall
+                    Status</h3>
+                  <button class="btn btn-link btn-sm p-0 text-decoration-none"
+                    onclick="switchTab('tab-my-adoptions')">View All</button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 small">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Adoption ID</th>
+                          <th>Animal</th>
+                          <th>Plan</th>
+                          <th>Message Status</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="citizen-dashboard-adoptions">
+                        <!-- Populated by JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Tab 2: My Tickets Full View -->
+        <div id="tab-my-tickets" class="citizen-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-qr-code me-2 text-primary"></i>My Zoo Admission
+                  Passes</h2>
+                <p class="text-secondary small mb-0">Show digital QR pass at HZP Entrance Gate (Gate No. 1, Bulbuley)
+                  for gate scan verification.</p>
+              </div>
+              <a href="instructions.html?service=ticket" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-circle me-1"></i>Book New Ticket (Step-by-Step)
+              </a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Ticket Number</th>
+                    <th>Booking Date</th>
+                    <th>Date of Visit</th>
+                    <th>Breakdown</th>
+                    <th>Vehicle Details</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Gate Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="citizen-full-tickets-table">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: My Adoptions Full View -->
+        <div id="tab-my-adoptions" class="citizen-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-award me-2 text-success"></i>My Wildlife Adoptions
+                  & Sponsorships</h2>
+                <p class="text-secondary small mb-0">Track your sponsored wildlife friends, certificates, and donor
+                  message status on the public Sponsor Wall.</p>
+              </div>
+              <a href="instructions.html?service=adoption" class="btn btn-success btn-sm">
+                <i class="bi bi-heart me-1"></i>Adopt Another Animal (Step-by-Step)
+              </a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Adoption ID</th>
+                    <th>Animal</th>
+                    <th>Duration & Plan</th>
+                    <th>Amount</th>
+                    <th>Certificate No</th>
+                    <th>Donor Message</th>
+                    <th>Wall Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="citizen-full-adoptions-table">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: My Special Requests Full View -->
+        <div id="tab-my-requests" class="citizen-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-stars me-2 text-warning"></i>My Special Requests &
+                  Ceremonies</h2>
+                <p class="text-secondary small mb-0">Track animal baby naming proposals, eco-safaris, and enclosure
+                  enrichment sponsorships.</p>
+              </div>
+              <a href="instructions.html?service=request" class="btn btn-warning text-dark btn-sm">
+                <i class="bi bi-magic me-1"></i>New Special Request (Step-by-Step)
+              </a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Date</th>
+                    <th>Request Type</th>
+                    <th>Details / Proposed Name</th>
+                    <th>Donation</th>
+                    <th>Status</th>
+                    <th>Admin Remarks</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="citizen-full-requests-table">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Official Sponsor Wall -->
+        <div id="tab-sponsor-wall" class="citizen-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-trophy me-2 text-warning"></i>Official Sponsor
+                  Wall of Honour</h2>
+                <p class="text-secondary small mb-0">Public recognition board displaying approved donor messages and
+                  wildlife adoption citations.</p>
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success px-3 py-2">
+                <i class="bi bi-check-circle-fill me-1"></i> Verified Live Wall
+              </span>
+            </div>
+            <div class="row g-4" id="citizen-sponsor-wall-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Notifications -->
+        <div id="tab-notifications" class="citizen-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 border-bottom pb-3 mb-4">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1">
+                  <i class="bi bi-bell-fill me-2 text-primary"></i>Citizen In-App Notifications
+                </h2>
+                <p class="text-secondary small mb-0">
+                  Real-time status updates for your zoo admission tickets, wildlife adoptions, and special ceremonial requests.
+                </p>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-secondary" onclick="markAllCitizenNotifsRead()">
+                  <i class="bi bi-check2-all me-1"></i>Mark All Read
+                </button>
+              </div>
+            </div>
+
+            <!-- Organized Notification Management List -->
+            <div class="list-group list-group-flush rounded-3 border overflow-hidden" id="citizen-notifications-list">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 7: Help & Support -->
+            <div id="tab-help" class="citizen-view d-none">
+              <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+                <h2 class="h5 fw-bold text-dark mb-3"><i class="bi bi-question-circle me-2 text-success"></i>Himalayan
+                  Zoological Park Helpdesk</h2>
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="p-3 bg-light rounded-3">
+                      <h6 class="fw-bold text-dark mb-2"><i class="bi bi-telephone-fill me-2 text-success"></i>Zoo
+                        Administrative Office</h6>
+                      <p class="small text-secondary mb-1">For adoption queries, custom requests & school visits:</p>
+                      <div class="fw-bold text-dark small mb-1">+91 03592 202040 / +91 98320 00112</div>
+                      <div class="small text-muted">Email: hzpgangtok@sikkimforest.gov.in</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="p-3 bg-light rounded-3">
+                      <h6 class="fw-bold text-dark mb-2"><i class="bi bi-clock-history me-2 text-primary"></i>Visitor
+                        Sanctuary Hours</h6>
+                      <p class="small text-secondary mb-1">Summer & Winter Timings:</p>
+                      <div class="fw-bold text-dark small mb-1">09:00 AM – 04:30 PM (Daily)</div>
+                      <div class="small text-danger fw-semibold">Note: Strict weekly maintenance closure on Thursdays.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- MODAL 1: Book Zoo Ticket Modal -->
+  <div class="modal fade" id="modalBookTicket" tabindex="-1" aria-labelledby="modalBookTicketLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold" id="modalBookTicketLabel">
+            <i class="bi bi-ticket-perforated me-2"></i>Book Zoo Admission Ticket
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formBookTicket" onsubmit="handleBookTicketSubmit(event)">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Visitor Full Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="ticketVisitorName" value="Sonam Lepcha" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Mobile Number (for SMS QR) <span
+                    class="text-danger">*</span></label>
+                <input type="tel" class="form-control" id="ticketVisitorPhone" value="+91 98320 12345" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Email Address</label>
+                <input type="email" class="form-control" id="ticketVisitorEmail" value="sonam.lepcha@gmail.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Date of Visit <span class="text-danger">*</span></label>
+                <input type="date" class="form-control" id="ticketVisitDate" required>
+              </div>
+            </div>
+
+            <!-- Ticket Quantities -->
+            <div class="card bg-light border-0 p-3 mb-3">
+              <div class="fw-bold small text-dark mb-2"><i class="bi bi-people-fill me-1 text-success"></i> Select
+                Number of Visitors</div>
+              <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                  <label class="form-label small mb-1">Adults (₹50 each)</label>
+                  <input type="number" class="form-control" id="qtyAdults" min="1" max="50" value="2"
+                    oninput="calculateTicketTotal()">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small mb-1">Children (₹25 each)</label>
+                  <input type="number" class="form-control" id="qtyChildren" min="0" max="50" value="0"
+                    oninput="calculateTicketTotal()">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small mb-1">Students (₹20 each)</label>
+                  <input type="number" class="form-control" id="qtyStudents" min="0" max="50" value="0"
+                    oninput="calculateTicketTotal()">
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Amount Bar -->
+            <div
+              class="d-flex justify-content-between align-items-center p-3 bg-success-subtle border border-success rounded-3 mb-3">
+              <span class="fw-bold text-success">Total Payable Amount:</span>
+              <span class="fs-4 fw-bold text-success" id="ticketTotalDisplay">₹100</span>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-success px-4 fw-semibold">
+                <i class="bi bi-credit-card me-1"></i>Proceed to Simulated Payment
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Adopt an Animal Modal -->
+  <div class="modal fade" id="modalAdopt" tabindex="-1" aria-labelledby="modalAdoptLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold" id="modalAdoptLabel">
+            <i class="bi bi-heart-fill me-2"></i>Adopt a Himalayan Wild Animal
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formAdopt" onsubmit="handleAdoptSubmit(event)">
+
+            <!-- Step 1: Select Animal -->
+            <label class="form-label small fw-bold mb-2">1. Select Wildlife to Sponsor <span
+                class="text-danger">*</span></label>
+            <div class="row g-2 mb-3">
+              <div class="col-4">
+                <div class="adoption-animal-card p-2 text-center selected"
+                  onclick="selectAnimalCard(this, 'red-panda', 'Red Panda (Ailurus fulgens)')">
+                  <img src="assets/images/red-panda-tree.jpg" alt="Red Panda" class="rounded mb-1 w-100"
+                    style="height: 60px; object-fit: cover;">
+                  <div class="fw-bold small text-dark">Red Panda</div>
+                  <div class="text-muted" style="font-size: 0.7rem;">State Animal</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="adoption-animal-card p-2 text-center"
+                  onclick="selectAnimalCard(this, 'snow-leopard', 'Snow Leopard (Panthera uncia)')">
+                  <img src="assets/images/snow-leopard.jpg" alt="Snow Leopard" class="rounded mb-1 w-100"
+                    style="height: 60px; object-fit: cover;">
+                  <div class="fw-bold small text-dark">Snow Leopard</div>
+                  <div class="text-muted" style="font-size: 0.7rem;">Ghost of Mountains</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="adoption-animal-card p-2 text-center"
+                  onclick="selectAnimalCard(this, 'black-bear', 'Himalayan Black Bear (Ursus thibetanus)')">
+                  <img src="assets/images/himalayan-bear.jpg" alt="Black Bear" class="rounded mb-1 w-100"
+                    style="height: 60px; object-fit: cover;">
+                  <div class="fw-bold small text-dark">Himalayan Bear</div>
+                  <div class="text-muted" style="font-size: 0.7rem;">High Altitude Marvel</div>
+                </div>
+              </div>
+            </div>
+            <input type="hidden" id="adoptSelectedAnimalId" value="red-panda">
+            <input type="hidden" id="adoptSelectedAnimalName" value="Red Panda (Ailurus fulgens)">
+
+            <!-- Step 2: Select Duration Tier -->
+            <label class="form-label small fw-bold mb-2">2. Choose Adoption Duration Tier <span
+                class="text-danger">*</span></label>
+            <div class="row g-2 mb-3">
+              <div class="col-md-4">
+                <div class="form-check p-3 border rounded bg-light">
+                  <input class="form-check-input" type="radio" name="adoptPlan" id="planWeekly" value="weekly"
+                    data-amount="1500" data-label="Weekly Support" onchange="updateAdoptAmount(this)">
+                  <label class="form-check-label small" for="planWeekly">
+                    <strong>Weekly Support</strong><br><span class="text-success fw-bold">₹1,500</span> (7 Days)
+                  </label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check p-3 border rounded bg-light">
+                  <input class="form-check-input" type="radio" name="adoptPlan" id="planMonthly" value="monthly"
+                    data-amount="5000" data-label="Monthly Adoption" checked onchange="updateAdoptAmount(this)">
+                  <label class="form-check-label small" for="planMonthly">
+                    <strong>Monthly Adoption</strong><br><span class="text-success fw-bold">₹5,000</span> (30 Days)
+                  </label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check p-3 border rounded bg-light">
+                  <input class="form-check-input" type="radio" name="adoptPlan" id="planQuarterly" value="quarterly"
+                    data-amount="14000" data-label="Quarterly Foster" onchange="updateAdoptAmount(this)">
+                  <label class="form-check-label small" for="planQuarterly">
+                    <strong>Quarterly Foster</strong><br><span class="text-success fw-bold">₹14,000</span> (90 Days)
+                  </label>
+                </div>
+              </div>
+            </div>
+            <input type="hidden" id="adoptPlanId" value="monthly">
+            <input type="hidden" id="adoptPlanLabel" value="Monthly Adoption (30 Days)">
+            <input type="hidden" id="adoptAmount" value="5000">
+
+            <!-- Step 3: Donor Details & Message -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Donor Name for Citation <span
+                    class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="adoptDonorName" value="Sonam Lepcha" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Contact Mobile <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" id="adoptDonorPhone" value="+91 98320 12345" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold">
+                  Sponsor Wall Citation Message (Optional)
+                  <span class="text-muted fw-normal">&bull; Subject to Zoo Admin review</span>
+                </label>
+                <textarea class="form-control" id="adoptDonorMessage" rows="2"
+                  placeholder="e.g. In loving memory of..., or in celebration of..."></textarea>
+                <div class="form-text small">Your message will be displayed publicly on the official Sponsor Wall once
+                  verified by Zoo Admin.</div>
+              </div>
+            </div>
+
+            <!-- Total Amount Bar -->
+            <div
+              class="d-flex justify-content-between align-items-center p-3 bg-success-subtle border border-success rounded-3 mb-3">
+              <span class="fw-bold text-success">Total Adoption Donation:</span>
+              <span class="fs-4 fw-bold text-success" id="adoptTotalDisplay">₹5,000</span>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-success px-4 fw-semibold">
+                <i class="bi bi-check-circle me-1"></i>Pay Donation & Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Special Request Modal -->
+  <div class="modal fade" id="modalSpecialRequest" tabindex="-1" aria-labelledby="modalSpecialRequestLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title fw-bold" id="modalSpecialRequestLabel">
+            <i class="bi bi-stars me-2"></i>Make a Special Wildlife Request
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formSpecialRequest" onsubmit="handleSpecialRequestSubmit(event)">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Select Request Category <span
+                    class="text-danger">*</span></label>
+                <select class="form-select" id="specialReqType" onchange="updateSpecialReqDetails()" required>
+                  <option value="name_baby" selected>Name of the Baby Animal (Min ₹10,000)</option>
+                  <option value="foster_safari">Custom Foster & Eco-Club Safari (Min ₹7,500)</option>
+                  <option value="csr_enrichment">Corporate CSR Enclosure Enrichment (Min ₹25,000)</option>
+                  <option value="memorial_bench">Memorial Tree / Enclosure Bench (Min ₹15,000)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Donation Contribution (₹) <span
+                    class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="specialReqAmount" value="10000" min="7500" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold" id="specialReqTargetLabel">Target Animal / Enclosure</label>
+                <input type="text" class="form-control" id="specialReqTarget" value="Snow Leopard Cub (Born Oct 2026)">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold" id="specialReqProposedLabel">Proposed Name / Activity
+                  Title</label>
+                <input type="text" class="form-control" id="specialReqProposed" value="Kanchen"
+                  placeholder="e.g. Proposed name">
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold">Application Details & Justification <span
+                    class="text-danger">*</span></label>
+                <textarea class="form-control" id="specialReqDetails" rows="3" required
+                  placeholder="Describe the purpose, proposed date, or background of this ceremonial request..."></textarea>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-warning text-dark px-4 fw-semibold">
+                <i class="bi bi-send me-1"></i>Submit Special Request
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Digital Ticket Pass Modal with QR -->
+  <div class="modal fade" id="modalTicketPass" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title small fw-bold"><i class="bi bi-ticket-perforated me-2 text-warning"></i>Digital
+            Admission Pass</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <div class="small text-muted mb-1">Government of Sikkim &bull; Forest & Environment Dept</div>
+          <h5 class="fw-bold text-dark mb-2">Himalayan Zoological Park</h5>
+          <div class="ticket-qr-box mb-3">
+            <i class="bi bi-qr-code text-dark" style="font-size: 6rem;"></i>
+            <div class="fw-bold fs-5 text-dark mt-2" id="qrPassTicketNo">TK-2026-8094</div>
+            <div class="badge bg-success-subtle text-success border border-success" id="qrPassStatus">Valid for Entry
+            </div>
+          </div>
+          <div class="bg-light p-3 rounded text-start small mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-muted">Visitor:</span>
+              <strong id="qrPassVisitor">Sonam Lepcha</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-muted">Date of Visit:</span>
+              <strong id="qrPassDate">28 Nov 2026</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-muted">Persons:</span>
+              <strong id="qrPassPersons">2 Adults</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-muted">Total Paid:</span>
+              <strong class="text-success" id="qrPassAmount">₹100</strong>
+            </div>
+          </div>
+          <!-- Vehicle / Parking Details (Shown only when Parking Required = Yes) -->
+          <div id="qrPassVehicleSection" class="mb-3 d-none"></div>
+          <p class="small text-muted mb-0"><i class="bi bi-info-circle me-1"></i> Present this digital pass or SMS
+            confirmation at Gate No. 1 scanner.</p>
+        </div>
+        <div class="modal-footer bg-light justify-content-between">
+          <button class="btn btn-sm btn-outline-dark" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print
+            Pass</button>
+          <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Share Sponsor Wall Recognition -->
+  <div class="modal fade" id="modalShareSponsor" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-success text-white py-3">
+          <h5 class="modal-title fs-6 fw-bold mb-0">
+            <i class="bi bi-share me-2"></i>Share Wildlife Guardianship Recognition
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="p-3 bg-light rounded-3 border mb-3">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge bg-success-subtle text-success border border-success" id="sharePlanBadge">Monthly
+                Adoption</span>
+              <span class="small text-muted" id="shareAnimalBadge">Red Panda</span>
+            </div>
+            <h6 class="fw-bold text-dark mb-1" id="shareDonorName">Sonam Lepcha</h6>
+            <p class="small text-secondary fst-italic mb-0" id="shareDonorMessage">"Dedicated to the cheerful spirit of
+              our Himalayan forests."</p>
+          </div>
+
+          <label class="form-label small fw-bold text-dark mb-1">Public Sponsor Wall Direct Link</label>
+          <div class="input-group mb-3">
+            <input type="text" class="form-control form-control-sm" id="sharePublicLinkInput" readonly>
+            <button class="btn btn-sm btn-outline-success" type="button" onclick="copyShareLink()">
+              <i class="bi bi-clipboard me-1"></i>Copy Link
+            </button>
+          </div>
+          <div id="copySuccessAlert" class="alert alert-success py-2 px-3 small d-none mb-3">
+            <i class="bi bi-check-circle me-1"></i>Public Sponsor Wall link copied to clipboard!
+          </div>
+
+          <div class="text-center text-muted small mb-2">Share Directly to Social Media:</div>
+          <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <button class="btn btn-sm btn-success px-3" type="button" onclick="shareOnSocial('whatsapp')">
+              <i class="bi bi-whatsapp me-1"></i>WhatsApp
+            </button>
+            <button class="btn btn-sm btn-primary px-3" type="button" onclick="shareOnSocial('facebook')">
+              <i class="bi bi-facebook me-1"></i>Facebook
+            </button>
+            <button class="btn btn-sm btn-dark px-3" type="button" onclick="shareOnSocial('x')">
+              <i class="bi bi-twitter-x me-1"></i>X (Twitter)
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer py-2 bg-light d-flex justify-content-between">
+          <span class="small text-muted"><i class="bi bi-shield-lock me-1"></i>Only approved public records can be
+            shared</span>
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Unified Citizen Application Details & Status Timeline -->
+  <div class="modal fade" id="modalCitizenAppDetails" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white py-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-clock-history text-warning fs-5"></i>
+            <div>
+              <h5 class="modal-title fs-6 fw-bold mb-0" id="cadModalTitle">Application Details &amp; Processing History
+              </h5>
+              <div class="small text-white-50" id="cadModalSubtitle">Himalayan Zoological Park &bull; Forest and
+                Environment Department</div>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Overview Banner -->
+          <div class="card bg-light border-0 rounded-3 p-3 mb-4">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-4">
+                <div class="small text-muted text-uppercase fw-semibold" style="font-size: 0.7rem;">Application / Record
+                  ID</div>
+                <div class="fs-5 fw-bold text-dark" id="cadRecordId">-</div>
+                <div class="small text-muted" id="cadRecordType">-</div>
+              </div>
+              <div class="col-md-4">
+                <div class="small text-muted text-uppercase fw-semibold" style="font-size: 0.7rem;">Submission Date /
+                  Visit Date</div>
+                <div class="fw-bold text-dark" id="cadDate">-</div>
+                <div class="small text-muted" id="cadChannel">Citizen Portal</div>
+              </div>
+              <div class="col-md-4 text-md-end">
+                <div class="small text-muted text-uppercase fw-semibold" style="font-size: 0.7rem;">Current Status</div>
+                <div id="cadStatusBadge"><span class="badge bg-success">Valid</span></div>
+                <div class="small text-success fw-bold mt-1" id="cadAmountDisplay">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specific Field Breakdown -->
+          <div class="mb-4">
+            <h6 class="fw-bold text-dark mb-2 small text-uppercase" style="letter-spacing: 0.5px;">
+              <i class="bi bi-file-text me-1 text-primary"></i>Application Summary
+            </h6>
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered align-middle small mb-0 bg-white">
+                <tbody id="cadFieldsTable">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Chronological Timeline -->
+          <div>
+            <h6 class="fw-bold text-dark mb-3 small text-uppercase" style="letter-spacing: 0.5px;">
+              <i class="bi bi-bezier2 me-1 text-success"></i>Application Status &amp; Operational Audit Trail
+            </h6>
+            <div class="timeline ps-3 border-start border-2 border-success-subtle ms-2" id="cadTimelineContainer">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer py-2 bg-light d-flex justify-content-between">
+          <div id="cadFooterAction">
+            <!-- Dynamic button, e.g. View QR Pass or Sponsor Wall -->
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory Footer -->
+  <footer class="gov-footer-wrapper mt-auto py-3 bg-dark text-white-50" role="contentinfo">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+        <div>&copy; 2026 Forest and Environment Department, Government of Sikkim. All Rights Reserved.</div>
+        <div>Himalayan Zoological Park, Bulbuley, Gangtok &bull; GIGW 3.0 Compliant</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/accessibility.js"></script>
+  <script src="wildlife-data.js"></script>
+  <script src="certificate-service.js"></script>
+
+  <script>
+    // Tab Switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.citizen-view').forEach(el => el.classList.add('d-none'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('d-none');
+
+      document.querySelectorAll('#citizen-nav-tabs .list-group-item').forEach(btn => {
+        btn.classList.remove('gov-nav-active');
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.classList.add('gov-nav-active');
+        }
+      });
+    }
+
+    document.querySelectorAll('#citizen-nav-tabs button[data-tab]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const tab = this.getAttribute('data-tab');
+        if (tab && !tab.includes('book-ticket') && !tab.includes('adopt-animal') && !tab.includes('special-request')) {
+          switchTab(tab);
+        }
+      });
+    });
+
+    // Populate data (Citizen sees only their own Adoptions & Special Requests — Section 9.3)
+    function renderCitizenDashboard() {
+      if (!window.WildlifeData) return;
+      const tickets = WildlifeData.getTickets();
+      const adoptions = WildlifeData.getCitizenAdoptions ? WildlifeData.getCitizenAdoptions() : WildlifeData.getAdoptions();
+      const requests = WildlifeData.getCitizenSpecialRequests ? WildlifeData.getCitizenSpecialRequests() : WildlifeData.getSpecialRequests();
+
+      // Mini tickets
+      const miniTicketBody = document.getElementById('citizen-dashboard-tickets');
+      if (miniTicketBody) {
+        miniTicketBody.innerHTML = tickets.slice(0, 3).map(t => `
+          <tr>
+            <td class="fw-bold">${t.ticketNo}</td>
+            <td>${t.visitDate}</td>
+            <td>${t.adults}A, ${t.children}C</td>
+            <td><span class="badge ${t.status === 'Verified' ? 'bg-primary' : (t.status === 'Valid' ? 'bg-success' : 'bg-secondary')}">${t.status}</span></td>
+            <td><button class="btn btn-xs btn-outline-dark py-0 px-2" onclick="showTicketPass('${t.ticketNo}')"><i class="bi bi-eye"></i></button></td>
+          </tr>
+        `).join('');
+      }
+
+      // Mini adoptions
+      const miniAdoptionBody = document.getElementById('citizen-dashboard-adoptions');
+      if (miniAdoptionBody) {
+        miniAdoptionBody.innerHTML = adoptions.slice(0, 3).map(a => `
+          <tr>
+            <td class="fw-bold">${a.adoptionId}</td>
+            <td>${a.animalName.split('(')[0]}</td>
+            <td>${(a.planId || 'STD').toUpperCase()}</td>
+            <td><span class="badge ${a.messageStatus === 'Approved' ? 'bg-success' : (a.messageStatus === 'Pending Approval' ? 'bg-warning text-dark' : 'bg-danger')}">${a.messageStatus}</span></td>
+            <td><button class="btn btn-xs btn-outline-success py-0 px-2" onclick="switchTab('tab-my-adoptions')"><i class="bi bi-chevron-right"></i></button></td>
+          </tr>
+        `).join('');
+      }
+
+      // Full tickets
+      const fullTicketsBody = document.getElementById('citizen-full-tickets-table');
+      if (fullTicketsBody) {
+        fullTicketsBody.innerHTML = tickets.map(t => `
+          <tr>
+            <td class="fw-bold text-primary">${t.ticketNo}</td>
+            <td>${t.bookingDate}</td>
+            <td>${t.visitDate}</td>
+            <td>${t.adults} Adults, ${t.children} Children, ${t.students} Students</td>
+            <td>${WildlifeData.renderTicketVehiclesCellHtml(t)}</td>
+            <td class="fw-bold text-success">₹${t.totalAmount}</td>
+            <td><span class="badge bg-light text-dark border">${t.paymentMode}</span></td>
+            <td>
+              <span class="badge ${t.status === 'Verified' ? 'bg-primary' : (t.status === 'Valid' ? 'bg-success' : 'bg-secondary')}">
+                ${t.status}
+              </span>
+              ${t.verifiedAt ? `<div class="small text-muted" style="font-size: 0.7rem;">${t.verifiedAt}</div>` : ''}
+            </td>
+            <td class="text-nowrap">
+              <div class="d-inline-flex gap-1 align-items-center">
+                <button class="btn btn-sm btn-outline-primary py-0 px-2" onclick="showTicketPass('${t.ticketNo}')" title="Show QR Pass">
+                  <i class="bi bi-qr-code me-1"></i>Pass
+                </button>
+                <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="showCitizenAppDetails('ticket', '${t.ticketNo}')" title="View Details and Gate Timeline">
+                  <i class="bi bi-clock-history me-1"></i>History
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Full adoptions (Only logged-in Citizen's own records; single Certificate button only for paid/confirmed records)
+      const fullAdoptionsBody = document.getElementById('citizen-full-adoptions-table');
+      if (fullAdoptionsBody) {
+        fullAdoptionsBody.innerHTML = adoptions.map(a => {
+          const certEligible = WildlifeData.isEligibleForCertificate('adoption', a) && a.certificateNo;
+          return `
+          <tr>
+            <td class="fw-bold text-success">${a.adoptionId}</td>
+            <td><strong>${a.animalName}</strong></td>
+            <td>${a.durationLabel}</td>
+            <td>
+              <div class="fw-bold text-success">₹${(a.amount || 0).toLocaleString()}</div>
+              <span class="badge ${certEligible ? 'bg-success-subtle text-success border' : 'bg-warning-subtle text-warning-emphasis border'}" style="font-size: 0.68rem;">
+                ${a.paymentStatus || 'Paid'}
+              </span>
+            </td>
+            <td>
+              ${certEligible
+                ? `<span class="badge bg-success-subtle text-success border font-monospace">${a.certificateNo}</span>`
+                : `<span class="badge bg-secondary-subtle text-secondary border">Not Generated</span>`}
+            </td>
+            <td><div class="small text-secondary fst-italic">"${a.donorMessage || 'No message submitted'}"</div></td>
+            <td>
+              <span class="badge ${a.messageStatus === 'Approved' ? 'bg-success' : (a.messageStatus === 'Pending Approval' ? 'bg-warning text-dark' : 'bg-danger')}">
+                ${a.messageStatus}
+              </span>
+              <div class="small text-muted" style="font-size:0.7rem;">${a.adminRemarks || ''}</div>
+            </td>
+            <td class="text-end text-nowrap">
+              <div class="d-inline-flex gap-1 align-items-center">
+                ${certEligible
+                  ? `<button class="btn btn-sm btn-success py-0 px-2" onclick="WildlifeCertService.openCertificateModal('adoption', '${a.adoptionId}', 'citizen')" title="Preview, Download PDF or Print Adoption Certificate">
+                       <i class="bi bi-award me-1"></i>Certificate
+                     </button>`
+                  : `<span class="badge bg-light text-muted border py-1 px-2" title="Certificate available only after confirmed payment"><i class="bi bi-lock me-1"></i>Payment Pending</span>`}
+                <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="showCitizenAppDetails('adoption', '${a.adoptionId}')" title="View Details & Workflow History">
+                  <i class="bi bi-clock-history me-1"></i>History
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+        }).join('');
+      }
+
+      // Full requests (Only logged-in Citizen's own records; Certificate available on confirmed payment regardless of message moderation)
+      const fullRequestsBody = document.getElementById('citizen-full-requests-table');
+      if (fullRequestsBody) {
+        fullRequestsBody.innerHTML = requests.map(r => {
+          const certEligible = WildlifeData.isEligibleForCertificate('special_request', r) && r.certificateNo;
+          const statusCls = r.status === 'Approved' ? 'bg-success'
+            : (r.status === 'Under Review' ? 'bg-warning text-dark'
+            : (r.status === 'Payment Failed' || r.status === 'Rejected' ? 'bg-danger' : 'bg-secondary'));
+          return `
+          <tr>
+            <td>
+              <div class="fw-bold text-dark">${r.requestId}</div>
+              ${certEligible
+                ? `<div class="mt-1"><span class="badge bg-success-subtle text-success border font-monospace" style="font-size: 0.68rem;">${r.certificateNo}</span></div>`
+                : `<div class="mt-1"><span class="badge bg-secondary-subtle text-secondary border" style="font-size: 0.68rem;">No Certificate</span></div>`}
+            </td>
+            <td>${r.requestDate}</td>
+            <td><span class="badge bg-info text-dark">${r.requestTypeLabel}</span></td>
+            <td>
+              <strong>${r.proposedName || r.animalTarget}</strong>
+              <div class="small text-muted">${r.animalTarget || ''}</div>
+            </td>
+            <td>
+              <div class="fw-bold text-success">₹${(r.donationAmount || 0).toLocaleString()}</div>
+              <span class="badge ${certEligible ? 'bg-success-subtle text-success border' : 'bg-danger-subtle text-danger border'}" style="font-size: 0.68rem;">
+                ${r.paymentStatus || 'Paid'}
+              </span>
+            </td>
+            <td>
+              <span class="badge ${statusCls}">${r.status}</span>
+            </td>
+            <td class="small text-secondary">${r.adminRemarks || 'Under review'}</td>
+            <td class="text-end text-nowrap">
+              <div class="d-inline-flex gap-1 align-items-center">
+                ${certEligible
+                  ? `<button class="btn btn-sm btn-success py-0 px-2" onclick="WildlifeCertService.openCertificateModal('special_request', '${r.requestId}', 'citizen')" title="Preview, Download PDF or Print Special Request Certificate">
+                       <i class="bi bi-award me-1"></i>Certificate
+                     </button>`
+                  : `<span class="badge bg-light text-muted border py-1 px-2" title="Certificate available only after confirmed payment"><i class="bi bi-lock me-1"></i>Not Eligible</span>`}
+                <button class="btn btn-sm btn-outline-primary py-0 px-2" onclick="showCitizenAppDetails('request', '${r.requestId}')" title="View Full Details & Processing Timeline">
+                  <i class="bi bi-clock-history me-1"></i>Details
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+        }).join('');
+      }
+
+      // Render Notifications
+      renderCitizenNotifications();
+
+      // Sponsor Wall Grid (Adoptions + Special Requests)
+      const wallGrid = document.getElementById('citizen-sponsor-wall-grid');
+      if (wallGrid) {
+        const approved = WildlifeData.getApprovedSponsorWallContributions ? 
+          WildlifeData.getApprovedSponsorWallContributions().filter(c => c.wallConsent) : 
+          WildlifeData.getApprovedAdoptions();
+
+        wallGrid.innerHTML = approved.map(a => `
+          <div class="col-md-4" id="donor-card-${a.id}">
+            <div class="card h-100 border-0 shadow-sm p-3 bg-light rounded-3 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge ${a.type === 'special_request' ? 'bg-warning text-dark' : 'bg-success-subtle text-success border border-success'}">${a.planOrScope || a.durationLabel}</span>
+                <small class="text-muted">${a.date || a.applicationDate}</small>
+              </div>
+              <h6 class="fw-bold text-dark mb-1">${a.donorName}</h6>
+              <div class="small text-success fw-semibold mb-2">
+                <i class="${a.type === 'special_request' ? 'bi bi-stars text-warning' : 'bi bi-heart-fill'} me-1"></i>
+                ${a.type === 'special_request' ? 'Special Contribution: ' : 'Adopted: '}${a.animalOrTarget || a.animalName}
+              </div>
+              <p class="small text-secondary fst-italic flex-grow-1 mb-3">"${a.message || a.donorMessage}"</p>
+              <div class="pt-2 border-top d-flex justify-content-between align-items-center">
+                <span class="small text-muted" style="font-size:0.75rem;"><i class="bi bi-shield-check text-success me-1"></i>Verified Live</span>
+                <button type="button" class="btn btn-xs btn-outline-success py-1 px-2" onclick="openShareModal('${a.id}')">
+                  <i class="bi bi-share me-1"></i>Share
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Modal Triggers
+    function openBookTicketModal() {
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('ticketVisitDate');
+      if (dateInput) {
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+      calculateTicketTotal();
+      new bootstrap.Modal(document.getElementById('modalBookTicket')).show();
+    }
+
+    function calculateTicketTotal() {
+      const adults = parseInt(document.getElementById('qtyAdults').value) || 0;
+      const children = parseInt(document.getElementById('qtyChildren').value) || 0;
+      const students = parseInt(document.getElementById('qtyStudents').value) || 0;
+      const total = (adults * 50) + (children * 25) + (students * 20);
+      document.getElementById('ticketTotalDisplay').textContent = '₹' + total;
+      return total;
+    }
+
+    function handleBookTicketSubmit(e) {
+      e.preventDefault();
+      const total = calculateTicketTotal();
+      const ticket = WildlifeData.bookTicket({
+        visitDate: document.getElementById('ticketVisitDate').value,
+        visitorName: document.getElementById('ticketVisitorName').value,
+        phone: document.getElementById('ticketVisitorPhone').value,
+        email: document.getElementById('ticketVisitorEmail').value,
+        adults: parseInt(document.getElementById('qtyAdults').value) || 0,
+        children: parseInt(document.getElementById('qtyChildren').value) || 0,
+        students: parseInt(document.getElementById('qtyStudents').value) || 0,
+        totalAmount: total,
+        channel: 'Online Portal',
+        paymentMode: 'Sikkim e-Payment / UPI',
+        txnId: 'TXN-HZP-' + Math.floor(10000 + Math.random() * 90000)
+      });
+
+      bootstrap.Modal.getInstance(document.getElementById('modalBookTicket')).hide();
+      renderCitizenDashboard();
+      showTicketPass(ticket.ticketNo);
+    }
+
+    function showTicketPass(ticketNo) {
+      const ticket = WildlifeData.getTicketByNo(ticketNo);
+      if (!ticket) return;
+      document.getElementById('qrPassTicketNo').textContent = ticket.ticketNo;
+      document.getElementById('qrPassVisitor').textContent = ticket.visitorName;
+      document.getElementById('qrPassDate').textContent = ticket.visitDate;
+      const studentsPart = ticket.students ? `, ${ticket.students} Students` : '';
+      document.getElementById('qrPassPersons').textContent = `${ticket.adults} Adults, ${ticket.children} Children${studentsPart}`;
+      document.getElementById('qrPassAmount').textContent = '₹' + ticket.totalAmount;
+      const statusBadge = document.getElementById('qrPassStatus');
+      statusBadge.textContent = ticket.status === 'Verified' ? 'Already Verified (Gate Entered)' : 'Valid for Entry';
+      statusBadge.className = ticket.status === 'Verified' ? 'badge bg-primary' : 'badge bg-success-subtle text-success border border-success';
+
+      const vehSection = document.getElementById('qrPassVehicleSection');
+      if (vehSection) {
+        const vehHtml = WildlifeData.renderTicketVehiclesTableHtml(ticket);
+        if (vehHtml) {
+          vehSection.innerHTML = vehHtml;
+          vehSection.classList.remove('d-none');
+        } else {
+          vehSection.innerHTML = '';
+          vehSection.classList.add('d-none');
+        }
+      }
+
+      new bootstrap.Modal(document.getElementById('modalTicketPass')).show();
+    }
+
+    function openAdoptModal() {
+      new bootstrap.Modal(document.getElementById('modalAdopt')).show();
+    }
+
+    function selectAnimalCard(element, animalId, animalName) {
+      document.querySelectorAll('.adoption-animal-card').forEach(c => c.classList.remove('selected'));
+      element.classList.add('selected');
+      document.getElementById('adoptSelectedAnimalId').value = animalId;
+      document.getElementById('adoptSelectedAnimalName').value = animalName;
+    }
+
+    function updateAdoptAmount(radio) {
+      const amount = radio.getAttribute('data-amount');
+      const label = radio.getAttribute('data-label');
+      document.getElementById('adoptAmount').value = amount;
+      document.getElementById('adoptPlanId').value = radio.value;
+      document.getElementById('adoptPlanLabel').value = label;
+      document.getElementById('adoptTotalDisplay').textContent = '₹' + parseInt(amount).toLocaleString();
+    }
+
+    function handleAdoptSubmit(e) {
+      e.preventDefault();
+      const adoption = WildlifeData.adoptAnimal({
+        donorName: document.getElementById('adoptDonorName').value,
+        donorType: 'Individual Citizen',
+        phone: document.getElementById('adoptDonorPhone').value,
+        animalId: document.getElementById('adoptSelectedAnimalId').value,
+        animalName: document.getElementById('adoptSelectedAnimalName').value,
+        planId: document.getElementById('adoptPlanId').value,
+        durationLabel: document.getElementById('adoptPlanLabel').value,
+        amount: parseInt(document.getElementById('adoptAmount').value) || 5000,
+        donorMessage: document.getElementById('adoptDonorMessage').value,
+        channel: 'Citizen Portal'
+      });
+
+      bootstrap.Modal.getInstance(document.getElementById('modalAdopt')).hide();
+      renderCitizenDashboard();
+      switchTab('tab-my-adoptions');
+      alert(`Adoption successful! ID: ${adoption.adoptionId}. Your donor message is under review by Zoo Admin for display on the Sponsor Wall.`);
+    }
+
+    function openSpecialRequestModal() {
+      new bootstrap.Modal(document.getElementById('modalSpecialRequest')).show();
+    }
+
+    function updateSpecialReqDetails() {
+      const type = document.getElementById('specialReqType').value;
+      const amt = document.getElementById('specialReqAmount');
+      const target = document.getElementById('specialReqTarget');
+      const proposed = document.getElementById('specialReqProposed');
+
+      if (type === 'name_baby') {
+        amt.value = 10000;
+        target.value = 'Snow Leopard Cub (Born Oct 2026)';
+        proposed.value = 'Kanchen';
+      } else if (type === 'foster_safari') {
+        amt.value = 7500;
+        target.value = 'Herbivore & Aviary Enclosures';
+        proposed.value = 'Eco-Club Guided Educational Tour';
+      } else if (type === 'csr_enrichment') {
+        amt.value = 25000;
+        target.value = 'Red Panda Moat No. 2';
+        proposed.value = 'Winter Heating & Climbing Wooden Log Setup';
+      } else {
+        amt.value = 15000;
+        target.value = 'Bulbuley Sanctuary Viewpoint';
+        proposed.value = 'Eco Memorial Teak Wood Bench';
+      }
+    }
+
+    function handleSpecialRequestSubmit(e) {
+      e.preventDefault();
+      const typeSelect = document.getElementById('specialReqType');
+      const req = WildlifeData.createSpecialRequest({
+        applicantName: 'Sonam Lepcha',
+        phone: '+91 98320 12345',
+        email: 'sonam.lepcha@gmail.com',
+        requestType: typeSelect.value,
+        requestTypeLabel: typeSelect.options[typeSelect.selectedIndex].text.split('(')[0].trim(),
+        proposedName: document.getElementById('specialReqProposed').value,
+        animalTarget: document.getElementById('specialReqTarget').value,
+        donationAmount: parseInt(document.getElementById('specialReqAmount').value) || 10000,
+        paymentMode: 'Online / e-Payment',
+        channel: 'Citizen Portal'
+      });
+
+      bootstrap.Modal.getInstance(document.getElementById('modalSpecialRequest')).hide();
+      renderCitizenDashboard();
+      switchTab('tab-my-requests');
+      alert(`Special request submitted successfully! Application ID: ${req.requestId}. Zoo Administration has received your application.`);
+    }
+
+    let activeShareItem = null;
+
+    function openShareModal(adoptionId) {
+      if (!window.WildlifeData) return;
+      const approved = WildlifeData.getApprovedAdoptions();
+      const item = approved.find(a => a.adoptionId === adoptionId);
+      if (!item) {
+        alert('Public sharing is only available for verified and approved sponsor records.');
+        return;
+      }
+      activeShareItem = item;
+
+      document.getElementById('sharePlanBadge').textContent = item.durationLabel || 'Adoption';
+      document.getElementById('shareAnimalBadge').textContent = (item.animalName || '').split('(')[0].trim();
+      document.getElementById('shareDonorName').textContent = item.donorName;
+      document.getElementById('shareDonorMessage').textContent = `"${item.donorMessage || 'Supporter of Sikkim Wildlife'}"`;
+
+      // Construct prototype share URL pointing to this specific donor record on sponsor wall
+      const shareUrl = window.location.origin + window.location.pathname + '?tab=tab-sponsor-wall&donor=' + encodeURIComponent(item.adoptionId);
+      document.getElementById('sharePublicLinkInput').value = shareUrl;
+      document.getElementById('copySuccessAlert').classList.add('d-none');
+
+      new bootstrap.Modal(document.getElementById('modalShareSponsor')).show();
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById('sharePublicLinkInput');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value).then(() => {
+        const alertBox = document.getElementById('copySuccessAlert');
+        alertBox.classList.remove('d-none');
+        setTimeout(() => alertBox.classList.add('d-none'), 4000);
+      }).catch(() => {
+        document.execCommand('copy');
+        document.getElementById('copySuccessAlert').classList.remove('d-none');
+      });
+    }
+
+    function shareOnSocial(platform) {
+      if (!activeShareItem) return;
+      const shareUrl = document.getElementById('sharePublicLinkInput').value;
+      const text = encodeURIComponent(`Honoured to support wildlife conservation at Himalayan Zoological Park, Sikkim! Check out our adoption citation for ${activeShareItem.animalName.split('(')[0]}: `);
+      const url = encodeURIComponent(shareUrl);
+
+      let target = '';
+      if (platform === 'whatsapp') {
+        target = `https://api.whatsapp.com/send?text=${text}%20${url}`;
+      } else if (platform === 'facebook') {
+        target = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+      } else if (platform === 'x') {
+        target = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+      }
+      if (target) {
+        window.open(target, '_blank', 'noopener,noreferrer,width=650,height=500');
+      }
+    }
+
+    // In-App Notifications Rendering
+    function renderCitizenNotifications() {
+      if (!window.WildlifeData) return;
+      const notifs = WildlifeData.getNotifications('citizen');
+      const listContainer = document.getElementById('citizen-notifications-list');
+      const badge = document.getElementById('citizenNotifBadge');
+
+      const unreadCount = notifs.filter(n => !n.isRead).length;
+      if (badge) {
+        badge.textContent = unreadCount;
+        if (unreadCount > 0) {
+          badge.classList.remove('d-none');
+        } else {
+          badge.classList.add('d-none');
+        }
+      }
+
+      if (listContainer) {
+        if (!notifs.length) {
+          listContainer.innerHTML = `<div class="text-center py-4 text-muted"><i class="bi bi-bell-slash fs-3 d-block mb-2"></i>No notifications yet.</div>`;
+          return;
+        }
+
+        listContainer.innerHTML = notifs.map(n => {
+          const typeIcon = n.type === 'success' ? 'bi-check-circle-fill text-success' :
+            (n.type === 'warning' ? 'bi-exclamation-triangle-fill text-warning' :
+              (n.type === 'primary' ? 'bi-ticket-perforated-fill text-primary' : 'bi-info-circle-fill text-info'));
+          const bgUnread = !n.isRead ? 'bg-light border-start border-4 border-success' : '';
+          return `
+            <div class="list-group-item p-3 ${bgUnread} transition-all">
+              <div class="d-flex w-100 justify-content-between align-items-start gap-2 mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi ${typeIcon} fs-5"></i>
+                  <div>
+                    <h6 class="mb-0 fw-bold ${!n.isRead ? 'text-dark' : 'text-secondary'}">
+                      ${n.title}
+                    </h6>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                  ${!n.isRead ? '<span class="badge bg-danger-subtle text-danger border border-danger-subtle" style="font-size:0.7rem;">UNREAD</span>' : '<span class="badge bg-light text-muted border" style="font-size:0.7rem;">READ</span>'}
+                  <span class="small text-muted"><i class="bi bi-clock me-1"></i>${n.timestamp}</span>
+                </div>
+              </div>
+              <p class="mb-2 text-secondary small ps-4" style="line-height: 1.6;">${n.message}</p>
+              <div class="d-flex justify-content-between align-items-center ps-4 mt-2">
+                ${n.link ? `
+                  <button type="button" class="btn btn-sm btn-outline-success py-1 px-3" onclick="handleNotificationClick('${n.id}', '${n.link || ''}')">
+                    <i class="bi bi-arrow-right-circle me-1"></i>View Record Details
+                  </button>
+                ` : '<span></span>'}
+                ${!n.isRead ? `
+                  <button type="button" class="btn btn-xs btn-link text-muted p-0 text-decoration-none" onclick="event.stopPropagation(); handleNotificationClick('${n.id}', '');">
+                    <i class="bi bi-check2 me-1"></i>Mark Read
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function handleNotificationClick(notifId, link) {
+      if (window.WildlifeData) {
+        WildlifeData.markNotificationRead(notifId);
+        renderCitizenNotifications();
+      }
+      if (link) {
+        if (link.startsWith('dashboard.html?')) {
+          const params = new URLSearchParams(link.split('?')[1]);
+          const tab = params.get('tab');
+          if (tab && document.getElementById(tab)) {
+            switchTab(tab);
+          }
+          const donor = params.get('donor');
+          if (donor) {
+            setTimeout(() => {
+              const card = document.getElementById('donor-card-' + donor);
+              if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('border', 'border-success', 'shadow-lg');
+              }
+            }, 300);
+          }
+        } else {
+          window.location.href = link;
+        }
+      }
+    }
+
+    function markAllCitizenNotifsRead() {
+      if (window.WildlifeData) {
+        WildlifeData.markAllNotificationsRead('citizen');
+        renderCitizenNotifications();
+      }
+    }
+
+    // Unified Application Details & Timeline Modal
+    function showCitizenAppDetails(type, id) {
+      if (!window.WildlifeData) return;
+      const modalEl = document.getElementById('modalCitizenAppDetails');
+      if (!modalEl) return;
+
+      const titleEl = document.getElementById('cadModalTitle');
+      const subtitleEl = document.getElementById('cadModalSubtitle');
+      const recordIdEl = document.getElementById('cadRecordId');
+      const recordTypeEl = document.getElementById('cadRecordType');
+      const dateEl = document.getElementById('cadDate');
+      const channelEl = document.getElementById('cadChannel');
+      const statusBadgeEl = document.getElementById('cadStatusBadge');
+      const amountEl = document.getElementById('cadAmountDisplay');
+      const fieldsTable = document.getElementById('cadFieldsTable');
+      const timelineCont = document.getElementById('cadTimelineContainer');
+      const footerAction = document.getElementById('cadFooterAction');
+
+      if (type === 'ticket') {
+        const t = WildlifeData.getTicketByNo(id);
+        if (!t) return;
+
+        titleEl.textContent = 'Zoo Admission Ticket Details & Gate Verification History';
+        subtitleEl.textContent = 'Himalayan Zoological Park • Gate No. 1 Terminal';
+        recordIdEl.textContent = t.ticketNo;
+        recordTypeEl.textContent = 'Day Admission Pass';
+        dateEl.textContent = `Booked: ${t.bookingDate} | Visit: ${t.visitDate}`;
+        channelEl.textContent = t.channel || 'Online Portal';
+        statusBadgeEl.innerHTML = `<span class="badge ${t.status === 'Verified' ? 'bg-primary' : (t.status === 'Valid' ? 'bg-success' : 'bg-secondary')}">${t.status}</span>`;
+        amountEl.textContent = `₹${t.totalAmount} (${t.paymentStatus || 'Paid'})`;
+
+        const vehDetailsHtml = WildlifeData.renderTicketVehiclesTableHtml(t) || '<span class="text-muted">No Parking</span>';
+        fieldsTable.innerHTML = `
+          <tr><th class="bg-light text-muted" style="width:30%;">Visitor Name</th><td><strong>${t.visitorName}</strong></td></tr>
+          <tr><th class="bg-light text-muted">Contact Info</th><td>${t.phone || 'N/A'} • ${t.email || 'N/A'}</td></tr>
+          <tr><th class="bg-light text-muted">Visitor Headcount</th><td>${t.adults} Adults, ${t.children} Children, ${t.students} Students</td></tr>
+          <tr><th class="bg-light text-muted">Vehicle / Parking Details</th><td>${vehDetailsHtml}</td></tr>
+          <tr><th class="bg-light text-muted">Payment Transaction</th><td>${t.paymentMode} • Ref: <code>${t.txnId || 'TXN-HZP-001'}</code></td></tr>
+          <tr><th class="bg-light text-muted">Gate Verification Status</th><td>${t.verifiedAt ? `<span class="text-primary fw-bold"><i class="bi bi-shield-check me-1"></i>Verified on ${t.verifiedAt} by ${t.verifiedBy}</span>` : '<span class="text-muted"><i class="bi bi-hourglass-split me-1"></i>Pending barcode scan at Entrance Gate</span>'}</td></tr>
+        `;
+
+        const history = (t.history && t.history.length) ? t.history : [
+          { timestamp: t.bookingDate + ' 10:00', actor: t.visitorName, role: 'Visitor', action: 'Ticket Issued', remarks: 'Admission pass booked with confirmed online payment.' }
+        ];
+
+        timelineCont.innerHTML = history.map(h => `
+          <div class="timeline-item">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-dark">${h.action}</span>
+              <span class="small text-muted">${h.timestamp}</span>
+            </div>
+            <div class="small text-muted mb-1"><i class="bi bi-person-badge me-1"></i>${h.actor} <span class="badge bg-light text-dark border ms-1">${h.role}</span></div>
+            <div class="small text-secondary bg-white p-2 rounded border">${h.remarks}</div>
+          </div>
+        `).join('');
+
+        footerAction.innerHTML = `
+          <button type="button" class="btn btn-sm btn-primary" onclick="bootstrap.Modal.getInstance(document.getElementById('modalCitizenAppDetails')).hide(); showTicketPass('${t.ticketNo}');">
+            <i class="bi bi-qr-code me-1"></i>View Digital QR Pass
+          </button>
+        `;
+
+      } else if (type === 'adoption') {
+        const a = WildlifeData.getAdoptionById(id);
+        if (!a) return;
+
+        titleEl.textContent = 'Wildlife Adoption Guardianship Details & History';
+        subtitleEl.textContent = 'Himalayan Zoological Park • Wildlife Sponsorship Desk';
+        recordIdEl.textContent = a.adoptionId;
+        recordTypeEl.textContent = a.animalName || 'Fauna Adoption';
+        dateEl.textContent = `Applied: ${a.applicationDate}`;
+        channelEl.textContent = a.channel || 'Citizen Portal';
+        statusBadgeEl.innerHTML = `<span class="badge ${a.messageStatus === 'Approved' ? 'bg-success' : (a.messageStatus === 'Pending Approval' ? 'bg-warning text-dark' : 'bg-danger')}">Message: ${a.messageStatus}</span>`;
+        const certEligible = WildlifeData.isEligibleForCertificate('adoption', a) && a.certificateNo;
+        amountEl.textContent = `₹${(a.amount || 0).toLocaleString()} (${a.paymentStatus || 'Paid'})`;
+
+        fieldsTable.innerHTML = `
+          <tr><th class="bg-light text-muted" style="width:30%;">Donor / Guardian</th><td><strong>${a.donorName}</strong> (${a.donorType || 'Individual'})</td></tr>
+          <tr><th class="bg-light text-muted">Sponsored Fauna</th><td><strong>${a.animalName}</strong> <span class="badge bg-success-subtle text-success ms-1">${a.animalBadge || ''}</span></td></tr>
+          <tr><th class="bg-light text-muted">Plan & Validity</th><td>${a.durationLabel} • Valid from ${a.startDate || a.applicationDate} to ${a.endDate || 'N/A'}</td></tr>
+          <tr><th class="bg-light text-muted">Certificate Number</th><td>${certEligible ? `<span class="badge bg-success-subtle text-success border font-monospace">${a.certificateNo}</span>` : '<span class="badge bg-secondary-subtle text-secondary border">Not Generated (Payment Pending)</span>'}</td></tr>
+          <tr><th class="bg-light text-muted">Personal Donor Message</th><td><div class="fst-italic text-secondary">"${a.donorMessage || 'Supporter of Sikkim Wildlife'}"</div></td></tr>
+          <tr><th class="bg-light text-muted">Curator Remarks</th><td><div class="small text-primary">${a.adminRemarks || 'Under review by Zoo Administration.'}</div></td></tr>
+        `;
+
+        const history = (a.history && a.history.length) ? a.history : [
+          { timestamp: a.applicationDate + ' 11:00', actor: a.donorName, role: 'Citizen Donor', action: 'Adoption Submitted', remarks: 'Adoption application and contribution paid.' }
+        ];
+
+        timelineCont.innerHTML = history.map(h => `
+          <div class="timeline-item">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-dark">${h.action}</span>
+              <span class="small text-muted">${h.timestamp}</span>
+            </div>
+            <div class="small text-muted mb-1"><i class="bi bi-person-badge me-1"></i>${h.actor} <span class="badge bg-light text-dark border ms-1">${h.role}</span></div>
+            <div class="small text-secondary bg-white p-2 rounded border">${h.remarks}</div>
+          </div>
+        `).join('');
+
+        footerAction.innerHTML = `
+          <div class="d-inline-flex gap-2 flex-wrap">
+            ${certEligible ? `
+              <button type="button" class="btn btn-sm btn-success" onclick="bootstrap.Modal.getInstance(document.getElementById('modalCitizenAppDetails')).hide(); WildlifeCertService.openCertificateModal('adoption', '${a.adoptionId}', 'citizen');">
+                <i class="bi bi-award me-1"></i>Preview / Download Certificate
+              </button>
+            ` : `<span class="badge bg-warning-subtle text-warning-emphasis border py-2 px-3">Certificate available after confirmed payment</span>`}
+            ${a.messageStatus === 'Approved' && certEligible ? `
+              <button type="button" class="btn btn-sm btn-outline-success" onclick="bootstrap.Modal.getInstance(document.getElementById('modalCitizenAppDetails')).hide(); openShareModal('${a.adoptionId}');">
+                <i class="bi bi-share me-1"></i>Share Sponsor Citation
+              </button>
+            ` : ''}
+          </div>
+        `;
+
+      } else if (type === 'request') {
+        const r = WildlifeData.getRequestById(id);
+        if (!r) return;
+
+        const certEligible = WildlifeData.isEligibleForCertificate('special_request', r) && r.certificateNo;
+        titleEl.textContent = 'Special Request Status & Administrative Processing Trail';
+        subtitleEl.textContent = 'Himalayan Zoological Park • Wildlife Management Office';
+        recordIdEl.textContent = r.requestId;
+        recordTypeEl.textContent = r.requestTypeLabel || 'Ceremonial Request';
+        dateEl.textContent = `Submitted: ${r.requestDate}`;
+        channelEl.textContent = r.channel || 'Citizen Portal';
+        statusBadgeEl.innerHTML = `<span class="badge ${r.status === 'Approved' ? 'bg-success' : (r.status === 'Under Review' ? 'bg-warning text-dark' : (r.status === 'Payment Failed' ? 'bg-danger' : 'bg-secondary'))}">${r.status}</span>`;
+        amountEl.textContent = `Contribution: ₹${(r.donationAmount || 0).toLocaleString()} (${r.paymentStatus || 'Paid'})`;
+
+        fieldsTable.innerHTML = `
+          <tr><th class="bg-light text-muted" style="width:30%;">Applicant Name</th><td><strong>${r.applicantName}</strong> (${r.phone})</td></tr>
+          <tr><th class="bg-light text-muted">Request Category</th><td><span class="badge bg-info text-dark">${r.requestTypeLabel}</span></td></tr>
+          <tr><th class="bg-light text-muted">Target Specimen / Facility</th><td><strong>${r.animalTarget || 'Bulbuley Sanctuary'}</strong></td></tr>
+          <tr><th class="bg-light text-muted">Proposed Name / Title</th><td><span class="fs-6 fw-bold text-success">${r.proposedName || 'N/A'}</span></td></tr>
+          <tr><th class="bg-light text-muted">Certificate Number</th><td>${certEligible ? `<span class="badge bg-success-subtle text-success border font-monospace">${r.certificateNo}</span>` : '<span class="badge bg-secondary-subtle text-secondary border">Not Generated (Payment Not Confirmed)</span>'}</td></tr>
+          <tr><th class="bg-light text-muted">Payment Mode</th><td>${r.paymentMode || 'Online / e-Payment'} (${r.paymentStatus || 'Paid'})</td></tr>
+          <tr><th class="bg-light text-muted">Administrative Remarks</th><td><div class="fw-semibold text-primary">${r.adminRemarks || 'Under review by Zoo Administration.'}</div></td></tr>
+        `;
+
+        const history = (r.history && r.history.length) ? r.history : [
+          { timestamp: r.requestDate + ' 10:00', actor: r.applicantName, role: 'Applicant', action: 'Special Request Submitted', remarks: 'Application received and submitted to Zoo Administration.' }
+        ];
+
+        timelineCont.innerHTML = history.map(h => `
+          <div class="timeline-item">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-dark">${h.action}</span>
+              <span class="small text-muted">${h.timestamp}</span>
+            </div>
+            <div class="small text-muted mb-1"><i class="bi bi-person-badge me-1"></i>${h.actor} <span class="badge bg-light text-dark border ms-1">${h.role}</span></div>
+            <div class="small text-secondary bg-white p-2 rounded border">${h.remarks}</div>
+          </div>
+        `).join('');
+
+        footerAction.innerHTML = certEligible ? `
+          <button type="button" class="btn btn-sm btn-success" onclick="bootstrap.Modal.getInstance(document.getElementById('modalCitizenAppDetails')).hide(); WildlifeCertService.openCertificateModal('special_request', '${r.requestId}', 'citizen');">
+            <i class="bi bi-award me-1"></i>Preview / Download Certificate
+          </button>
+        ` : `<span class="badge bg-danger-subtle text-danger border py-2 px-3">Certificate unavailable (Payment not confirmed)</span>`;
+      }
+
+      new bootstrap.Modal(modalEl).show();
+    }
+
+    function handleUrlRouting() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tabParam = urlParams.get('tab');
+      const hash = window.location.hash.replace('#', '');
+      const donorParam = urlParams.get('donor');
+
+      const hashMap = {
+        'my-tickets': 'tab-my-tickets',
+        'my-adoptions': 'tab-my-adoptions',
+        'my-requests': 'tab-my-requests',
+        'sponsor-wall': 'tab-sponsor-wall',
+        'notifications': 'tab-notifications',
+        'help': 'tab-help',
+        'profile': 'tab-help',
+        'dashboard': 'tab-dashboard'
+      };
+
+      const targetTab = tabParam || hashMap[hash];
+      if (targetTab && document.getElementById(targetTab)) {
+        switchTab(targetTab);
+      }
+
+      if (donorParam) {
+        setTimeout(() => {
+          const card = document.getElementById('donor-card-' + donorParam);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('border', 'border-success', 'shadow-lg');
+          }
+        }, 300);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderCitizenDashboard();
+      handleUrlRouting();
+    });
+    window.addEventListener('hashchange', handleUrlRouting);
+  </script>
+</body>
+
+</html>

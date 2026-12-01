@@ -1,0 +1,440 @@
+{
+  "serviceId": "my-child-from-wild",
+  "serviceName": "My Child from Wild",
+  "departmentName": "Forest and Environment Department",
+  "government": "Government of Sikkim",
+  "location": "Himalayan Zoological Park, Bulbuley, Gangtok, Sikkim - 737103",
+  "theme": "forest-green",
+  "currentStage": "06 - Reports and Reporting Module",
+  "version": "1.3.0",
+  "certificateConfig": {
+    "statusNote": "Proposed prototype titles, wording, numbering format, and signatory placeholder pending departmental confirmation.",
+    "titles": {
+      "adoption": "CERTIFICATE OF ADOPTION",
+      "special_request": "CERTIFICATE OF SPECIAL REQUEST CONTRIBUTION"
+    },
+    "numbering": {
+      "prefix": "MCFW",
+      "adoptionCode": "ADO",
+      "specialRequestCode": "SR",
+      "sequenceDigits": 4,
+      "formatDescription": "MCFW/<TYPE>/<YEAR>/<SEQ4> (Proposed prototype convention)"
+    },
+    "programme": {
+      "name": "My Child from Wild",
+      "government": "Government of Sikkim",
+      "department": "Forest and Environment Department",
+      "zoo": "Himalayan Zoological Park",
+      "location": "Himalayan Zoological Park, Bulbuley, Gangtok, Sikkim"
+    },
+    "signatoryPlaceholder": {
+      "label": "Authorised Signatory",
+      "office": "Himalayan Zoological Park, Gangtok",
+      "department": "Forest and Environment Department, Government of Sikkim",
+      "pendingNotice": "Signatory Name, Designation & Official Seal — Pending Departmental Confirmation"
+    }
+  },
+  "notificationMeta": {
+    "notificationNo": "FE/WL/HZP/2026/NOTIF-442",
+    "notificationDate": "2026-10-15",
+    "effectiveFrom": "2026-11-01",
+    "status": "Active",
+    "title": "Revision of Himalayan Zoological Park Visitor Tariffs, Parking Charges and Wildlife Guardianship Contribution Tiers"
+  },
+  "roles": [
+    {
+      "id": "citizen",
+      "name": "Citizen / Visitor",
+      "shortName": "Citizen",
+      "dashboardUrl": "dashboard.html",
+      "description": "Book entry tickets, adopt wild animals, submit special requests, track donations, and view the public Sponsor Wall.",
+      "badge": "Public Access",
+      "badgeClass": "bg-success",
+      "icon": "bi-person-heart",
+      "sampleUser": {
+        "name": "Sonam Lepcha",
+        "email": "sonam.lepcha@gmail.com",
+        "phone": "+91 98320 12345",
+        "address": "Development Area, Gangtok, Sikkim",
+        "type": "General Citizen"
+      }
+    },
+    {
+      "id": "operator",
+      "name": "Operator / Gate Keeper",
+      "shortName": "Gate Operator",
+      "dashboardUrl": "dashboard-operator.html",
+      "description": "Scan and verify visitor entry tickets at HZP gates, check QR codes, and issue instant entry tickets at the counter.",
+      "badge": "Gate Operations",
+      "badgeClass": "bg-primary",
+      "icon": "bi-qr-code-scan",
+      "sampleUser": {
+        "name": "Pema Bhutia",
+        "designation": "Gate Operator / Ticket Counter Executive",
+        "gateId": "Gate No. 1 (Main Entrance, Bulbuley)",
+        "operatorId": "OP-HZP-004"
+      }
+    },
+    {
+      "id": "zoo-admin",
+      "name": "Zoo Admin",
+      "shortName": "Zoo Admin",
+      "dashboardUrl": "dashboard-zoo-admin.html",
+      "description": "Manage zoo tickets, adoptions, special requests, approve/moderate donor messages, record daily expenses, and generate reports.",
+      "badge": "Operational Admin",
+      "badgeClass": "bg-warning text-dark",
+      "icon": "bi-shield-check",
+      "sampleUser": {
+        "name": "Dr. T. Norbu",
+        "designation": "Curator & Zoo Administrative Officer",
+        "division": "Himalayan Zoological Park, Gangtok",
+        "adminId": "ZA-HZP-2026"
+      }
+    },
+    {
+      "id": "super-admin",
+      "name": "Super Admin",
+      "shortName": "Super Admin",
+      "dashboardUrl": "dashboard-super-admin.html",
+      "description": "Manage portal CMS content (About HZP, Animals, Gallery, Sponsor Wall visibility), ticket fee masters, and adoption pricing tiers.",
+      "badge": "CMS & System Master",
+      "badgeClass": "bg-danger",
+      "icon": "bi-sliders2-vertical",
+      "sampleUser": {
+        "name": "K. W. Gyatso",
+        "designation": "Director (IT & Wildlife Management)",
+        "division": "Forest & Environment HQ, Deorali",
+        "adminId": "SA-FE-001"
+      }
+    },
+    {
+      "id": "dept-admin",
+      "name": "Department Admin",
+      "shortName": "Dept Admin",
+      "dashboardUrl": "dashboard-dept-admin.html",
+      "description": "High-level consolidated executive dashboard monitoring visitor footfall, ticket collections, wildlife adoptions, and donation utilization.",
+      "badge": "Executive Monitoring",
+      "badgeClass": "bg-info text-dark",
+      "icon": "bi-bar-chart-steps",
+      "sampleUser": {
+        "name": "Karma Loday Bhutia",
+        "designation": "Chief Conservator of Forests (Wildlife) & HoD",
+        "department": "Forest and Environment Department, Government of Sikkim",
+        "adminId": "CCF-WL-01"
+      }
+    }
+  ],
+  "visitorTicketRates": {
+    "domestic": {
+      "adult": 50,
+      "child": 25,
+      "student": 20,
+      "under5": 0
+    },
+    "foreign": {
+      "adult": 100,
+      "child": 50,
+      "student": 50,
+      "under5": 0
+    }
+  },
+  "vehicleParkingRates": [
+    {
+      "typeId": "two_wheeler",
+      "label": "Two Wheeler / Motorcycle / Scooter",
+      "rate": 20,
+      "status": "Active"
+    },
+    {
+      "typeId": "small_lmv",
+      "label": "Light Motor Vehicle / Car / SUV",
+      "rate": 40,
+      "status": "Active"
+    },
+    {
+      "typeId": "heavy_bus",
+      "label": "Mini Bus / Tourist Coach",
+      "rate": 100,
+      "status": "Active"
+    }
+  ],
+  "animalAdoptionMasters": {
+    "minCustomAmount": 10,
+    "animals": [
+      {
+        "id": "red-panda",
+        "name": "Red Panda (Ailurus fulgens)",
+        "badge": "State Animal of Sikkim",
+        "status": "Active",
+        "durations": [
+          {
+            "durationId": "weekly",
+            "label": "Weekly Support (7 Days)",
+            "amount": 1500,
+            "benefits": "E-Certificate, Name in Weekly Supporter Register, 1 Free Entry Pass"
+          },
+          {
+            "durationId": "monthly",
+            "label": "Monthly Adoption (30 Days)",
+            "amount": 5000,
+            "benefits": "Framed Citation, Digital Badge, Enclosure Board Mention, 2 Entry Passes"
+          },
+          {
+            "durationId": "quarterly",
+            "label": "Quarterly Foster (90 Days)",
+            "amount": 14000,
+            "benefits": "Personalized Enclosure Signboard, Vet Health Report, 5 Entry Passes"
+          },
+          {
+            "durationId": "half_yearly",
+            "label": "Half-Yearly Guardian (180 Days)",
+            "amount": 25000,
+            "benefits": "Silver Guardian Plaque on Moat, Bi-monthly Vet Updates, 10 Entry Passes"
+          },
+          {
+            "durationId": "annually",
+            "label": "Annual Patron (365 Days)",
+            "amount": 45000,
+            "benefits": "Gold Patron Citation, Permanent Honours Board, VIP Guided Tour, 80G Receipt"
+          }
+        ]
+      },
+      {
+        "id": "snow-leopard",
+        "name": "Snow Leopard (Panthera uncia)",
+        "badge": "Ghost of the Mountains",
+        "status": "Active",
+        "durations": [
+          {
+            "durationId": "weekly",
+            "label": "Weekly Support (7 Days)",
+            "amount": 2500,
+            "benefits": "E-Certificate, Name in High-Altitude Predator Register, 1 Free Pass"
+          },
+          {
+            "durationId": "monthly",
+            "label": "Monthly Adoption (30 Days)",
+            "amount": 8000,
+            "benefits": "Framed Snow Leopard Citation, Digital Badge, Enclosure Mention, 2 Free Passes"
+          },
+          {
+            "durationId": "quarterly",
+            "label": "Quarterly Foster (90 Days)",
+            "amount": 22000,
+            "benefits": "High-Moat Personal Signboard, Quarterly Vet Video Update, 5 Free Passes"
+          },
+          {
+            "durationId": "half_yearly",
+            "label": "Half-Yearly Guardian (180 Days)",
+            "amount": 40000,
+            "benefits": "Silver Guardian Plaque, Bi-monthly Vet Updates, 10 Entry Passes"
+          },
+          {
+            "durationId": "annually",
+            "label": "Annual Patron (365 Days)",
+            "amount": 75000,
+            "benefits": "Gold Carnivore Citation, VIP Guided Sanctuary Tour, Permanent Honours Board"
+          }
+        ]
+      },
+      {
+        "id": "black-bear",
+        "name": "Himalayan Black Bear (Ursus thibetanus)",
+        "badge": "High-Altitude Marvel",
+        "status": "Active",
+        "durations": [
+          {
+            "durationId": "weekly",
+            "label": "Weekly Support (7 Days)",
+            "amount": 2000,
+            "benefits": "E-Certificate, Name in Bear Sanctuary Register, 1 Free Entry Pass"
+          },
+          {
+            "durationId": "monthly",
+            "label": "Monthly Adoption (30 Days)",
+            "amount": 6500,
+            "benefits": "Framed Citation, Digital Badge, Enclosure Display Mention, 2 Free Passes"
+          },
+          {
+            "durationId": "quarterly",
+            "label": "Quarterly Foster (90 Days)",
+            "amount": 18000,
+            "benefits": "Personalized Enclosure Signboard, Vet Health Report, 5 Free Passes"
+          },
+          {
+            "durationId": "annually",
+            "label": "Annual Patron (365 Days)",
+            "amount": 60000,
+            "benefits": "Gold Bear Patron Citation, Permanent Honours Board, 80G Tax Exemption"
+          }
+        ]
+      },
+      {
+        "id": "tibetan-wolf",
+        "name": "Tibetan Wolf (Canis lupus chanco)",
+        "badge": "Endangered Predator",
+        "status": "Active",
+        "durations": [
+          {
+            "durationId": "weekly",
+            "label": "Weekly Support (7 Days)",
+            "amount": 1800,
+            "benefits": "E-Certificate, Name in Wolf Conservation Register, 1 Free Entry Pass"
+          },
+          {
+            "durationId": "monthly",
+            "label": "Monthly Adoption (30 Days)",
+            "amount": 5500,
+            "benefits": "Framed Citation, Digital Badge, Enclosure Display Mention, 2 Free Passes"
+          },
+          {
+            "durationId": "quarterly",
+            "label": "Quarterly Foster (90 Days)",
+            "amount": 15000,
+            "benefits": "Wolf Habitat Personal Signboard, Vet Health Report, 5 Free Passes"
+          },
+          {
+            "durationId": "annually",
+            "label": "Annual Patron (365 Days)",
+            "amount": 50000,
+            "benefits": "Gold Patron Citation, Permanent Honours Board, VIP Guided Tour"
+          }
+        ]
+      },
+      {
+        "id": "blue-sheep",
+        "name": "Bharal / Blue Sheep (Pseudois nayaur)",
+        "badge": "Cliff Dweller",
+        "status": "Active",
+        "durations": [
+          {
+            "durationId": "weekly",
+            "label": "Weekly Support (7 Days)",
+            "amount": 1000,
+            "benefits": "E-Certificate, Name in Herbivore Register, 1 Free Entry Pass"
+          },
+          {
+            "durationId": "monthly",
+            "label": "Monthly Adoption (30 Days)",
+            "amount": 3500,
+            "benefits": "Framed Citation, Enclosure Display Board Mention, 2 Entry Passes"
+          },
+          {
+            "durationId": "quarterly",
+            "label": "Quarterly Foster (90 Days)",
+            "amount": 9500,
+            "benefits": "Personalized Enclosure Signboard, Vet Report, 4 Entry Passes"
+          },
+          {
+            "durationId": "annually",
+            "label": "Annual Patron (365 Days)",
+            "amount": 30000,
+            "benefits": "Gold Patron Citation, Permanent Honours Board, 80G Certificate"
+          }
+        ]
+      },
+      {
+        "id": "blood-pheasant",
+        "name": "Blood Pheasant (Ithaginis cruentus)",
+        "badge": "State Bird of Sikkim",
+        "status": "Active",
+        "durations": [
+          {
+            "durationId": "weekly",
+            "label": "Weekly Support (7 Days)",
+            "amount": 800,
+            "benefits": "E-Certificate, Name in State Bird Supporter Register, 1 Free Entry Pass"
+          },
+          {
+            "durationId": "monthly",
+            "label": "Monthly Adoption (30 Days)",
+            "amount": 2500,
+            "benefits": "Framed Citation, Aviary Display Board Mention, 2 Free Passes"
+          },
+          {
+            "durationId": "quarterly",
+            "label": "Quarterly Foster (90 Days)",
+            "amount": 7000,
+            "benefits": "Personalized Aviary Signboard, Vet Report, 4 Free Passes"
+          },
+          {
+            "durationId": "annually",
+            "label": "Annual Patron (365 Days)",
+            "amount": 22000,
+            "benefits": "Gold State Bird Citation, Permanent Honours Board, 80G Tax Exemption"
+          }
+        ]
+      }
+    ]
+  },
+  "specialRequestMasters": [
+    {
+      "id": "name_baby",
+      "label": "Target Baby Animal (Ceremonial Naming)",
+      "status": "Active",
+      "targets": [
+        {
+          "targetId": "tgt_snow_cub",
+          "name": "Snow Leopard Cub (Born Oct 2026)",
+          "minDonation": 10000
+        },
+        {
+          "targetId": "tgt_panda_baby",
+          "name": "Red Panda Baby (Born Nov 2026)",
+          "minDonation": 12000
+        }
+      ]
+    },
+    {
+      "id": "foster_safari",
+      "label": "Custom Foster & Eco-Club Safari",
+      "status": "Active",
+      "targets": [
+        {
+          "targetId": "tgt_safari_eco",
+          "name": "Guided Eco-Club Educational Tour (Up to 50 Students)",
+          "minDonation": 7500
+        },
+        {
+          "targetId": "tgt_safari_research",
+          "name": "Specialised Botanical & Fauna Research Excursion",
+          "minDonation": 12500
+        }
+      ]
+    },
+    {
+      "id": "csr_enrichment",
+      "label": "Corporate CSR Enclosure Enrichment",
+      "status": "Active",
+      "targets": [
+        {
+          "targetId": "tgt_enrich_panda",
+          "name": "Winter Thermal Lamp & Climbing Log (Red Panda Habitat No. 2)",
+          "minDonation": 25000
+        },
+        {
+          "targetId": "tgt_enrich_bear",
+          "name": "Water Pool Moat & Wooden Perches (Black Bear Enclosure)",
+          "minDonation": 35000
+        }
+      ]
+    },
+    {
+      "id": "memorial_bench",
+      "label": "Memorial Tree / Enclosure Bench",
+      "status": "Active",
+      "targets": [
+        {
+          "targetId": "tgt_bench_viewpoint",
+          "name": "Eco Memorial Teak Wood Bench (Bulbuley Viewpoint)",
+          "minDonation": 15000
+        },
+        {
+          "targetId": "tgt_tree_plantation",
+          "name": "Indigenous Conifer Tree Plantation Cluster (5 Saplings)",
+          "minDonation": 18000
+        }
+      ]
+    }
+  ]
+}

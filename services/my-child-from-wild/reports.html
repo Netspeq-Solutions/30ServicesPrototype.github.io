@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &bull; My Child from Wild &bull; Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Shared Framework CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+
+  <style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    body {
+      background-color: #f4f7f6;
+      font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1e293b;
+    }
+    .gov-scenario-bar {
+      background: #092c25;
+      color: #e2e8f0;
+      font-size: 0.8125rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .gov-nav-active {
+      background-color: var(--gov-primary-light, #e6f4ea) !important;
+      color: var(--gov-primary, #114b3f) !important;
+      font-weight: 700 !important;
+      border-left: 4px solid var(--gov-primary, #114b3f) !important;
+    }
+    .report-selector-pill {
+      border: 1px solid #d5e3de;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .report-selector-pill:hover {
+      border-color: #114b3f;
+      background: #f0f7f4;
+      color: #114b3f;
+    }
+    .report-selector-pill.active {
+      background: #114b3f;
+      border-color: #114b3f;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(17, 75, 63, 0.22);
+    }
+    .report-kpi-card {
+      background: #ffffff;
+      border: 1px solid #dfe8e5;
+      border-top: 3px solid #114b3f;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      height: 100%;
+    }
+    .report-kpi-number {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .filter-card, .table-container {
+      background: #ffffff;
+      border: 1px solid #dfe8e5;
+      border-radius: 8px;
+    }
+    .btn-forest {
+      background-color: #114b3f;
+      border-color: #114b3f;
+      color: #ffffff;
+    }
+    .btn-forest:hover {
+      background-color: #0d3a30;
+      border-color: #0d3a30;
+      color: #ffffff;
+    }
+
+    @media screen {
+      .print-only { display: none !important; }
+    }
+
+    /* Official A4 Landscape Print Styling */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 8.5pt !important;
+        overflow: visible !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .portal-layout-container {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .table-container, .card {
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .table-responsive {
+        overflow: visible !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      table th, table td {
+        padding: 4px 6px !important;
+        border: 1px solid #94a3b8 !important;
+        font-size: 8pt !important;
+      }
+      .report-kpi-card {
+        border: 1px solid #94a3b8 !important;
+        padding: 0.45rem 0.6rem !important;
+      }
+      .report-kpi-number {
+        font-size: 1.15rem !important;
+      }
+      .badge {
+        border: 1px solid #94a3b8 !important;
+        color: #000000 !important;
+        background: #f8fafc !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- Skip Navigation -->
+  <a class="gov-skip-link no-print" href="#main-content">Skip to Main Content</a>
+
+  <!-- Top Tricolor Stripe -->
+  <div class="gov-flag-stripe no-print" aria-hidden="true"></div>
+
+  <!-- Official Print-Only Letterhead -->
+  <div class="print-only container-fluid mb-3 pb-2 border-bottom border-2 border-dark">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Government of Sikkim" style="height: 54px; width: auto;">
+        <div>
+          <div class="fw-bold text-uppercase" style="font-size: 10pt; letter-spacing: 0.6px;">Government of Sikkim</div>
+          <div class="fw-bold" style="font-size: 11pt;">Forest and Environment Department &bull; Himalayan Zoological Park</div>
+          <div class="small text-muted">My Child from Wild &bull; <strong class="text-dark" id="printReportTitle">Reports</strong></div>
+        </div>
+      </div>
+      <div class="text-end small">
+        <div>Generated On: <strong id="printGenDate">—</strong></div>
+        <div>Active Role: <strong id="printRoleLabel">—</strong></div>
+        <div>Office: <strong id="printOfficeLabel">Himalayan Zoological Park, Gangtok</strong></div>
+      </div>
+    </div>
+    <div class="mt-2 p-2 bg-light border small">
+      <strong>Selected Filters:</strong> <span id="printFilterSummary">All records in scope</span>
+      &nbsp;&bull;&nbsp;
+      <strong>Total Matching Records:</strong> <span id="printRecordCount">0</span>
+    </div>
+  </div>
+
+  <!-- Reviewer Scenario Control Bar (Role-Matched, No-Print) -->
+  <aside class="gov-scenario-bar no-print" aria-label="Reviewer Scenario Controller">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark fw-bold px-2 py-0">PROTOTYPE DEMO</span>
+          <span class="small text-white-50 d-none d-md-inline">Role:</span>
+          <span class="badge bg-warning text-dark fw-semibold" id="scenarioRoleBadge">Zoo Admin (Dr. T. Norbu &bull; Curator &amp; Admin Officer)</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="role-select.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-arrow-left-right me-1"></i>Switch Persona / Role
+          </a>
+          <a href="index.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-house me-1"></i>Service Landing Page
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Department Masthead Header (Role-Matched, No-Print) -->
+  <header class="gov-header-wrapper no-print" role="banner">
+    <div class="container-fluid px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Sikkim" class="gov-emblem" style="height: 52px;">
+          <div>
+            <div class="gov-department-sub small text-muted" id="mastheadSub">Himalayan Zoological Park, Bulbuley, Gangtok</div>
+            <div class="gov-department-title fs-5 fw-bold text-dark mb-0" id="mastheadTitle">Zoo Administration &amp; Operations Desk</div>
+            <div class="small text-muted">Forest and Environment Department &bull; Government of Sikkim</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3" id="mastheadProfileBlock">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark small" id="profileOfficerName">Dr. T. Norbu</div>
+            <div class="text-muted" style="font-size: 0.75rem;" id="profileOfficerSub">Curator &amp; Zoo Admin Officer &bull; ID: ZA-HZP-2026</div>
+          </div>
+          <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;" id="profileAvatar">
+            TN
+          </div>
+          <a href="role-select.html" class="btn btn-outline-secondary btn-sm" title="Log out">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Unauthorised Role Access Gate (Shown ONLY for Citizen / Operator / Super Admin) -->
+  <main class="container py-5 d-none flex-grow-1" id="unauthorisedAccessGate">
+    <div class="card border-0 shadow-sm mx-auto text-center p-4" style="max-width: 580px; border-top: 4px solid #c5221f !important;">
+      <div class="mb-3">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger" style="width: 60px; height: 60px;">
+          <i class="bi bi-shield-lock-fill fs-2"></i>
+        </span>
+      </div>
+      <h2 class="h5 fw-bold text-dark mb-2">Reports Access Restricted</h2>
+      <p class="small text-secondary mb-4" id="unauthorisedMessage">
+        Department operational and financial reports are available only to authorised Zoo Admin and Department Admin roles.
+      </p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <a href="role-select.html" class="btn btn-sm btn-forest px-3">
+          <i class="bi bi-person-badge me-1"></i>Return to Role Selection
+        </a>
+        <a href="dashboard.html" class="btn btn-sm btn-outline-secondary px-3">Citizen Dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Main Authorised Portal Layout (Matches Existing Role Dashboards) -->
+  <div class="container-fluid px-lg-4 py-4 flex-grow-1 portal-layout-container" id="authorizedDashboardLayout">
+    <div class="row g-4">
+
+      <!-- Left Role-Based Sidebar Navigation (No-Print) -->
+      <aside class="col-lg-3 col-xl-2 no-print" id="roleSidebarCol" aria-label="Dashboard Navigation">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden sticky-top" style="top: 20px;">
+          <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2" id="sidebarCardHeading">
+              <i class="bi bi-shield-lock-fill text-warning"></i>
+              <span class="fw-bold small text-dark text-uppercase">Admin Operations</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 d-lg-none" data-bs-toggle="collapse" data-bs-target="#roleSidebarCollapse" aria-expanded="false" aria-controls="roleSidebarCollapse" aria-label="Toggle Navigation Menu">
+              <i class="bi bi-list"></i>
+            </button>
+          </div>
+          <div class="collapse d-lg-block" id="roleSidebarCollapse">
+            <div class="list-group list-group-flush small" id="roleSidebarNav">
+              <!-- Populated dynamically based on active role (Zoo Admin or Department Admin) -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Reports Content Area -->
+      <main class="col-lg-9 col-xl-10" id="main-content">
+
+        <!-- Reports Page Heading & Actions Bar (No-Print) -->
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3 pb-3 border-bottom no-print">
+          <div>
+            <h1 class="h4 fw-bold text-dark mb-1">
+              <i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>Reports
+            </h1>
+            <p class="small text-muted mb-0">
+              Reports and summaries for Himalayan Zoological Park operations.
+              <span class="ms-2">Generated: <strong class="text-dark" id="topGenDate">—</strong></span>
+            </p>
+          </div>
+          <div class="d-flex align-items-center gap-2 flex-wrap" id="headerReportActions">
+            <button type="button" class="btn btn-sm btn-forest px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1" onclick="downloadCurrentReportCsv()" id="btnDownloadCsv">
+              <i class="bi bi-download"></i>
+              <span>Download CSV</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-dark px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1" onclick="printCurrentReport()" id="btnPrintReport">
+              <i class="bi bi-printer"></i>
+              <span>Print Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Role & Office Context Strip (No-Print) -->
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 no-print">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="badge px-2.5 py-1.5 fw-bold" id="badgeActiveRole">Zoo Admin</span>
+            <span class="badge bg-white text-dark border px-2.5 py-1.5" id="badgeOfficeInfo">
+              <i class="bi bi-building me-1 text-success"></i>Himalayan Zoological Park, Bulbuley, Gangtok
+            </span>
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5">
+              <i class="bi bi-arrow-repeat me-1"></i>Synced with Live Portal Records
+            </span>
+          </div>
+          <div class="small text-muted">
+            Officer: <strong class="text-dark" id="txtActiveOfficer">—</strong> (<span id="txtActiveDesignation">—</span>)
+          </div>
+        </div>
+
+      <!-- Report Selection Control (No-Print) -->
+      <section class="card border-0 shadow-xs mb-3 no-print" aria-label="Report Selection">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+            <div class="small fw-bold text-dark text-uppercase" style="letter-spacing: 0.4px;">
+              <i class="bi bi-collection me-1 text-success"></i>Select Report Category
+            </div>
+            <!-- Compact Select Dropdown for Mobile / Quick Jump -->
+            <select id="mobileReportSelect" class="form-select form-select-sm d-lg-none" style="max-width: 300px;" aria-label="Select Report" onchange="selectReport(this.value)">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div class="d-none d-lg-flex flex-wrap gap-2" id="desktopReportPills" role="tablist" aria-label="Available Reports">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Report Title & Description Bar (No-Print) -->
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 no-print">
+        <div>
+          <h2 class="h5 fw-bold text-dark mb-0" id="activeReportTitle">Ticket Booking &amp; Visitor Report</h2>
+          <div class="small text-muted" id="activeReportDesc">Ticket booking records, visitor headcounts, nationality, channel, parking, and gate verification status.</div>
+        </div>
+        <span class="badge bg-white text-dark border px-3 py-1.5 small fw-semibold" id="matchingCountBadge">
+          Matching Records: 0
+        </span>
+      </div>
+
+      <!-- Report-Specific Compact Filter Card (No-Print, Collapsible on Mobile) -->
+      <section class="card filter-card shadow-xs mb-4 no-print" aria-label="Report Filters">
+        <div class="card-header bg-white py-2 px-3 d-flex justify-content-between align-items-center border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-funnel-fill text-success"></i>
+            <span class="fw-bold small text-dark">Report Filters</span>
+            <span class="small text-muted d-none d-sm-inline" id="filterDateTypeBadge"></span>
+          </div>
+          <button type="button" class="btn btn-sm btn-link text-success text-decoration-none p-0 d-md-none fw-semibold" data-bs-toggle="collapse" data-bs-target="#filterCollapseBody" aria-expanded="true">
+            <i class="bi bi-sliders me-1"></i>Toggle Filters
+          </button>
+        </div>
+
+        <div class="collapse show" id="filterCollapseBody">
+          <div class="card-body p-3">
+            <div id="filterValidationAlert" class="alert alert-danger py-2 px-3 small mb-3 d-none" role="alert"></div>
+
+            <form id="dynamicFilterForm" onsubmit="event.preventDefault(); applyCurrentFilters();">
+              <div class="row g-2.5" id="dynamicFilterFields">
+                <!-- Report-specific filter controls injected dynamically -->
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3 pt-2 border-top">
+                <div class="small text-muted" id="appliedFilterSummary">
+                  <i class="bi bi-info-circle me-1"></i><strong>Applied Filters:</strong> None (Showing all records in scope)
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <button type="submit" class="btn btn-sm btn-forest px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-funnel"></i>
+                    <span>Apply Filters</span>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1" onclick="clearCurrentFilters()">
+                    <i class="bi bi-x-circle"></i>
+                    <span>Clear Filters</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic Summary KPI Cards -->
+      <section class="mb-4" aria-label="Report Summary Metrics">
+        <div class="row g-3" id="reportKpiGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Optional Secondary Breakdown Panel (Report 6 Category Summary / Report 7 Month-wise Summary) -->
+      <section class="mb-4 d-none" id="secondarySummaryContainer" aria-label="Breakdown Summary">
+        <!-- Populated dynamically when relevant -->
+      </section>
+
+      <!-- Main Report Records Table -->
+      <section class="table-container shadow-xs mb-4" aria-label="Report Records Table">
+        <div class="card-header bg-white py-2.5 px-3 d-flex justify-content-between align-items-center border-bottom flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-table text-success"></i>
+            <h3 class="h6 fw-bold text-dark mb-0" id="tableSectionHeading">Report Records</h3>
+            <span class="badge bg-light text-dark border small" id="tableCountPill">0 Records</span>
+          </div>
+          <div class="small text-muted no-print" id="paginationMetaTop"></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle small mb-0" id="mainReportTable">
+            <thead class="table-light" id="reportTableHead"></thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="reportEmptyState" class="p-5 text-center text-muted small d-none">
+          <i class="bi bi-inbox fs-1 text-secondary d-block mb-2"></i>
+          <h4 class="h6 fw-bold text-dark mb-1">No Records Found</h4>
+          <p class="mb-3">No application or transaction records match the selected filters.</p>
+          <button type="button" class="btn btn-sm btn-outline-secondary no-print" onclick="clearCurrentFilters()">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Clear Filters
+          </button>
+        </div>
+
+        <!-- Table Footer & Pagination -->
+        <div class="card-footer bg-white py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2 small border-top" id="reportTableFooter">
+          <div class="text-muted">
+            Total matching records: <strong class="text-dark" id="footerTotalCount">0</strong>
+            &bull; Generated: <span id="footerGenDate">—</span>
+          </div>
+          <nav aria-label="Report table pagination" class="no-print" id="reportPaginationNav">
+            <!-- Populated when pages > 1 -->
+          </nav>
+        </div>
+      </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Read-Only Record Details Modal (No Edit / Delete / Approval / Moderation Actions) -->
+  <div class="modal fade no-print" id="modalReportRecordDetail" tabindex="-1" aria-labelledby="rrdTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header py-3 text-white" style="background-color: #114b3f;">
+          <h5 class="modal-title h6 fw-bold mb-0" id="rrdTitle">
+            <i class="bi bi-file-earmark-text me-2 text-warning"></i>Record Details (Read-Only)
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm align-middle small mb-0">
+              <tbody id="rrdTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer py-2 bg-light d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div id="rrdFooterExtra">
+            <span class="small text-muted"><i class="bi bi-shield-lock me-1"></i>Read-only reporting inspection view.</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory GIGW Footer (No-Print) -->
+  <footer class="gov-footer-wrapper no-print mt-auto py-3 bg-dark text-white-50" role="contentinfo">
+    <div class="container-fluid px-lg-4 d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+      <div>&copy; 2026 Forest and Environment Department, Government of Sikkim &bull; My Child from Wild</div>
+      <div>Himalayan Zoological Park, Bulbuley, Gangtok &bull; Stage 06 Reports</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/accessibility.js"></script>
+  <script src="wildlife-data.js"></script>
+  <script src="certificate-service.js"></script>
+  <script src="reports-engine.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PAGE_SIZE = 10;
+      let activeRoleId = 'zoo-admin';
+      let activeRoleMeta = null;
+      let activeReportId = 'ticket_booking';
+      let currentFilters = {};
+      let currentResult = null;
+      let currentPage = 1;
+      let isPrintingAll = false;
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatINR(n) {
+        return '₹' + (Number(n) || 0).toLocaleString('en-IN');
+      }
+
+      function renderRoleChromeAndSidebar(roleId) {
+        const scenarioBadge = document.getElementById('scenarioRoleBadge');
+        const mastheadSub = document.getElementById('mastheadSub');
+        const mastheadTitle = document.getElementById('mastheadTitle');
+        const profileName = document.getElementById('profileOfficerName');
+        const profileSub = document.getElementById('profileOfficerSub');
+        const profileAvatar = document.getElementById('profileAvatar');
+        const sidebarHeading = document.getElementById('sidebarCardHeading');
+        const sidebarNav = document.getElementById('roleSidebarNav');
+
+        if (roleId === 'dept-admin') {
+          document.title = 'Reports • Department Admin • My Child from Wild • Government of Sikkim';
+          scenarioBadge.className = 'badge bg-purple text-white fw-semibold';
+          scenarioBadge.setAttribute('style', 'background-color: #6d28d9;');
+          scenarioBadge.textContent = 'Department Admin (Karma Loday Bhutia • CCF Wildlife & HoD)';
+
+          mastheadSub.textContent = 'Office of the Chief Conservator of Forests (Wildlife)';
+          mastheadTitle.textContent = 'Department Executive Monitoring Desk';
+          profileName.textContent = 'Karma Loday Bhutia';
+          profileSub.textContent = 'CCF (Wildlife) & Head of Department';
+          profileAvatar.className = 'rounded-circle text-white d-flex align-items-center justify-content-center fw-bold';
+          profileAvatar.setAttribute('style', 'width: 40px; height: 40px; background-color: #6d28d9;');
+          profileAvatar.textContent = 'KL';
+
+          sidebarHeading.innerHTML = `
+            <i class="bi bi-bar-chart-steps text-purple" style="color: #6d28d9;"></i>
+            <span class="fw-bold small text-dark text-uppercase">Executive Desk</span>
+          `;
+
+          sidebarNav.innerHTML = `
+            <a href="dashboard-dept-admin.html?tab=tab-dept-overview" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-speedometer2 me-2"></i>Executive Summary
+            </a>
+            <a href="dashboard-dept-admin.html?tab=tab-dept-footfall" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-people me-2 text-primary"></i>Visitor Footfall
+            </a>
+            <a href="dashboard-dept-admin.html?tab=tab-dept-revenue" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-cash-stack me-2 text-success"></i>Revenue &amp; Donations
+            </a>
+            <a href="dashboard-dept-admin.html?tab=tab-dept-queues" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-diagram-3 me-2 text-info"></i>Application Workflow Queues
+            </a>
+            <a href="reports.html?role=dept-admin" class="list-group-item list-group-item-action gov-nav-active py-2" aria-current="page">
+              <i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>Reports
+            </a>
+            <a href="dashboard-dept-admin.html?tab=tab-dept-audit" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-journal-check me-2 text-warning"></i>Audit &amp; Compliance
+            </a>
+            <a href="role-select.html" class="list-group-item list-group-item-action py-2 text-danger">
+              <i class="bi bi-power me-2"></i>Switch Role / Logout
+            </a>
+          `;
+        } else {
+          document.title = 'Reports • Zoo Admin • My Child from Wild • Government of Sikkim';
+          scenarioBadge.className = 'badge bg-warning text-dark fw-semibold';
+          scenarioBadge.removeAttribute('style');
+          scenarioBadge.textContent = 'Zoo Admin (Dr. T. Norbu • Curator & Admin Officer)';
+
+          mastheadSub.textContent = 'Himalayan Zoological Park, Bulbuley, Gangtok';
+          mastheadTitle.textContent = 'Zoo Administration & Operations Desk';
+          profileName.textContent = 'Dr. T. Norbu';
+          profileSub.textContent = 'Curator & Zoo Admin Officer • ID: ZA-HZP-2026';
+          profileAvatar.className = 'rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold';
+          profileAvatar.setAttribute('style', 'width: 40px; height: 40px;');
+          profileAvatar.textContent = 'TN';
+
+          // Compute live pending donor messages count matching dashboard-zoo-admin.html
+          let pendingMessages = 0;
+          if (window.WildlifeData) {
+            (WildlifeData.getAdoptions() || []).forEach(a => {
+              if (WildlifeData.isEligibleForCertificate('adoption', a) && a.messageStatus === 'Pending Approval') {
+                pendingMessages++;
+              }
+            });
+          }
+
+          sidebarHeading.innerHTML = `
+            <i class="bi bi-shield-lock-fill text-warning"></i>
+            <span class="fw-bold small text-dark text-uppercase">Admin Operations</span>
+          `;
+
+          sidebarNav.innerHTML = `
+            <a href="dashboard-zoo-admin.html?tab=tab-overview" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-speedometer2 me-2"></i>Executive Overview
+            </a>
+            <a href="dashboard-zoo-admin.html?tab=tab-moderation" class="list-group-item list-group-item-action py-2 d-flex align-items-center">
+              <span><i class="bi bi-chat-heart me-2 text-danger"></i>Donor Message Approval</span>
+              <span class="badge bg-warning text-dark rounded-pill ms-auto" id="pendingMsgBadge">${pendingMessages}</span>
+            </a>
+            <a href="dashboard-zoo-admin.html?tab=tab-adoptions" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-heart me-2 text-success"></i>Adoptions &amp; Donations
+            </a>
+            <a href="dashboard-zoo-admin.html?tab=tab-special-requests" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-stars me-2 text-warning"></i>Special Request
+            </a>
+            <a href="dashboard-zoo-admin.html?tab=tab-assisted-actions" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-person-plus me-2 text-primary"></i>Assisted Office Actions
+            </a>
+            <a href="dashboard-zoo-admin.html?tab=tab-expenses" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-receipt-cutoff me-2 text-info text-dark"></i>Daily Expense Entry
+            </a>
+            <a href="dashboard-zoo-admin.html?tab=tab-tickets" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-ticket-perforated me-2"></i>Ticket Operations
+            </a>
+            <a href="reports.html?role=zoo-admin" class="list-group-item list-group-item-action gov-nav-active py-2" aria-current="page">
+              <i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>Reports
+            </a>
+            <a href="dashboard-zoo-admin.html?tab=tab-special-config" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-gear-wide-connected me-2 text-primary"></i>Special Request Masters
+            </a>
+            <a href="role-select.html" class="list-group-item list-group-item-action py-2 text-danger">
+              <i class="bi bi-power me-2"></i>Switch Role / Logout
+            </a>
+          `;
+        }
+      }
+
+      function initRoleAndAccess() {
+        const params = new URLSearchParams(window.location.search);
+        const queryRole = (params.get('role') || '').toLowerCase();
+        const storedRole = window.WildlifeData ? WildlifeData.getActiveRole() : '';
+        const resolvedRole = queryRole || storedRole || 'zoo-admin';
+
+        activeRoleId = resolvedRole;
+        activeRoleMeta = WildlifeReportsEngine.getRoleMeta(resolvedRole);
+
+        const nowLabel = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const nowFull = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+        document.getElementById('topGenDate').textContent = nowLabel;
+        document.getElementById('footerGenDate').textContent = nowLabel;
+        document.getElementById('printGenDate').textContent = nowFull;
+
+        if (!activeRoleMeta) {
+          // Block Citizen, Operator, Super Admin from operational/financial reporting
+          document.getElementById('authorizedDashboardLayout').classList.add('d-none');
+          const profileBlock = document.getElementById('mastheadProfileBlock');
+          if (profileBlock) profileBlock.classList.add('d-none');
+          const scenarioBadge = document.getElementById('scenarioRoleBadge');
+          if (scenarioBadge) {
+            scenarioBadge.className = 'badge bg-danger text-white fw-semibold';
+            scenarioBadge.textContent = `Restricted Role (${resolvedRole})`;
+          }
+          document.getElementById('unauthorisedAccessGate').classList.remove('d-none');
+          document.getElementById('unauthorisedMessage').textContent =
+            `The active role ("${resolvedRole}") does not have access to operational or departmental Reports. Reports are available exclusively to Zoo Admin and Department Admin (Read-Only).`;
+          return false;
+        }
+
+        // Persist active role so navigating back and forth keeps role consistent
+        if (window.WildlifeData && WildlifeData.setActiveRole) {
+          WildlifeData.setActiveRole(activeRoleId);
+        }
+
+        // Render exact role-matched scenario bar, header, profile block, and left sidebar
+        renderRoleChromeAndSidebar(activeRoleId);
+
+        // Update Role Context UI
+        const roleBadge = document.getElementById('badgeActiveRole');
+        roleBadge.className = `badge px-2.5 py-1.5 fw-bold ${activeRoleMeta.badgeClass}`;
+        if (activeRoleMeta.badgeStyle) roleBadge.setAttribute('style', activeRoleMeta.badgeStyle);
+        roleBadge.textContent = activeRoleMeta.label;
+
+        document.getElementById('badgeOfficeInfo').innerHTML = `<i class="bi bi-building me-1 text-success"></i>${escapeHtml(activeRoleMeta.office)}`;
+        document.getElementById('txtActiveOfficer').textContent = activeRoleMeta.officerName;
+        document.getElementById('txtActiveDesignation').textContent = activeRoleMeta.designation;
+        document.getElementById('printRoleLabel').textContent = `${activeRoleMeta.label} — ${activeRoleMeta.officerName}`;
+        document.getElementById('printOfficeLabel').textContent = activeRoleMeta.office;
+
+        // Optional deep link ?report=...
+        const queryRep = params.get('report');
+        if (queryRep && WildlifeReportsEngine.getReportDefinitions().some(r => r.id === queryRep)) {
+          activeReportId = queryRep;
+        }
+
+        return true;
+      }
+
+      function renderReportSelector() {
+        const defs = WildlifeReportsEngine.getReportDefinitions();
+        const pillsEl = document.getElementById('desktopReportPills');
+        const selEl = document.getElementById('mobileReportSelect');
+
+        pillsEl.innerHTML = defs.map(d => `
+          <button type="button" class="report-selector-pill ${d.id === activeReportId ? 'active' : ''}"
+            data-report-id="${d.id}" onclick="selectReport('${d.id}')" role="tab" aria-selected="${d.id === activeReportId}">
+            <i class="bi ${d.icon}"></i>
+            <span>${escapeHtml(d.shortTitle)}</span>
+          </button>
+        `).join('');
+
+        selEl.innerHTML = defs.map(d => `
+          <option value="${d.id}" ${d.id === activeReportId ? 'selected' : ''}>${escapeHtml(d.shortTitle)}</option>
+        `).join('');
+      }
+
+      function buildSelectHtml(id, label, options, selectedVal) {
+        const opts = options.map(o => {
+          const val = typeof o === 'object' ? o.value : o;
+          const lbl = typeof o === 'object' ? o.label : o;
+          return `<option value="${escapeHtml(val)}" ${String(selectedVal || 'all') === String(val) ? 'selected' : ''}>${escapeHtml(lbl)}</option>`;
+        }).join('');
+        return `
+          <div class="col-12 col-sm-6 col-md-4 col-xl-2">
+            <label for="${id}" class="form-label small fw-bold text-muted mb-1">${label}</label>
+            <select class="form-select form-select-sm" id="${id}">${opts}</select>
+          </div>
+        `;
+      }
+
+      function buildDateHtml(id, label, value) {
+        return `
+          <div class="col-12 col-sm-6 col-md-4 col-xl-2">
+            <label for="${id}" class="form-label small fw-bold text-muted mb-1">${label}</label>
+            <input type="date" class="form-control form-control-sm" id="${id}" value="${escapeHtml(value || '')}">
+          </div>
+        `;
+      }
+
+      function renderReportSpecificFilters() {
+        const opts = WildlifeReportsEngine.getDynamicFilterOptions();
+        const def = WildlifeReportsEngine.getReportDefinition(activeReportId);
+        const container = document.getElementById('dynamicFilterFields');
+        const dateBadge = document.getElementById('filterDateTypeBadge');
+        if (dateBadge) dateBadge.textContent = `(Date range filters by ${def.dateLabel})`;
+
+        let html = '';
+        html += buildDateHtml('f_fromDate', `From Date (${def.dateLabel})`, currentFilters.fromDate);
+        html += buildDateHtml('f_toDate', `To Date (${def.dateLabel})`, currentFilters.toDate);
+
+        if (activeReportId === 'ticket_booking') {
+          html += buildDateHtml('f_visitDate', 'Visit Date', currentFilters.visitDate);
+          html += buildSelectHtml('f_nationality', 'Visitor Nationality', [
+            { value: 'all', label: 'All Nationalities' },
+            { value: 'Indian', label: 'Indian' },
+            { value: 'Foreign', label: 'Foreign' }
+          ], currentFilters.nationality);
+          html += buildSelectHtml('f_channelType', 'Visitor Type / Channel', [
+            { value: 'all', label: 'All Channels' },
+            { value: 'Individual / Family Visit', label: 'Individual / Family Visit' },
+            { value: 'Authorized Travel Agency Group', label: 'Authorized Travel Agency Group' }
+          ], currentFilters.channelType);
+          html += buildSelectHtml('f_bookingSource', 'Booking Source', [
+            { value: 'all', label: 'All Sources' },
+            { value: 'Citizen', label: 'Citizen (Online Portal)' },
+            { value: 'Operator', label: 'Operator (Counter)' }
+          ], currentFilters.bookingSource);
+          html += buildSelectHtml('f_paymentStatus', 'Payment Status', [
+            { value: 'all', label: 'All Payment Statuses' },
+            ...opts.ticketPaymentStatuses.map(s => ({ value: s, label: s }))
+          ], currentFilters.paymentStatus);
+          html += buildSelectHtml('f_paymentMode', 'Payment Mode', [
+            { value: 'all', label: 'All Payment Modes' },
+            ...opts.ticketPaymentModes.map(m => ({ value: m, label: m }))
+          ], currentFilters.paymentMode);
+          html += buildSelectHtml('f_ticketStatus', 'Ticket Status', [
+            { value: 'all', label: 'All Ticket Statuses' },
+            ...opts.ticketStatuses.map(s => ({ value: s, label: s }))
+          ], currentFilters.ticketStatus);
+          html += buildSelectHtml('f_parkingRequired', 'Parking Required', [
+            { value: 'all', label: 'All' },
+            { value: 'Yes', label: 'Yes' },
+            { value: 'No', label: 'No' }
+          ], currentFilters.parkingRequired);
+        } else if (activeReportId === 'ticket_collection') {
+          html += buildDateHtml('f_visitDate', 'Visit Date', currentFilters.visitDate);
+          html += buildSelectHtml('f_nationality', 'Visitor Nationality', [
+            { value: 'all', label: 'All Nationalities' },
+            { value: 'Indian', label: 'Indian' },
+            { value: 'Foreign', label: 'Foreign' }
+          ], currentFilters.nationality);
+          html += buildSelectHtml('f_channelType', 'Visitor Type / Channel', [
+            { value: 'all', label: 'All Channels' },
+            { value: 'Individual / Family Visit', label: 'Individual / Family Visit' },
+            { value: 'Authorized Travel Agency Group', label: 'Authorized Travel Agency Group' }
+          ], currentFilters.channelType);
+          html += buildSelectHtml('f_paymentMode', 'Payment Mode', [
+            { value: 'all', label: 'All Payment Modes' },
+            ...opts.ticketPaymentModes.map(m => ({ value: m, label: m }))
+          ], currentFilters.paymentMode);
+          html += buildSelectHtml('f_collectionSource', 'Collection Source', [
+            { value: 'all', label: 'All Sources' },
+            { value: 'Citizen', label: 'Citizen (Online Portal)' },
+            { value: 'Operator', label: 'Operator (Counter)' }
+          ], currentFilters.collectionSource);
+          html += buildSelectHtml('f_paymentStatus', 'Payment Status', [
+            { value: 'all', label: 'All Payment Statuses' },
+            ...opts.ticketPaymentStatuses.map(s => ({ value: s, label: s }))
+          ], currentFilters.paymentStatus);
+        } else if (activeReportId === 'animal_adoption') {
+          html += buildSelectHtml('f_animalId', 'Animal', [
+            { value: 'all', label: 'All Animals' },
+            ...opts.animals.map(a => ({ value: a.id, label: a.commonName }))
+          ], currentFilters.animalId);
+          html += buildSelectHtml('f_species', 'Species', [
+            { value: 'all', label: 'All Species' },
+            ...opts.species.map(s => ({ value: s, label: s }))
+          ], currentFilters.species);
+          html += buildSelectHtml('f_duration', 'Adoption Duration', [
+            { value: 'all', label: 'All Durations' },
+            ...opts.adoptionDurations.map(d => ({ value: d, label: d }))
+          ], currentFilters.duration);
+          html += buildSelectHtml('f_contributionType', 'Contribution Type', [
+            { value: 'all', label: 'All Donor Types' },
+            ...opts.adoptionDonorTypes.map(t => ({ value: t, label: t }))
+          ], currentFilters.contributionType);
+          html += buildSelectHtml('f_contributionSource', 'Contribution Source', [
+            { value: 'all', label: 'All Sources' },
+            { value: 'Citizen', label: 'Citizen Portal' },
+            { value: 'Zoo Admin Assisted / Office / Walk-In / CSR', label: 'Zoo Admin Assisted / Office / CSR' }
+          ], currentFilters.contributionSource);
+          html += buildSelectHtml('f_paymentStatus', 'Payment Status', [
+            { value: 'all', label: 'All Payment Statuses' },
+            ...opts.adoptionPaymentStatuses.map(s => ({ value: s, label: s }))
+          ], currentFilters.paymentStatus);
+          html += buildSelectHtml('f_certificateStatus', 'Certificate Status', [
+            { value: 'all', label: 'All' },
+            { value: 'Generated', label: 'Generated' },
+            { value: 'Not Generated', label: 'Not Generated' }
+          ], currentFilters.certificateStatus);
+          html += buildSelectHtml('f_messageStatus', 'Message Status', [
+            { value: 'all', label: 'All' },
+            { value: 'Pending Approval', label: 'Pending Approval' },
+            { value: 'Approved', label: 'Approved' },
+            { value: 'Rejected', label: 'Rejected' }
+          ], currentFilters.messageStatus);
+        } else if (activeReportId === 'special_request') {
+          html += buildSelectHtml('f_requestType', 'Request Type', [
+            { value: 'all', label: 'All Request Types' },
+            ...opts.requestTypes.map(t => ({ value: t.id, label: t.label }))
+          ], currentFilters.requestType);
+          html += buildSelectHtml('f_targetAnimal', 'Target Animal', [
+            { value: 'all', label: 'All Targets' },
+            ...opts.targetAnimals.map(t => ({ value: t, label: t }))
+          ], currentFilters.targetAnimal);
+          html += buildSelectHtml('f_paymentStatus', 'Payment / Collection', [
+            { value: 'all', label: 'All Payment Statuses' },
+            ...opts.requestPaymentStatuses.map(s => ({ value: s, label: s }))
+          ], currentFilters.paymentStatus);
+          html += buildSelectHtml('f_requestStatus', 'Request Status', [
+            { value: 'all', label: 'All Statuses' },
+            ...opts.requestStatuses.map(s => ({ value: s, label: s }))
+          ], currentFilters.requestStatus);
+          html += buildSelectHtml('f_contributionSource', 'Contribution Source', [
+            { value: 'all', label: 'All Sources' },
+            { value: 'Citizen', label: 'Citizen Portal' },
+            { value: 'Zoo Admin Assisted / Office / Walk-In / CSR', label: 'Zoo Admin Assisted / Office / CSR' }
+          ], currentFilters.contributionSource);
+          html += buildSelectHtml('f_messageStatus', 'Message Status', [
+            { value: 'all', label: 'All' },
+            { value: 'Pending Approval', label: 'Pending Approval' },
+            { value: 'Approved', label: 'Approved' },
+            { value: 'Rejected', label: 'Rejected' }
+          ], currentFilters.messageStatus);
+        } else if (activeReportId === 'sponsor_wall') {
+          html += buildSelectHtml('f_contributionType', 'Contribution Type', [
+            { value: 'all', label: 'All Types' },
+            { value: 'Animal Adoption', label: 'Animal Adoption' },
+            { value: 'Special Request', label: 'Special Request' }
+          ], currentFilters.contributionType);
+          html += buildSelectHtml('f_animalName', 'Animal', [
+            { value: 'all', label: 'All Animals / Targets' },
+            ...opts.targetAnimals.map(a => ({ value: a, label: a }))
+          ], currentFilters.animalName);
+          html += buildSelectHtml('f_messageStatus', 'Message Status', [
+            { value: 'all', label: 'All' },
+            { value: 'Pending Approval', label: 'Pending Approval' },
+            { value: 'Approved', label: 'Approved' },
+            { value: 'Rejected', label: 'Rejected' }
+          ], currentFilters.messageStatus);
+          html += buildSelectHtml('f_publicationStatus', 'Publication Status', [
+            { value: 'all', label: 'All' },
+            { value: 'Published', label: 'Published' },
+            { value: 'Not Published', label: 'Not Published' }
+          ], currentFilters.publicationStatus);
+        } else if (activeReportId === 'daily_expense') {
+          html += buildSelectHtml('f_expenseCategory', 'Expense Category', [
+            { value: 'all', label: 'All Categories' },
+            ...opts.expenseCategories.map(c => ({ value: c, label: c }))
+          ], currentFilters.expenseCategory);
+          html += buildSelectHtml('f_fundSource', 'Fund Source', [
+            { value: 'all', label: 'All Fund Sources' },
+            ...opts.expenseFundSources.map(s => ({ value: s, label: s }))
+          ], currentFilters.fundSource);
+        } else if (activeReportId === 'fund_utilisation') {
+          html += buildSelectHtml('f_month', 'Month', [
+            { value: 'all', label: 'All Months' },
+            { value: '01', label: 'January' }, { value: '02', label: 'February' }, { value: '03', label: 'March' },
+            { value: '04', label: 'April' }, { value: '05', label: 'May' }, { value: '06', label: 'June' },
+            { value: '07', label: 'July' }, { value: '08', label: 'August' }, { value: '09', label: 'September' },
+            { value: '10', label: 'October' }, { value: '11', label: 'November' }, { value: '12', label: 'December' }
+          ], currentFilters.month);
+          html += buildSelectHtml('f_year', 'Year', [
+            { value: 'all', label: 'All Years' },
+            ...opts.years.map(y => ({ value: y, label: y }))
+          ], currentFilters.year);
+          html += buildSelectHtml('f_fundSource', 'Fund Source', [
+            { value: 'all', label: 'All Fund Sources' },
+            { value: 'Donor Fund Source', label: 'Donor Fund Source' },
+            { value: 'Ticket Collection', label: 'Ticket Collection' },
+            { value: 'Unallocated / Source Not Recorded', label: 'Unallocated / Source Not Recorded' }
+          ], currentFilters.fundSource);
+          html += buildSelectHtml('f_collectionType', 'Collection / Entry Type', [
+            { value: 'all', label: 'All Types' },
+            { value: 'Ticket Collection', label: 'Ticket Collection' },
+            { value: 'Adoption & Donation', label: 'Adoption & Donation' },
+            { value: 'Special Request', label: 'Special Request' },
+            { value: 'Expense Utilisation', label: 'Daily Expense' }
+          ], currentFilters.collectionType);
+          html += buildSelectHtml('f_expenseCategory', 'Expense Category', [
+            { value: 'all', label: 'All Expense Categories' },
+            ...opts.expenseCategories.map(c => ({ value: c, label: c }))
+          ], currentFilters.expenseCategory);
+        }
+
+        container.innerHTML = html;
+      }
+
+      function collectFilterValues() {
+        const readVal = id => {
+          const el = document.getElementById(id);
+          return el ? el.value : undefined;
+        };
+        const map = {};
+        const keys = [
+          'fromDate', 'toDate', 'visitDate', 'nationality', 'channelType', 'bookingSource',
+          'collectionSource', 'paymentStatus', 'paymentMode', 'ticketStatus', 'parkingRequired',
+          'animalId', 'species', 'duration', 'contributionType', 'contributionSource',
+          'certificateStatus', 'messageStatus', 'requestType', 'targetAnimal', 'requestStatus',
+          'animalName', 'publicationStatus', 'expenseCategory', 'fundSource', 'month', 'year'
+        ];
+        keys.forEach(k => {
+          const v = readVal('f_' + k);
+          if (v !== undefined) map[k] = v;
+        });
+        return map;
+      }
+
+      function buildFilterSummaryString() {
+        const parts = [];
+        const container = document.getElementById('dynamicFilterFields');
+        if (!container) return 'None (All records in scope)';
+        container.querySelectorAll('input, select').forEach(el => {
+          const val = el.value;
+          if (!val || val === 'all') return;
+          const lblEl = container.querySelector(`label[for="${el.id}"]`);
+          const lbl = lblEl ? lblEl.textContent.trim() : el.id;
+          const displayVal = el.tagName === 'SELECT'
+            ? (el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : val)
+            : val;
+          parts.push(`${lbl}: ${displayVal}`);
+        });
+        return parts.length ? parts.join(' | ') : 'None (All records in scope)';
+      }
+
+      function renderSecondarySummary(result) {
+        const box = document.getElementById('secondarySummaryContainer');
+        if (!box) return;
+
+        if (result.reportId === 'daily_expense' && result.categoryBreakdown && result.categoryBreakdown.length > 0) {
+          box.classList.remove('d-none');
+          box.innerHTML = `
+            <div class="card border-0 shadow-xs">
+              <div class="card-header bg-white py-2 px-3 border-bottom d-flex justify-content-between align-items-center">
+                <span class="fw-bold small text-dark"><i class="bi bi-pie-chart me-1 text-success"></i>Category-wise Expense Summary</span>
+                <span class="small text-muted">${result.categoryBreakdown.length} Categories</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered align-middle small mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Expense Category</th>
+                      <th class="text-center">Vouchers</th>
+                      <th class="text-end">Total Amount (₹)</th>
+                      <th class="text-end">Share (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${result.categoryBreakdown.map(c => `
+                      <tr>
+                        <td class="fw-semibold">${escapeHtml(c.category)}</td>
+                        <td class="text-center">${c.count}</td>
+                        <td class="text-end fw-bold text-danger">${formatINR(c.amount)}</td>
+                        <td class="text-end">${c.share}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (result.reportId === 'fund_utilisation' && result.monthlySummary && result.monthlySummary.length > 0) {
+          const fm = result.financialMeta;
+          box.classList.remove('d-none');
+          box.innerHTML = `
+            <div class="card border-0 shadow-xs">
+              <div class="card-header bg-white py-2 px-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="fw-bold small text-dark">
+                  <i class="bi bi-calendar3 me-1 text-success"></i>Month-wise Fund Collection &amp; Utilisation Summary
+                </span>
+                <span class="badge bg-light text-dark border small">
+                  ${fm.isDeptAdmin ? 'Department Admin Consolidated View (Read-Only)' : 'Zoo Admin Financial Reconciliation'}
+                </span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered align-middle small mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Month</th>
+                      <th class="text-end">Donor Fund Source</th>
+                      <th class="text-end">Ticket Collection</th>
+                      <th class="text-end">Total Collection</th>
+                      <th class="text-end">Allocated Expenses</th>
+                      <th class="text-end">Unallocated Expenses</th>
+                      <th class="text-end">Remaining Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${result.monthlySummary.map(m => `
+                      <tr>
+                        <td class="fw-semibold">${escapeHtml(m.monthLabel)}</td>
+                        <td class="text-end text-success fw-semibold">${formatINR(m.donorCollection)}</td>
+                        <td class="text-end text-primary fw-semibold">${formatINR(m.ticketCollection)}</td>
+                        <td class="text-end fw-bold">${formatINR(m.totalCollection)}</td>
+                        <td class="text-end text-danger">${formatINR(m.allocatedExpenses)}</td>
+                        <td class="text-end text-muted">${formatINR(m.unallocatedExpenses)}</td>
+                        <td class="text-end fw-bold text-dark">${fm.canCalcBalance ? formatINR(m.remainingBalance) : 'N/A'}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer bg-light py-2 px-3 small text-muted">
+                <i class="bi bi-info-circle me-1 text-success"></i>
+                Donor Fund Source (Adoptions + Special Requests) and Ticket Collection are accounted separately. Only confirmed paid collections are included; unallocated expenses are never attributed to a specific fund source.
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        box.classList.add('d-none');
+        box.innerHTML = '';
+      }
+
+      function renderTable() {
+        const thead = document.getElementById('reportTableHead');
+        const tbody = document.getElementById('reportTableBody');
+        const emptyEl = document.getElementById('reportEmptyState');
+        const pagNav = document.getElementById('reportPaginationNav');
+        const pagMeta = document.getElementById('paginationMetaTop');
+
+        if (!currentResult || currentResult.matchedCount === 0) {
+          thead.innerHTML = '';
+          tbody.innerHTML = '';
+          emptyEl.classList.remove('d-none');
+          pagNav.innerHTML = '';
+          pagMeta.textContent = '';
+          return;
+        }
+
+        emptyEl.classList.add('d-none');
+
+        thead.innerHTML = `
+          <tr>
+            ${currentResult.columns.map(col => `<th>${escapeHtml(col)}</th>`).join('')}
+            <th class="text-end text-nowrap no-print">Details</th>
+          </tr>
+        `;
+
+        const total = currentResult.rows.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const sliceStart = isPrintingAll ? 0 : (currentPage - 1) * PAGE_SIZE;
+        const sliceEnd = isPrintingAll ? total : Math.min(total, sliceStart + PAGE_SIZE);
+        const visibleRows = currentResult.rows.slice(sliceStart, sliceEnd);
+
+        tbody.innerHTML = visibleRows.map((row, idx) => {
+          const absIdx = sliceStart + idx;
+          return `
+            <tr>
+              ${row.cells.map(c => `<td>${c.html}</td>`).join('')}
+              <td class="text-end text-nowrap no-print">
+                <button type="button" class="btn btn-sm btn-outline-success py-0 px-2" onclick="openRecordDetailModal(${absIdx})" title="View Record Details (Read-Only)">
+                  <i class="bi bi-eye me-1"></i>View
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        pagMeta.textContent = `Showing ${sliceStart + 1}–${sliceEnd} of ${total} matching records`;
+
+        if (totalPages <= 1) {
+          pagNav.innerHTML = '';
+        } else {
+          let pagHtml = '<ul class="pagination pagination-sm mb-0">';
+          pagHtml += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}"><button class="page-link" onclick="goToReportPage(${currentPage - 1})">Prev</button></li>`;
+          for (let p = 1; p <= totalPages; p++) {
+            pagHtml += `<li class="page-item ${p === currentPage ? 'active' : ''}"><button class="page-link" onclick="goToReportPage(${p})">${p}</button></li>`;
+          }
+          pagHtml += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}"><button class="page-link" onclick="goToReportPage(${currentPage + 1})">Next</button></li>`;
+          pagHtml += '</ul>';
+          pagNav.innerHTML = pagHtml;
+        }
+      }
+
+      function executeAndRender() {
+        const errBox = document.getElementById('filterValidationAlert');
+        errBox.classList.add('d-none');
+
+        const def = WildlifeReportsEngine.getReportDefinition(activeReportId);
+        document.getElementById('activeReportTitle').textContent = def.title;
+        document.getElementById('activeReportDesc').textContent = def.description;
+        document.getElementById('tableSectionHeading').textContent = def.title + ' — Records';
+        document.getElementById('printReportTitle').textContent = def.title;
+
+        const result = WildlifeReportsEngine.runReport(activeReportId, currentFilters, activeRoleId);
+        if (result.error) {
+          errBox.textContent = result.message;
+          errBox.classList.remove('d-none');
+          return;
+        }
+
+        currentResult = result;
+        const filterSummary = buildFilterSummaryString();
+
+        document.getElementById('appliedFilterSummary').innerHTML =
+          `<i class="bi bi-info-circle me-1 text-success"></i><strong>Applied Filters:</strong> ${escapeHtml(filterSummary)}`;
+        document.getElementById('printFilterSummary').textContent = filterSummary;
+
+        document.getElementById('matchingCountBadge').textContent = `Matching Records: ${result.matchedCount} of ${result.totalInScope}`;
+        document.getElementById('tableCountPill').textContent = `${result.matchedCount} Records`;
+        document.getElementById('footerTotalCount').textContent = result.matchedCount;
+        document.getElementById('printRecordCount').textContent = result.matchedCount;
+
+        // Render KPI cards
+        const kpiGrid = document.getElementById('reportKpiGrid');
+        kpiGrid.innerHTML = result.kpis.map(k => `
+          <div class="col-6 col-md-4 col-lg">
+            <div class="report-kpi-card shadow-xs">
+              <div class="text-uppercase fw-bold text-muted mb-1" style="font-size: 0.7rem; letter-spacing: 0.4px;">${escapeHtml(k.label)}</div>
+              <div class="report-kpi-number ${k.accent || 'text-dark'}">${escapeHtml(k.value)}</div>
+              <div class="small text-muted mt-1" style="font-size: 0.73rem;">${escapeHtml(k.sub || '')}</div>
+            </div>
+          </div>
+        `).join('');
+
+        renderSecondarySummary(result);
+        renderTable();
+      }
+
+      // Global handlers
+      window.selectReport = function (reportId) {
+        activeReportId = reportId;
+        currentFilters = {};
+        currentPage = 1;
+        renderReportSelector();
+        renderReportSpecificFilters();
+        executeAndRender();
+      };
+
+      window.applyCurrentFilters = function () {
+        currentFilters = collectFilterValues();
+        currentPage = 1;
+        executeAndRender();
+      };
+
+      window.clearCurrentFilters = function () {
+        currentFilters = {};
+        currentPage = 1;
+        renderReportSpecificFilters();
+        executeAndRender();
+      };
+
+      window.goToReportPage = function (page) {
+        currentPage = Math.max(1, page);
+        renderTable();
+      };
+
+      window.openRecordDetailModal = function (rowIndex) {
+        if (!currentResult || !currentResult.rows[rowIndex]) return;
+        const row = currentResult.rows[rowIndex];
+        const raw = row.raw || {};
+        const tbody = document.getElementById('rrdTableBody');
+        const extraEl = document.getElementById('rrdFooterExtra');
+        const titleEl = document.getElementById('rrdTitle');
+
+        let pairs = [];
+        let certLinkHtml = '<span class="small text-muted"><i class="bi bi-shield-lock me-1"></i>Read-only reporting inspection view.</span>';
+
+        if (row.detailType === 'ticket') {
+          titleEl.innerHTML = `<i class="bi bi-ticket-perforated me-2 text-warning"></i>Ticket Record Details — ${escapeHtml(raw.ticketNo)}`;
+          const isAgent = String(raw.bookingChannel || '').toLowerCase().includes('agent');
+          pairs = [
+            ['Ticket Number', `<code class="fw-bold">${escapeHtml(raw.ticketNo)}</code>`],
+            [isAgent ? 'Agent Name' : 'Visitor Name', `<strong>${escapeHtml(raw.visitorName)}</strong>`],
+            ['Visitor Type / Channel', escapeHtml(isAgent ? 'Authorized Travel Agency Group' : 'Individual / Family Visit')],
+            ['Booking Date / Visit Date', `${escapeHtml(raw.bookingDate)} / <strong>${escapeHtml(raw.visitDate)}</strong>`],
+            ['Headcount Breakdown', `${raw.adults || 0} Adults, ${raw.children || 0} Children, ${raw.students || 0} Students${raw.under5 ? `, ${raw.under5} Under-5` : ''}`],
+            ['Vehicle / Parking Details', escapeHtml(raw.parkingDetails || 'None Required')],
+            ['Amount & Payment', `<strong>${formatINR(raw.totalAmount)}</strong> (${escapeHtml(raw.paymentStatus || 'Paid')} • ${escapeHtml(raw.paymentMode || 'N/A')} • Txn: ${escapeHtml(raw.txnId || 'N/A')})`],
+            ['Booking Source', escapeHtml(raw.channel || 'Online Portal')],
+            ['Gate Audit Status', `${escapeHtml(raw.status)} ${raw.verifiedAt ? `— Verified ${escapeHtml(raw.verifiedAt)} by ${escapeHtml(raw.verifiedBy || '')}` : ''}`]
+          ];
+        } else if (row.detailType === 'adoption') {
+          titleEl.innerHTML = `<i class="bi bi-heart me-2 text-warning"></i>Adoption Record Details — ${escapeHtml(raw.adoptionId)}`;
+          const certOk = window.WildlifeData && WildlifeData.isEligibleForCertificate('adoption', raw) && raw.certificateNo;
+          pairs = [
+            ['Adoption Reference', `<code class="fw-bold">${escapeHtml(raw.adoptionId)}</code>`],
+            ['Donor / Guardian Name', `<strong>${escapeHtml(raw.donorName)}</strong> (${escapeHtml(raw.donorType || 'Individual')})`],
+            ['Animal & Species', `<strong>${escapeHtml(raw.animalName)}</strong> ${raw.animalIdNo ? `(<span class="font-monospace">${escapeHtml(raw.animalIdNo)}</span>)` : ''}`],
+            ['Adoption Duration / Plan', escapeHtml(raw.durationLabel)],
+            ['Contribution Amount', `<strong>${formatINR(raw.amount)}</strong> (${escapeHtml(raw.paymentStatus || 'Paid')} • ${escapeHtml(raw.paymentMode || 'N/A')})`],
+            ['Contribution Date & Source', `${escapeHtml(raw.applicationDate)} • ${escapeHtml(raw.channel || 'Citizen Portal')}`],
+            ['Certificate Status', certOk ? `<span class="badge bg-success">Generated</span> <code class="ms-1">${escapeHtml(raw.certificateNo)}</code>` : '<span class="badge bg-secondary">Not Generated</span>'],
+            ['Message Moderation Status', `<span class="badge bg-light text-dark border">${escapeHtml(raw.messageStatus || 'Pending Approval')}</span>`],
+            ['Submitted Message', raw.messageStatus === 'Approved' ? `<em>"${escapeHtml(raw.donorMessage || '')}"</em>` : `<span class="text-muted">Not publicly approved (${escapeHtml(raw.messageStatus || 'Pending Approval')})</span>`]
+          ];
+          if (certOk && window.WildlifeCertService) {
+            certLinkHtml = `<button type="button" class="btn btn-sm btn-outline-success" onclick="bootstrap.Modal.getInstance(document.getElementById('modalReportRecordDetail')).hide(); WildlifeCertService.openCertificateModal('adoption', '${escapeHtml(raw.adoptionId)}', '${escapeHtml(activeRoleId)}');"><i class="bi bi-award me-1"></i>View Issued Certificate (Read-Only)</button>`;
+          }
+        } else if (row.detailType === 'request') {
+          titleEl.innerHTML = `<i class="bi bi-stars me-2 text-warning"></i>Special Request Details — ${escapeHtml(raw.requestId)}`;
+          const certOk = window.WildlifeData && WildlifeData.isEligibleForCertificate('special_request', raw) && raw.certificateNo;
+          pairs = [
+            ['Special Request Ref', `<code class="fw-bold">${escapeHtml(raw.requestId)}</code>`],
+            ['Contributor Name', `<strong>${escapeHtml(raw.applicantName)}</strong>`],
+            ['Request Type', escapeHtml(raw.requestTypeLabel || raw.requestType)],
+            ['Target / Proposed Title', `${escapeHtml(raw.animalTarget || '—')} ${raw.proposedName ? `• <strong>${escapeHtml(raw.proposedName)}</strong>` : ''}`],
+            ['Contribution Amount', `<strong>${formatINR(raw.donationAmount)}</strong> (${escapeHtml(raw.paymentStatus || 'Paid')} • ${escapeHtml(raw.paymentMode || 'N/A')})`],
+            ['Submission Date & Source', `${escapeHtml(raw.requestDate)} • ${escapeHtml(raw.channel || 'Citizen Portal')}`],
+            ['Certificate Status', certOk ? `<span class="badge bg-success">Generated</span> <code class="ms-1">${escapeHtml(raw.certificateNo)}</code>` : '<span class="badge bg-secondary">Not Generated</span>'],
+            ['Message Moderation Status', `<span class="badge bg-light text-dark border">${escapeHtml(raw.messageStatus || 'Pending Approval')}</span>`],
+            ['Remarks', escapeHtml(raw.adminRemarks || '—')]
+          ];
+          if (certOk && window.WildlifeCertService) {
+            certLinkHtml = `<button type="button" class="btn btn-sm btn-outline-success" onclick="bootstrap.Modal.getInstance(document.getElementById('modalReportRecordDetail')).hide(); WildlifeCertService.openCertificateModal('special_request', '${escapeHtml(raw.requestId)}', '${escapeHtml(activeRoleId)}');"><i class="bi bi-award me-1"></i>View Issued Certificate (Read-Only)</button>`;
+          }
+        } else {
+          titleEl.innerHTML = `<i class="bi bi-receipt-cutoff me-2 text-warning"></i>Daily Expense Voucher — ${escapeHtml(raw.voucherRef || raw.expenseId)}`;
+          pairs = [
+            ['Voucher / Expense Ref', `<code class="fw-bold">${escapeHtml(raw.voucherRef || raw.expenseId)}</code>`],
+            ['Expense Date', escapeHtml(raw.expenseDate)],
+            ['Expense Category', escapeHtml(raw.category)],
+            ['Description', escapeHtml(raw.description)],
+            ['Amount Utilized', `<strong class="text-danger">${formatINR(raw.amount)}</strong>`],
+            ['Recorded Fund Source', escapeHtml(raw.donorFundSource || 'Unallocated / Source Not Recorded')],
+            ['Recorded By', escapeHtml(raw.recordedBy || 'Zoo Admin')]
+          ];
+        }
+
+        tbody.innerHTML = pairs.map(([k, v]) => `<tr><th class="table-light text-muted" style="width: 34%;">${k}</th><td>${v}</td></tr>`).join('');
+        extraEl.innerHTML = certLinkHtml;
+        new bootstrap.Modal(document.getElementById('modalReportRecordDetail')).show();
+      };
+
+      window.downloadCurrentReportCsv = function () {
+        if (!currentResult || !activeRoleMeta) return;
+        const def = WildlifeReportsEngine.getReportDefinition(activeReportId);
+        const filterSummary = buildFilterSummaryString();
+        const csvContent = WildlifeReportsEngine.generateCsv(currentResult, def, activeRoleMeta, filterSummary);
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const dateStamp = new Date().toISOString().split('T')[0];
+        const safeName = def.title.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        link.href = url;
+        link.download = `My_Child_from_Wild_${safeName}_${activeRoleId}_${dateStamp}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      };
+
+      window.printCurrentReport = function () {
+        isPrintingAll = true;
+        renderTable();
+        window.print();
+        setTimeout(() => {
+          isPrintingAll = false;
+          renderTable();
+        }, 300);
+      };
+
+      window.addEventListener('beforeprint', function () {
+        if (!isPrintingAll) {
+          isPrintingAll = true;
+          renderTable();
+        }
+      });
+      window.addEventListener('afterprint', function () {
+        if (isPrintingAll) {
+          isPrintingAll = false;
+          renderTable();
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!initRoleAndAccess()) return;
+        renderReportSelector();
+        renderReportSpecificFilters();
+        executeAndRender();
+      });
+    })();
+  </script>
+</body>
+</html>

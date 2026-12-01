@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">My Child from Wild — Official Digital Certificate • Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --cert-forest-dark: #0d3b31;
+      --cert-forest: #114b3f;
+      --cert-forest-mid: #1d6b57;
+      --cert-sage-bg: #f0f7f4;
+      --cert-sage-border: #cde2d9;
+      --cert-gold: #b88c24;
+      --cert-gold-light: #e5cf8e;
+      --cert-parchment: #fdfcf7;
+      --cert-ink: #1a2421;
+      --cert-muted: #52635d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #dce4e1;
+      color: var(--cert-ink);
+      font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Top Control Bar (Hidden on Print & Optional Compact Mode in Embed) */
+    .cert-control-bar {
+      background: linear-gradient(135deg, var(--cert-forest) 0%, var(--cert-forest-dark) 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    body.is-embedded .cert-control-bar {
+      display: none !important;
+    }
+
+    /* Responsive Preview Stage */
+    .cert-stage {
+      width: 100%;
+      padding: 24px 16px 40px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    body.is-embedded .cert-stage {
+      padding: 14px 12px 20px 12px;
+    }
+
+    .cert-scale-shell {
+      width: 1056px;
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* A4 Landscape Certificate Sheet (297mm x 210mm exact ratio = 1.4143 -> 1056px x 746px) */
+    .cert-sheet {
+      width: 1056px;
+      height: 746px;
+      background: var(--cert-parchment);
+      position: relative;
+      box-shadow: 0 18px 45px rgba(13, 59, 49, 0.22);
+      border: 10px solid var(--cert-forest);
+      padding: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      transform-origin: top center;
+    }
+
+    /* Subtle Himalayan Botanical Backdrop Gradient */
+    .cert-sheet::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(29, 107, 87, 0.065) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(184, 140, 36, 0.07) 0%, transparent 48%),
+        linear-gradient(135deg, rgba(240, 247, 244, 0.7) 0%, rgba(253, 252, 247, 0.96) 55%, rgba(244, 249, 246, 0.85) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Inner Gold Double Ornamental Frame */
+    .cert-inner-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 2.5px solid var(--cert-gold);
+      outline: 1px solid rgba(17, 75, 63, 0.35);
+      outline-offset: -7px;
+      padding: 18px 26px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    /* Subtle Emblem Watermark */
+    .cert-watermark {
+      position: absolute;
+      top: 53%;
+      left: 65%;
+      transform: translate(-50%, -50%);
+      width: 310px;
+      height: 310px;
+      background-image: url('../../common/assets/images/sikkim-government-logo-dark.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Corner Botanical Flourishes */
+    .cert-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .cert-corner.tl { top: 4px; left: 4px; }
+    .cert-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .cert-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .cert-corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+    /* Official Header */
+    .cert-header {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 165px 1fr 185px;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--cert-gold-light);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cert-emblem-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cert-emblem-img {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .cert-header-center {
+      text-align: center;
+    }
+
+    .cert-gov-line {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--cert-forest);
+    }
+
+    .cert-dept-line {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cert-ink);
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+      margin: 1px 0;
+    }
+
+    .cert-zoo-line {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--cert-muted);
+      letter-spacing: 0.6px;
+    }
+
+    .cert-prog-badge-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cert-prog-badge {
+      background: linear-gradient(135deg, var(--cert-forest) 0%, var(--cert-forest-mid) 100%);
+      color: #ffffff;
+      border: 1.5px solid var(--cert-gold-light);
+      border-radius: 8px;
+      padding: 7px 12px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(17, 75, 63, 0.16);
+    }
+
+    .cert-prog-badge .prog-name {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fef3c7;
+      line-height: 1.15;
+    }
+
+    .cert-prog-badge .prog-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 2px;
+    }
+
+    /* Main Two-Column Landscape Body */
+    .cert-body {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 318px 1fr;
+      gap: 24px;
+      flex: 1;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    /* Left Wildlife Visual Showcase Panel */
+    .cert-visual-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cert-photo-frame {
+      background: #ffffff;
+      border: 2px solid var(--cert-forest);
+      outline: 1px solid var(--cert-gold);
+      outline-offset: -5px;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 6px 18px rgba(17, 75, 63, 0.12);
+    }
+
+    .cert-photo-box {
+      width: 100%;
+      height: 295px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #e6f0ec;
+      position: relative;
+    }
+
+    .cert-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .cert-photo-caption {
+      margin-top: 8px;
+      padding: 6px 8px;
+      background: var(--cert-sage-bg);
+      border-top: 1px solid var(--cert-sage-border);
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .cert-photo-caption .cap-title {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cert-forest-dark);
+      line-height: 1.25;
+    }
+
+    .cert-photo-caption .cap-sub {
+      font-size: 0.67rem;
+      color: var(--cert-muted);
+      font-style: italic;
+      margin-top: 1px;
+    }
+
+    /* Left Bottom Certificate Verification Card */
+    .cert-id-card {
+      background: #ffffff;
+      border: 1px solid var(--cert-sage-border);
+      border-left: 4px solid var(--cert-forest);
+      border-radius: 6px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cert-qr-wrap {
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
+      border: 1px solid #d1dfd9;
+      border-radius: 4px;
+      padding: 3px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-id-meta {
+      font-size: 0.71rem;
+      line-height: 1.45;
+      min-width: 0;
+    }
+
+    .cert-id-meta .meta-lbl {
+      color: var(--cert-muted);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .cert-id-meta .meta-val-cert {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cert-forest);
+      margin-bottom: 3px;
+      word-break: break-all;
+    }
+
+    .cert-id-meta .meta-val-row {
+      color: var(--cert-ink);
+      font-weight: 600;
+      font-size: 0.69rem;
+    }
+
+    /* Right Citation Content Panel */
+    .cert-content-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px 4px 0 4px;
+    }
+
+    .cert-title-block {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .cert-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--cert-gold);
+      margin-bottom: 2px;
+    }
+
+    .cert-main-title {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--cert-forest-dark);
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .cert-main-title.title-long {
+      font-size: 1.28rem;
+      letter-spacing: 1px;
+    }
+
+    .cert-gold-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px auto 0 auto;
+      width: 72%;
+    }
+
+    .cert-gold-rule span.line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--cert-gold), transparent);
+    }
+
+    .cert-gold-rule span.diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--cert-gold);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    .cert-presented-to {
+      text-align: center;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--cert-muted);
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+
+    .cert-recipient-name {
+      text-align: center;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: var(--cert-forest);
+      line-height: 1.2;
+      padding: 2px 16px 6px 16px;
+      border-bottom: 1.5px solid var(--cert-gold-light);
+      display: inline-block;
+      min-width: 62%;
+      margin: 0 auto 8px auto;
+    }
+
+    .cert-recipient-wrap {
+      text-align: center;
+    }
+
+    .cert-recognition-text {
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #2b3a35;
+      margin: 0 auto 10px auto;
+      max-width: 96%;
+    }
+
+    /* Structured Details Grid */
+    .cert-details-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--cert-sage-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .cert-details-heading {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--cert-forest);
+      border-bottom: 1px solid var(--cert-sage-border);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cert-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px 18px;
+    }
+
+    .cert-detail-item {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .cert-detail-item.full-span {
+      grid-column: span 2;
+    }
+
+    .cert-detail-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--cert-muted);
+      font-weight: 600;
+    }
+
+    .cert-detail-value {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--cert-ink);
+      line-height: 1.3;
+    }
+
+    .cert-detail-value.italic-species {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--cert-forest-mid);
+    }
+
+    .cert-detail-value.amount-highlight {
+      color: var(--cert-forest);
+      font-size: 0.9rem;
+    }
+
+    /* Appreciation Statement */
+    .cert-appreciation {
+      background: var(--cert-sage-bg);
+      border-left: 3px solid var(--cert-gold);
+      border-radius: 0 6px 6px 0;
+      padding: 7px 12px;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #264239;
+      margin-bottom: 10px;
+    }
+
+    /* Footer / Authority Area */
+    .cert-footer {
+      border-top: 1.5px solid var(--cert-gold-light);
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 245px;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .cert-authority-left {
+      font-size: 0.72rem;
+      color: var(--cert-muted);
+      line-height: 1.45;
+    }
+
+    .cert-authority-left strong {
+      color: var(--cert-forest-dark);
+      font-size: 0.76rem;
+    }
+
+    .cert-prototype-note {
+      font-size: 0.61rem;
+      color: #6b7c76;
+      margin-top: 4px;
+    }
+
+    .cert-signatory-box {
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .cert-sig-line {
+      height: 26px;
+      border-bottom: 1px dashed #7a8c86;
+      margin: 0 12px 5px 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+      font-size: 0.61rem;
+      color: #7a8c86;
+      font-style: italic;
+    }
+
+    .cert-sig-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cert-forest-dark);
+      line-height: 1.25;
+    }
+
+    .cert-sig-sub {
+      font-size: 0.66rem;
+      color: var(--cert-muted);
+      line-height: 1.3;
+    }
+
+    /* Access Restricted / Not Eligible Panel */
+    .cert-error-card {
+      max-width: 640px;
+      margin: 3rem auto;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      border-top: 5px solid #c5221f;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* Exact A4 Landscape Print Rules */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      html, body {
+        width: 297mm !important;
+        height: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+
+      .no-print, .cert-control-bar, #downloadHintBar {
+        display: none !important;
+      }
+
+      .cert-stage {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        display: block !important;
+      }
+
+      .cert-scale-shell {
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: none !important;
+        display: block !important;
+        overflow: hidden !important;
+      }
+
+      .cert-sheet {
+        width: 297mm !important;
+        height: 210mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .cert-photo-box {
+        height: 315px !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="forest-green">
+
+  <!-- Sticky Action Control Bar (Hidden in Print & Modal Embed) -->
+  <nav class="cert-control-bar no-print" aria-label="Certificate Preview Controls">
+    <div class="container-fluid px-lg-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <button type="button" class="btn btn-sm btn-outline-light d-inline-flex align-items-center gap-1" onclick="handleBackNav()">
+          <i class="bi bi-arrow-left"></i>
+          <span id="backBtnLabel">Back to Dashboard</span>
+        </button>
+        <span class="small text-white-50 d-none d-md-inline ms-1">
+          <i class="bi bi-award-fill text-warning me-1"></i>
+          My Child from Wild &bull; Stage 05 Digital Certificate
+        </span>
+        <span class="badge bg-light text-dark font-monospace" id="barCertNo">—</span>
+        <span class="badge bg-warning text-dark d-none" id="barReadOnlyBadge">
+          <i class="bi bi-shield-lock me-1"></i>Read-Only View
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <button type="button" class="btn btn-sm btn-outline-light d-inline-flex align-items-center gap-1" onclick="triggerCertificatePrint()">
+          <i class="bi bi-printer"></i>
+          <span>Print Certificate</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-warning text-dark fw-semibold d-inline-flex align-items-center gap-1 shadow-sm" onclick="triggerCertificateDownload()">
+          <i class="bi bi-file-earmark-pdf-fill"></i>
+          <span>Download PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subtle Screen-Only PDF Hint Bar -->
+  <div id="downloadHintBar" class="no-print text-center py-2 px-3 small d-none" style="background: #ecfdf5; border-bottom: 1px solid #a7f3d0; color: #065f46;">
+    <i class="bi bi-info-circle-fill me-1"></i>
+    <strong>Save as PDF Tip:</strong> In the print dialog, choose <strong>Save as PDF</strong>, Layout: <strong>Landscape</strong>, and ensure <strong>Background graphics</strong> is enabled. File name pre-filled as <code id="hintFileName"></code>.
+  </div>
+
+  <!-- Restricted / Unavailable Container (Shown only if ineligible or unauthorized) -->
+  <main class="container py-4 d-none" id="certErrorContainer">
+    <div class="cert-error-card">
+      <div class="mb-3">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger" style="width: 64px; height: 64px;">
+          <i class="bi bi-shield-exclamation fs-2"></i>
+        </span>
+      </div>
+      <h1 class="h5 fw-bold text-dark mb-2" id="certErrorHeading">Certificate Unavailable</h1>
+      <p class="small text-secondary mb-4" id="certErrorMessage">
+        This certificate cannot be generated or accessed for the selected record.
+      </p>
+      <div class="d-flex justify-content-center gap-2 no-print">
+        <button type="button" class="btn btn-sm btn-success" onclick="handleBackNav()">
+          <i class="bi bi-arrow-left me-1"></i>Return to Dashboard
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Main A4 Landscape Certificate Preview Stage -->
+  <main class="cert-stage" id="certStage">
+    <div class="cert-scale-shell" id="certScaleShell">
+      <article class="cert-sheet" id="printableCertificate" aria-label="Official Wildlife Conservation Certificate">
+
+        <div class="cert-inner-frame">
+          <!-- Subtle Government Watermark -->
+          <div class="cert-watermark" aria-hidden="true"></div>
+
+          <!-- Botanical Ornamental Corners -->
+          <svg class="cert-corner tl" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M2,38 L2,2 L38,2" fill="none" stroke="#114b3f" stroke-width="2.5"/>
+            <path d="M8,32 L8,8 L32,8" fill="none" stroke="#b88c24" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="2.8" fill="#b88c24"/>
+          </svg>
+          <svg class="cert-corner tr" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M2,38 L2,2 L38,2" fill="none" stroke="#114b3f" stroke-width="2.5"/>
+            <path d="M8,32 L8,8 L32,8" fill="none" stroke="#b88c24" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="2.8" fill="#b88c24"/>
+          </svg>
+          <svg class="cert-corner bl" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M2,38 L2,2 L38,2" fill="none" stroke="#114b3f" stroke-width="2.5"/>
+            <path d="M8,32 L8,8 L32,8" fill="none" stroke="#b88c24" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="2.8" fill="#b88c24"/>
+          </svg>
+          <svg class="cert-corner br" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M2,38 L2,2 L38,2" fill="none" stroke="#114b3f" stroke-width="2.5"/>
+            <path d="M8,32 L8,8 L32,8" fill="none" stroke="#b88c24" stroke-width="1.3"/>
+            <circle cx="8" cy="8" r="2.8" fill="#b88c24"/>
+          </svg>
+
+          <!-- 1. Official Government Header -->
+          <header class="cert-header">
+            <div class="cert-emblem-wrap">
+              <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Government of Sikkim" class="cert-emblem-img">
+            </div>
+
+            <div class="cert-header-center">
+              <div class="cert-gov-line">Government of Sikkim</div>
+              <div class="cert-dept-line">Forest and Environment Department</div>
+              <div class="cert-zoo-line">Himalayan Zoological Park &bull; Gangtok, Sikkim</div>
+            </div>
+
+            <div class="cert-prog-badge-wrap">
+              <div class="cert-prog-badge">
+                <div class="prog-name">MY CHILD FROM WILD</div>
+                <div class="prog-sub">Wildlife Conservation Initiative</div>
+              </div>
+            </div>
+          </header>
+
+          <!-- 2. Main A4 Landscape Body -->
+          <div class="cert-body">
+
+            <!-- Left Column: High-Resolution Wildlife Visual & Verification Details -->
+            <aside class="cert-visual-panel">
+              <div class="cert-photo-frame">
+                <div class="cert-photo-box">
+                  <img id="certAnimalImage" src="assets/images/red-panda-tree.jpg" alt="Himalayan Wildlife" class="cert-photo-img">
+                </div>
+                <div class="cert-photo-caption">
+                  <div class="cap-title" id="certPhotoCaptionTitle">Red Panda (Ailurus fulgens)</div>
+                  <div class="cap-sub" id="certPhotoCaptionSub">State Animal of Sikkim &bull; Himalayan Zoological Park</div>
+                </div>
+              </div>
+
+              <!-- Certificate Number, Reference & QR Matrix -->
+              <div class="cert-id-card">
+                <div class="cert-qr-wrap" id="certQrContainer" aria-label="Certificate verification code">
+                  <!-- Deterministic SVG QR Matrix -->
+                </div>
+                <div class="cert-id-meta">
+                  <div class="meta-lbl">Certificate No.</div>
+                  <div class="meta-val-cert" id="certNumberDisplay">MCFW/ADO/2026/0001</div>
+                  <div class="meta-val-row">
+                    <span class="text-muted" id="certRefLabel">Adoption Ref:</span>
+                    <span class="font-monospace" id="certAppRefDisplay">AD-2026-301</span>
+                  </div>
+                  <div class="meta-val-row">
+                    <span class="text-muted">Date of Issue:</span>
+                    <span id="certIssueDateDisplay">20 Nov 2026</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Column: Official Citation, Mapped Data & Authority Area -->
+            <section class="cert-content-panel">
+              <div>
+                <div class="cert-title-block">
+                  <div class="cert-kicker">My Child from Wild</div>
+                  <h1 class="cert-main-title" id="certMainTitle">CERTIFICATE OF ADOPTION</h1>
+                  <div class="cert-gold-rule" aria-hidden="true">
+                    <span class="line"></span>
+                    <span class="diamond"></span>
+                    <span class="line"></span>
+                  </div>
+                </div>
+
+                <div class="cert-presented-to">This certificate is proudly presented to</div>
+
+                <div class="cert-recipient-wrap">
+                  <div class="cert-recipient-name" id="certRecipientName">Sonam Lepcha</div>
+                </div>
+
+                <p class="cert-recognition-text" id="certRecognitionText">
+                  In recognition of your contribution and participation in the <strong>My Child from Wild</strong> initiative, supporting the care, welfare and conservation of wildlife at Himalayan Zoological Park, Sikkim.
+                </p>
+
+                <!-- Dynamic Mapped Details Grid -->
+                <div class="cert-details-box">
+                  <div class="cert-details-heading">
+                    <span id="certDetailsSectionTitle">Animal &amp; Sponsorship Details</span>
+                    <span class="text-muted fw-normal" style="font-size: 0.62rem;" id="certChannelBadge">Citizen Portal</span>
+                  </div>
+                  <div class="cert-details-grid" id="certDetailsGrid">
+                    <!-- Populated dynamically based on Adoption vs Special Request -->
+                  </div>
+                </div>
+
+                <!-- Appreciation Statement -->
+                <div class="cert-appreciation" id="certAppreciationText">
+                  &ldquo;Thank you for becoming a guardian of wildlife. Your contribution helps strengthen our shared commitment to animal welfare and conservation.&rdquo;
+                </div>
+              </div>
+
+              <!-- Official Footer & Neutral Signatory Placeholder -->
+              <footer class="cert-footer">
+                <div class="cert-authority-left">
+                  <div><strong>Forest and Environment Department</strong></div>
+                  <div>Government of Sikkim &bull; Himalayan Zoological Park, Gangtok, Sikkim</div>
+                  <div class="cert-prototype-note" id="certFooterDisclaimer">
+                    Recognises programme participation &amp; conservation support only. Prototype demonstration certificate (wording, numbering format &amp; signatory subject to departmental confirmation).
+                  </div>
+                </div>
+
+                <div class="cert-signatory-box">
+                  <div class="cert-sig-line">Signatory &amp; Seal Placeholder</div>
+                  <div class="cert-sig-label">Authorised Signatory</div>
+                  <div class="cert-sig-sub">Himalayan Zoological Park, Gangtok</div>
+                  <div class="cert-sig-sub">Forest and Environment Department, Govt. of Sikkim</div>
+                </div>
+              </footer>
+            </section>
+
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- Core Service Scripts -->
+  <script src="wildlife-data.js"></script>
+  <script src="certificate-service.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const params = new URLSearchParams(window.location.search);
+      const certType = params.get('type') === 'special_request' ? 'special_request' : 'adoption';
+      const appId = params.get('id') || (certType === 'special_request' ? 'SR-2026-101' : 'AD-2026-301');
+      const role = params.get('role') || 'citizen';
+      const isEmbedded = params.get('embed') === '1';
+
+      if (isEmbedded) {
+        document.body.classList.add('is-embedded');
+      }
+
+      let activeCertFileName = 'My-Child-from-Wild-Certificate.pdf';
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return '—';
+        const parts = String(isoDate).split('-');
+        if (parts.length !== 3) return isoDate;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const mIdx = parseInt(parts[1], 10) - 1;
+        return `${parseInt(parts[2], 10)} ${months[mIdx] || parts[1]} ${parts[0]}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Deterministic SVG QR Matrix (zero external dependencies)
+      function renderDeterministicQrSvg(seedText) {
+        const size = 21;
+        let hash = 2166136261;
+        const str = String(seedText || 'MCFW');
+        for (let i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        const isFinder = (r, c) => {
+          const inBox = (br, bc) => r >= br && r < br + 7 && c >= bc && c < bc + 7;
+          const borderOrCenter = (br, bc) => {
+            const dr = r - br;
+            const dc = c - bc;
+            if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return true;
+            if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) return true;
+            return false;
+          };
+          if (inBox(0, 0)) return borderOrCenter(0, 0);
+          if (inBox(0, size - 7)) return borderOrCenter(0, size - 7);
+          if (inBox(size - 7, 0)) return borderOrCenter(size - 7, 0);
+          return null;
+        };
+
+        let rects = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const finder = isFinder(r, c);
+            let dark = false;
+            if (finder !== null) {
+              dark = finder;
+            } else {
+              const bitSeed = (hash ^ ((r * 31 + c * 17) * 2654435761)) >>> 0;
+              dark = (bitSeed % 3) === 0;
+            }
+            if (dark) {
+              rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#114b3f"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 ${size} ${size}" width="58" height="58" shape-rendering="crispEdges" role="img" aria-label="Certificate Verification QR">${rects}</svg>`;
+      }
+
+      function applyResponsiveScale() {
+        const shell = document.getElementById('certScaleShell');
+        const sheet = document.getElementById('printableCertificate');
+        if (!shell || !sheet) return;
+        const availableWidth = Math.min(window.innerWidth - 28, 1056);
+        const scale = availableWidth < 1056 ? (availableWidth / 1056) : 1;
+        sheet.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+        shell.style.height = scale < 1 ? `${Math.ceil(746 * scale)}px` : '746px';
+      }
+
+      window.addEventListener('resize', applyResponsiveScale);
+      window.addEventListener('beforeprint', function () {
+        const sheet = document.getElementById('printableCertificate');
+        const shell = document.getElementById('certScaleShell');
+        if (sheet) sheet.style.transform = 'none';
+        if (shell) shell.style.height = 'auto';
+      });
+      window.addEventListener('afterprint', applyResponsiveScale);
+
+      window.handleBackNav = function () {
+        if (window.opener && !window.opener.closed) {
+          window.close();
+          return;
+        }
+        if (role === 'zoo-admin') {
+          window.location.href = 'dashboard-zoo-admin.html';
+        } else if (role === 'dept-admin') {
+          window.location.href = 'dashboard-dept-admin.html';
+        } else if (role === 'super-admin') {
+          window.location.href = 'dashboard-super-admin.html';
+        } else {
+          window.location.href = 'dashboard.html';
+        }
+      };
+
+      window.triggerCertificatePrint = function () {
+        document.title = activeCertFileName.replace(/\.pdf$/i, '');
+        window.print();
+      };
+
+      window.triggerCertificateDownload = function () {
+        document.title = activeCertFileName.replace(/\.pdf$/i, '');
+        const hintBar = document.getElementById('downloadHintBar');
+        const hintFn = document.getElementById('hintFileName');
+        if (hintFn) hintFn.textContent = activeCertFileName;
+        if (hintBar && !isEmbedded) hintBar.classList.remove('d-none');
+        window.print();
+      };
+
+      function showErrorState(heading, message) {
+        document.getElementById('certStage').classList.add('d-none');
+        document.getElementById('certErrorContainer').classList.remove('d-none');
+        document.getElementById('certErrorHeading').textContent = heading;
+        document.getElementById('certErrorMessage').textContent = message;
+        const barCertNo = document.getElementById('barCertNo');
+        if (barCertNo) barCertNo.textContent = 'Not Available';
+      }
+
+      function renderCertificate() {
+        if (!window.WildlifeCertService) {
+          showErrorState('Certificate Service Unavailable', 'Certificate generation engine failed to initialize.');
+          return;
+        }
+
+        const pkg = WildlifeCertService.getCertificatePackage(certType, appId, role);
+        if (!pkg || pkg.error) {
+          showErrorState(
+            pkg && pkg.code === 'NOT_FOUND' ? 'Application Record Not Found' : 'Certificate Not Available',
+            (pkg && pkg.message) || 'Certificate could not be generated.'
+          );
+          return;
+        }
+
+        const f = pkg.fields;
+        const meta = pkg.metadata;
+        activeCertFileName = meta.fileName;
+        document.title = activeCertFileName.replace(/\.pdf$/i, '');
+
+        // Control bar badges
+        const barCertNo = document.getElementById('barCertNo');
+        if (barCertNo) barCertNo.textContent = f.certificateNumber;
+        if (role === 'dept-admin') {
+          const ro = document.getElementById('barReadOnlyBadge');
+          if (ro) ro.classList.remove('d-none');
+        }
+        const backLbl = document.getElementById('backBtnLabel');
+        if (backLbl) {
+          if (role === 'zoo-admin') backLbl.textContent = 'Back to Zoo Admin';
+          else if (role === 'dept-admin') backLbl.textContent = 'Back to Dept Admin';
+          else backLbl.textContent = 'Back to Citizen Dashboard';
+        }
+
+        // Photo & Caption (Animal-specific priority; Red Panda for Red Panda adoption or non-animal Special Request)
+        const imgEl = document.getElementById('certAnimalImage');
+        const capTitleEl = document.getElementById('certPhotoCaptionTitle');
+        const capSubEl = document.getElementById('certPhotoCaptionSub');
+        if (imgEl) {
+          imgEl.src = pkg.visual.image;
+          imgEl.alt = pkg.visual.caption;
+        }
+
+        // Verification QR & Metadata
+        document.getElementById('certNumberDisplay').textContent = f.certificateNumber;
+        document.getElementById('certAppRefDisplay').textContent = f.applicationReference;
+        document.getElementById('certIssueDateDisplay').textContent = formatDisplayDate(f.issueDate);
+        document.getElementById('certQrContainer').innerHTML = renderDeterministicQrSvg(
+          `${f.certificateNumber}|${f.applicationReference}|${f.issueDate}|${f.contributionAmount}`
+        );
+
+        // Recipient
+        document.getElementById('certRecipientName').textContent = f.recipientName;
+        document.getElementById('certChannelBadge').textContent = `${f.channel || 'Citizen Portal'} • Verified Payment`;
+
+        const titleEl = document.getElementById('certMainTitle');
+        const recEl = document.getElementById('certRecognitionText');
+        const secTitleEl = document.getElementById('certDetailsSectionTitle');
+        const gridEl = document.getElementById('certDetailsGrid');
+        const appEl = document.getElementById('certAppreciationText');
+        const refLblEl = document.getElementById('certRefLabel');
+        const discEl = document.getElementById('certFooterDisclaimer');
+
+        if (pkg.type === 'adoption') {
+          titleEl.textContent = f.title;
+          titleEl.classList.remove('title-long');
+          refLblEl.textContent = 'Adoption Ref:';
+          secTitleEl.textContent = 'Animal & Adoption Sponsorship Details';
+
+          capTitleEl.textContent = f.animalSpecies ? `${f.animalName} (${f.animalSpecies})` : f.animalName;
+          capSubEl.textContent = `${pkg.visual.badge || 'Himalayan Wildlife'} • Himalayan Zoological Park`;
+
+          recEl.innerHTML = 'In recognition of your contribution and participation in the <strong>My Child from Wild</strong> initiative, supporting the care, welfare and conservation of wildlife at <strong>Himalayan Zoological Park, Gangtok, Sikkim</strong>.';
+
+          const rows = [
+            { label: 'Animal Name', value: escapeHtml(f.animalName) },
+            { label: 'Species', value: escapeHtml(f.animalSpecies || 'Himalayan Fauna'), cls: 'italic-species' }
+          ];
+          if (f.animalIdNo) {
+            rows.push({ label: 'Animal Identification No.', value: `<span class="font-monospace">${escapeHtml(f.animalIdNo)}</span>` });
+          }
+          rows.push({ label: 'Adoption Duration / Plan', value: escapeHtml(f.adoptionDuration) });
+          rows.push({ label: 'Contribution Amount', value: `₹${f.contributionAmount.toLocaleString('en-IN')}`, cls: 'amount-highlight' });
+          rows.push({ label: 'Adoption / Contribution Date', value: escapeHtml(formatDisplayDate(f.contributionDate)) });
+
+          gridEl.innerHTML = rows.map(r => `
+            <div class="cert-detail-item ${r.span ? 'full-span' : ''}">
+              <span class="cert-detail-label">${r.label}</span>
+              <span class="cert-detail-value ${r.cls || ''}">${r.value}</span>
+            </div>
+          `).join('');
+
+          appEl.innerHTML = '&ldquo;Thank you for becoming a guardian of wildlife. Your contribution helps strengthen our shared commitment to animal welfare and conservation.&rdquo;';
+          discEl.textContent = 'Recognises participation in the My Child from Wild adoption/sponsorship programme only and does not confer animal ownership. Prototype demonstration document.';
+        } else {
+          // SPECIAL REQUEST CERTIFICATE
+          titleEl.textContent = f.title;
+          titleEl.classList.add('title-long');
+          refLblEl.textContent = 'Special Request Ref:';
+          secTitleEl.textContent = 'Special Request Contribution Details';
+
+          if (pkg.visual.hasAnimalTarget) {
+            capTitleEl.textContent = pkg.visual.caption.split('—')[0].trim();
+            capSubEl.textContent = `${pkg.visual.badge || 'Himalayan Wildlife'} • Himalayan Zoological Park`;
+          } else {
+            capTitleEl.textContent = 'Red Panda — Programme Identity';
+            capSubEl.textContent = 'Himalayan Zoological Park, Gangtok, Sikkim';
+          }
+
+          recEl.innerHTML = 'In recognition of your valuable contribution towards supporting animal welfare, enrichment and conservation activities under the <strong>My Child from Wild</strong> initiative at <strong>Himalayan Zoological Park, Gangtok, Sikkim</strong>.';
+
+          const rows = [
+            { label: 'Special Request Type', value: escapeHtml(f.requestType), span: true }
+          ];
+
+          if (f.selectedTarget) {
+            rows.push({
+              label: f.hasAnimalTarget ? 'Selected Animal / Target' : 'Selected Programme Target',
+              value: escapeHtml(f.selectedTarget),
+              span: true
+            });
+          }
+
+          if (f.proposedDetail && f.proposedDetail !== f.selectedTarget) {
+            rows.push({
+              label: 'Contribution Purpose / Dedication',
+              value: escapeHtml(f.proposedDetail),
+              span: true
+            });
+          }
+
+          rows.push({ label: 'Contribution Amount', value: `₹${f.contributionAmount.toLocaleString('en-IN')}`, cls: 'amount-highlight' });
+          rows.push({ label: 'Contribution Date', value: escapeHtml(formatDisplayDate(f.contributionDate)) });
+
+          gridEl.innerHTML = rows.map(r => `
+            <div class="cert-detail-item ${r.span ? 'full-span' : ''}">
+              <span class="cert-detail-label">${r.label}</span>
+              <span class="cert-detail-value ${r.cls || ''}">${r.value}</span>
+            </div>
+          `).join('');
+
+          appEl.innerHTML = '&ldquo;Your support makes a meaningful contribution to wildlife care and conservation. Thank you for being part of the My Child from Wild initiative.&rdquo;';
+          discEl.textContent = 'Certificate title, wording, numbering format & signatory placeholder are proposed for prototype demonstration pending departmental confirmation.';
+        }
+
+        applyResponsiveScale();
+
+        if (params.get('autoPrint') === '1') {
+          setTimeout(() => window.triggerCertificatePrint(), 400);
+        } else if (params.get('autoDownload') === '1') {
+          setTimeout(() => window.triggerCertificateDownload(), 400);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', renderCertificate);
+    })();
+  </script>
+</body>
+</html>
