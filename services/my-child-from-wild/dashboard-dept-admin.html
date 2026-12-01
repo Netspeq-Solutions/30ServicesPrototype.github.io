@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="normal">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114b3f">
+  <meta name="description"
+    content="Department Admin Executive Monitoring - My Child from Wild, Forest and Environment Department, Government of Sikkim.">
+  <title>Department Executive Desk | My Child from Wild | Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Framework Standard CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+
+  <style>
+    html,
+    body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .gov-scenario-bar {
+      background: #092c25;
+      color: #e2e8f0;
+      font-size: 0.8125rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gov-nav-active {
+      background-color: var(--gov-primary-light, #e6f4ea) !important;
+      color: var(--gov-primary, #114b3f) !important;
+      font-weight: 700 !important;
+      border-left: 4px solid var(--gov-primary, #114b3f) !important;
+    }
+
+    .metric-card {
+      border: none;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .report-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .report-card:hover {
+      border-color: #114b3f;
+      background-color: #f8fafc;
+    }
+
+    .report-card.active {
+      border-color: #114b3f !important;
+      border-width: 2px !important;
+      background-color: #ecfdf5 !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 1.25rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -23px;
+      top: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #114b3f;
+      border: 3px solid #e6f4ea;
+    }
+  </style>
+</head>
+
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- Skip Links -->
+  <a class="gov-skip-link" href="#main-content">Skip to Main Content</a>
+
+  <!-- Top Tricolor Ribbon -->
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <!-- Reviewer Scenario Control Bar -->
+  <aside class="gov-scenario-bar" aria-label="Reviewer Scenario Controller">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark fw-bold px-2 py-0">PROTOTYPE DEMO</span>
+          <span class="small text-white-50 d-none d-md-inline">Role:</span>
+          <span class="badge bg-purple text-white fw-semibold" style="background-color: #6d28d9;">Department Admin
+            (Karma Loday Bhutia &bull; CCF Wildlife & HoD)</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="role-select.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-arrow-left-right me-1"></i>Switch Persona / Role
+          </a>
+          <a href="index.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-house me-1"></i>Service Landing Page
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Department Masthead -->
+  <header class="gov-header-wrapper" role="banner">
+    <div class="container-fluid px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Sikkim"
+            class="gov-emblem" style="height: 52px;">
+          <div>
+            <div class="gov-department-sub small text-muted">Office of the Chief Conservator of Forests (Wildlife)</div>
+            <div class="gov-department-title fs-5 fw-bold text-dark mb-0">Department Executive Monitoring Desk</div>
+            <div class="small text-muted">Forest and Environment Department &bull; Government of Sikkim</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark small">Karma Loday Bhutia</div>
+            <div class="text-muted" style="font-size: 0.75rem;">CCF (Wildlife) & Head of Department</div>
+          </div>
+          <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold"
+            style="width: 40px; height: 40px; background-color: #6d28d9;">
+            KL
+          </div>
+          <a href="role-select.html" class="btn btn-outline-secondary btn-sm" title="Log out">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <div class="container-fluid px-lg-4 py-4 flex-grow-1">
+    <div class="row g-4">
+
+      <!-- Sidebar Navigation -->
+      <aside class="col-lg-3 col-xl-2">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden sticky-top" style="top: 20px;">
+          <div class="card-header bg-white py-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-bar-chart-steps text-purple" style="color: #6d28d9;"></i>
+              <span class="fw-bold small text-dark text-uppercase">Executive Desk</span>
+            </div>
+          </div>
+          <div class="list-group list-group-flush small" id="dept-nav">
+            <button class="list-group-item list-group-item-action gov-nav-active py-2" data-tab="tab-dept-overview">
+              <i class="bi bi-speedometer2 me-2"></i>Executive Summary
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-dept-footfall">
+              <i class="bi bi-people me-2 text-primary"></i>Visitor Footfall
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-dept-revenue">
+              <i class="bi bi-cash-stack me-2 text-success"></i>Revenue & Donations
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-dept-queues">
+              <i class="bi bi-diagram-3 me-2 text-info"></i>Application Workflow Queues
+            </button>
+            <a href="reports.html?role=dept-admin" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>Reports
+            </a>
+            <!--<button class="list-group-item list-group-item-action py-2" data-tab="tab-dept-audit">
+              <i class="bi bi-journal-check me-2 text-warning"></i>Audit & Compliance
+            </button>-->
+            <a href="role-select.html" class="list-group-item list-group-item-action py-2 text-danger">
+              <i class="bi bi-power me-2"></i>Switch Role / Logout
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="col-lg-9 col-xl-10" id="main-content">
+
+        <!-- Tab 1: Executive Summary -->
+        <div id="tab-dept-overview" class="dept-view">
+
+          <!-- Consolidated Key Performance Counters -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-3">
+              <div class="metric-card p-4">
+                <div class="small text-muted mb-1">Total Conservation Revenue</div>
+                <div class="fs-3 fw-bold text-success" id="deptRevenue">₹1,13,765</div>
+                <div class="small text-muted">Tickets + Adoptions + CSR</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="metric-card p-4">
+                <div class="small text-muted mb-1">Total Animals Sponsored</div>
+                <div class="fs-3 fw-bold text-dark" id="deptFaunaCount">5 Species</div>
+                <div class="small text-success"><i class="bi bi-heart-fill me-1"></i>Active Guardianships</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="metric-card p-4">
+                <div class="small text-muted mb-1">Total Visitors Recorded</div>
+                <div class="fs-3 fw-bold text-primary" id="deptVisitorCount">14 Persons</div>
+                <div class="small text-muted">Bulbuley Sanctuary</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="metric-card p-4">
+                <div class="small text-muted mb-1">Fund Utilization Logged</div>
+                <div class="fs-3 fw-bold text-danger" id="deptExpenseCount">₹22,700</div>
+                <div class="small text-muted">Vouchers Reconciled</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts / High Level Panels -->
+          <div class="row g-4 mb-4">
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm rounded-3 bg-white p-4 h-100">
+                <h6 class="fw-bold text-dark mb-3"><i class="bi bi-pie-chart-fill me-2 text-success"></i>Revenue
+                  Distribution by Funding Stream</h6>
+                <div class="table-responsive">
+                  <table class="table table-bordered align-middle small mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Funding Stream</th>
+                        <th>Transactions</th>
+                        <th>Amount (₹)</th>
+                        <th>Share (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Wildlife Adoptions (Public & CSR)</strong></td>
+                        <td>5 Adoptions</td>
+                        <td class="fw-bold text-success">₹70,500</td>
+                        <td>62.0%</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Special Ceremonial Requests & Naming</strong></td>
+                        <td>3 Requests</td>
+                        <td class="fw-bold text-warning text-dark">₹42,500</td>
+                        <td>37.3%</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Entry Ticket Admissions</strong></td>
+                        <td>5 Bookings</td>
+                        <td class="fw-bold text-primary">₹765</td>
+                        <td>0.7%</td>
+                      </tr>
+                      <tr class="table-light fw-bold">
+                        <td>Total State Wildlife Fund Collection</td>
+                        <td>13 Transactions</td>
+                        <td class="text-success">₹1,13,765</td>
+                        <td>100.0%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="card border-0 shadow-sm rounded-3 bg-white p-4 h-100">
+                <h6 class="fw-bold text-dark mb-3"><i class="bi bi-shield-check me-2 text-primary"></i>Executive
+                  Compliance Checklist</h6>
+                <div class="list-group list-group-flush small">
+                  <div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                    <span>Gate Scanner Duplicate Prevention</span>
+                    <span class="badge bg-success">Active / 100% Pass</span>
+                  </div>
+                  <div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                    <span>Sponsor Wall Message Moderation</span>
+                    <span class="badge bg-success">Enforced</span>
+                  </div>
+                  <div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                    <span>Adoption Plaque Installation</span>
+                    <span class="badge bg-info text-dark">Current Qtr Completed</span>
+                  </div>
+                  <div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                    <span>Animal Health Status Registry</span>
+                    <span class="badge bg-success">Updated Today</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tab 2: Footfall -->
+        <div id="tab-dept-footfall" class="dept-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <h2 class="h5 fw-bold text-dark mb-2"><i class="bi bi-people me-2 text-primary"></i>Consolidated Visitor
+              Footfall Analytics</h2>
+            <p class="text-secondary small mb-3">Headcount analysis for Himalayan Zoological Park gate entries.</p>
+            <div class="alert alert-info small mb-0">Total visitors admitted this week: 14 persons across 5 bookings.
+              Peak entry between 10:00 AM and 01:30 PM.</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Revenue & Month-wise Fund Reporting -->
+        <div id="tab-dept-revenue" class="dept-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-cash-stack me-2 text-success"></i>Revenue &amp;
+                  Donation Utilization Audit</h2>
+                <p class="text-secondary small mb-0">Comprehensive reconciliation of state wildlife collections and feed
+                  voucher expenditures.</p>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <label class="small fw-bold text-secondary text-nowrap">Audit Period:</label>
+                <select class="form-select form-select-sm" id="deptRevenueMonthSelect"
+                  onchange="renderDeptMonthlyRevenue(this.value)">
+                  <option value="nov-2026" selected>November 2026 (Current Period)</option>
+                  <option value="oct-2026">October 2026</option>
+                  <option value="sep-2026">September 2026</option>
+                  <option value="all-fy">FY 2026-27 (Year-to-Date)</option>
+                </select>
+                <button class="btn btn-sm btn-outline-dark text-nowrap" onclick="window.print()"><i
+                    class="bi bi-printer me-1"></i>Print</button>
+              </div>
+            </div>
+
+            <!-- Fund Source Distinction & Reconciliation Cards -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-3">
+                <div class="p-3 bg-light-subtle border rounded-3 border-success-subtle h-100">
+                  <div class="small text-muted mb-1"><i class="bi bi-heart-fill text-success me-1"></i>Donor Fund
+                    Sources</div>
+                  <div class="fs-4 fw-bold text-success" id="deptMonthlyDonorFund">₹1,13,000</div>
+                  <div class="small text-muted" id="deptMonthlyDonorBreakdown">Adoptions: ₹70,500 | Special: ₹42,500
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="p-3 bg-light-subtle border rounded-3 border-primary-subtle h-100">
+                  <div class="small text-muted mb-1"><i class="bi bi-ticket-perforated text-primary me-1"></i>Gate
+                    Ticket Collection</div>
+                  <div class="fs-4 fw-bold text-primary" id="deptMonthlyTicketFund">₹765</div>
+                  <div class="small text-muted" id="deptMonthlyTicketBreakdown">Counter + Online Admissions</div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="p-3 bg-light-subtle border rounded-3 border-danger-subtle h-100">
+                  <div class="small text-muted mb-1"><i class="bi bi-receipt text-danger me-1"></i>Total Utilization
+                    (Expenses)</div>
+                  <div class="fs-4 fw-bold text-danger" id="deptMonthlyExpenses">₹22,700</div>
+                  <div class="small text-muted" id="deptMonthlyExpBreakdown">Feed, Veterinary &amp; Winter Care</div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="p-3 bg-light-subtle border rounded-3 border-dark-subtle h-100">
+                  <div class="small text-muted mb-1"><i class="bi bi-bank text-dark me-1"></i>Net Wildlife Fund Balance
+                  </div>
+                  <div class="fs-4 fw-bold text-dark" id="deptMonthlyNetBalance">₹91,065</div>
+                  <div class="small text-success fw-semibold"><i class="bi bi-shield-check me-1"></i>Verified
+                    Unencumbered Surplus</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mandatory Fund Source Distinction Compliance Note -->
+            <div class="alert alert-light border border-start border-4 border-success p-3 rounded-3 small mb-4">
+              <div class="fw-bold text-dark mb-1"><i class="bi bi-info-circle-fill text-success me-1"></i>Fund Source
+                Accounting Standard (No False Attribution)</div>
+              <div class="text-secondary">
+                Citizen wildlife adoptions and ceremonial special request contributions are held in a ring-fenced
+                <strong>Sikkim State Wildlife Welfare Trust Fund</strong> exclusively utilized for animal diet
+                supplements, veterinary vaccines, enclosure enrichment, and thermal heating. General gate entry ticket
+                collections are accounted separately under <strong>Forest Department Statutory Revenue Head</strong>.
+              </div>
+            </div>
+
+            <!-- Financial Transactions Matrix for Selected Month -->
+            <h3 class="h6 fw-bold text-dark mb-3"><i class="bi bi-table me-2 text-primary"></i>Selected Period Financial
+              Transactions &amp; Voucher Journal</h3>
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered table-hover align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Date</th>
+                    <th>Ref / Voucher No</th>
+                    <th>Funding Stream / Category</th>
+                    <th>Transaction Details</th>
+                    <th>Fund Source</th>
+                    <th>Inflow (+)</th>
+                    <th>Outflow (-)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="deptMonthlyTransactionsBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Month-by-Month Historical Reconciliation Ledger -->
+            <h3 class="h6 fw-bold text-dark mb-3"><i class="bi bi-calendar3 me-2 text-success"></i>Month-wise Wildlife
+              Welfare Fund Reconciliation Ledger (FY 2026-27)</h3>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Month</th>
+                    <th>Donor Collections (Adoptions + Special)</th>
+                    <th>Ticket Collections</th>
+                    <th>Total Gross Inflow</th>
+                    <th>Feed &amp; Care Expenses</th>
+                    <th>Closing Net Balance</th>
+                    <th>Audit Verification</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="table-success-subtle fw-semibold">
+                    <td><i class="bi bi-arrow-right-short text-success me-1"></i>November 2026 (Active)</td>
+                    <td class="text-success">₹1,13,000</td>
+                    <td class="text-primary">₹765</td>
+                    <td>₹1,13,765</td>
+                    <td class="text-danger">₹22,700</td>
+                    <td class="fw-bold text-dark">₹91,065</td>
+                    <td><span class="badge bg-success">Reconciled Live</span></td>
+                  </tr>
+                  <tr>
+                    <td>October 2026</td>
+                    <td class="text-success">₹95,000</td>
+                    <td class="text-primary">₹1,850</td>
+                    <td>₹96,850</td>
+                    <td class="text-danger">₹28,400</td>
+                    <td class="fw-bold text-dark">₹68,450</td>
+                    <td><span class="badge bg-secondary">Audited &amp; Closed</span></td>
+                  </tr>
+                  <tr>
+                    <td>September 2026</td>
+                    <td class="text-success">₹60,000</td>
+                    <td class="text-primary">₹1,420</td>
+                    <td>₹61,420</td>
+                    <td class="text-danger">₹21,000</td>
+                    <td class="fw-bold text-dark">₹40,420</td>
+                    <td><span class="badge bg-secondary">Audited &amp; Closed</span></td>
+                  </tr>
+                  <tr class="table-light fw-bold">
+                    <td>Total FY 2026-27 (Q2 &amp; Q3 YTD)</td>
+                    <td class="text-success">₹2,68,000</td>
+                    <td class="text-primary">₹4,035</td>
+                    <td>₹2,72,035</td>
+                    <td class="text-danger">₹72,100</td>
+                    <td class="text-dark">₹1,99,935</td>
+                    <td><span class="badge bg-primary">State Audit Certified</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab: Department Executive Reports (Read-Only) -->
+        <div id="tab-dept-reports" class="dept-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i
+                    class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>Report</h2>
+                <p class="text-secondary small mb-0">High-level executive oversight &amp; statutory compliance reports
+                  for Central Zoo Authority (CZA) and State Wildlife Board.</p>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-purple text-white px-3 py-2" style="background-color: #6d28d9;">
+                  <i class="bi bi-shield-lock me-1"></i>HoD &amp; CCF Executive Monitoring (Read-Only)
+                </span>
+                <button class="btn btn-sm btn-outline-dark" onclick="window.print()"><i
+                    class="bi bi-printer me-1"></i>Print Report</button>
+              </div>
+            </div>
+
+            <!-- Report Selector Grid -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="report-card p-3 active" id="dept-rep-card-daily-ticket"
+                  onclick="showDeptReport('rep-daily-ticket')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-calendar-day me-2 text-primary"></i>1. Daily
+                    Ticket Collection Report</div>
+                  <div class="small text-muted">Daily gate and counter collection audit</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="report-card p-3" id="dept-rep-card-visitor-footfall"
+                  onclick="showDeptReport('rep-visitor-footfall')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-people me-2 text-success"></i>2. Visitor Footfall
+                    &amp; Headcount</div>
+                  <div class="small text-muted">Adults, children, and student distribution</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="report-card p-3" id="dept-rep-card-adoption-ledger"
+                  onclick="showDeptReport('rep-adoption-ledger')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-heart me-2 text-danger"></i>3. Animal Adoption
+                    Ledger</div>
+                  <div class="small text-muted">All active adoption guardianships &amp; tiers</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="report-card p-3" id="dept-rep-card-donation-summary"
+                  onclick="showDeptReport('rep-donation-summary')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-cash-coin me-2 text-warning"></i>4. Total
+                    Donation &amp; CSR Summary</div>
+                  <div class="small text-muted">Aggregated funding from citizen &amp; corporate donors</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="report-card p-3" id="dept-rep-card-expense-util"
+                  onclick="showDeptReport('rep-expense-util')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-receipt me-2 text-info"></i>5. Expense &amp; Fund
+                    Utilization</div>
+                  <div class="small text-muted">Feed, veterinary, and enclosure maintenance</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="report-card p-3" id="dept-rep-card-special-req-log"
+                  onclick="showDeptReport('rep-special-req-log')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-stars me-2 text-purple"></i>6. Special Request
+                    &amp; Naming Audit</div>
+                  <div class="small text-muted">Offspring naming and safari approvals</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="report-card p-3" id="dept-rep-card-sponsor-wall"
+                  onclick="showDeptReport('rep-sponsor-wall')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-trophy me-2 text-warning"></i>7. Sponsor Wall
+                    Recognition Register</div>
+                  <div class="small text-muted">Live public citations and messages</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="report-card p-3" id="dept-rep-card-fauna-census"
+                  onclick="showDeptReport('rep-fauna-census')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-tree me-2 text-success"></i>8. Zoo Fauna Health
+                    &amp; Census</div>
+                  <div class="small text-muted">Captive breeding pairs and veterinary notes</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="report-card p-3" id="dept-rep-card-gate-reconcil"
+                  onclick="showDeptReport('rep-gate-reconcil')">
+                  <div class="fw-bold small text-dark"><i class="bi bi-qr-code me-2 text-primary"></i>9. Gate Operator
+                    Reconciliation</div>
+                  <div class="small text-muted">Shift audit per gate terminal</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Report Container -->
+            <div class="p-3 bg-light rounded-3 border" id="deptActiveReportBox">
+              <h3 class="h6 fw-bold text-dark mb-2" id="deptReportTitle">Daily Ticket Collection Report</h3>
+              <div class="small text-muted mb-3" id="deptReportSubtitle">Report Period: Current Financial Quarter
+                2026-27 &bull; Himalayan Zoological Park</div>
+              <div id="deptReportContent">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab 4: Audit & Certificate Issuance Monitoring -->
+        <div id="tab-dept-audit" class="dept-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-journal-check me-2 text-warning"></i>State
+                  Wildlife Board Compliance &amp; Certificate Audit</h2>
+                <p class="text-secondary small mb-0">Official compliance records and read-only monitoring register of
+                  issued My Child from Wild digital certificates.</p>
+              </div>
+              <span class="badge text-white px-3 py-2" style="background-color: #6d28d9;">
+                <i class="bi bi-shield-lock me-1"></i>Read-Only Executive Monitoring
+              </span>
+            </div>
+            <div class="alert alert-light border small mb-4">Annual CZA returns verified. All captive animals registered
+              with microchips and pedigree records. Certificate generation is restricted exclusively to confirmed paid /
+              authorised collection records.</div>
+
+            <!-- Read-Only Certificate Monitoring Register (Stage 05) -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <h3 class="h6 fw-bold text-dark mb-0"><i class="bi bi-award-fill me-2 text-success"></i>Issued &amp;
+                Pending Digital Certificates Monitoring Register</h3>
+              <span class="badge bg-success-subtle text-success border" id="deptCertCountBadge">0 Issued</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Certificate Number</th>
+                    <th>Application Ref</th>
+                    <th>Certificate Type</th>
+                    <th>Citizen / Donor Name</th>
+                    <th>Contribution</th>
+                    <th>Issue Date</th>
+                    <th>Status</th>
+                    <th class="text-end text-nowrap">Read-Only View</th>
+                  </tr>
+                </thead>
+                <tbody id="dept-cert-monitoring-tbody">
+                  <!-- Populated dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Department Monitoring Queues (Read-Only) -->
+        <div id="tab-dept-queues" class="dept-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-diagram-3 me-2 text-info"></i>State Application
+                  Processing &amp; Workflow Queues</h2>
+                <p class="text-secondary small mb-0">Executive real-time monitoring of all visitor ticketing, wildlife
+                  adoptions, and ceremonial special requests across the state portal.</p>
+              </div>
+              <span class="badge bg-purple text-white px-3 py-2" style="background-color: #6d28d9;">
+                <i class="bi bi-shield-lock me-1"></i>HoD &amp; CCF Executive View (Read-Only)
+              </span>
+            </div>
+
+            <!-- Queue Selector Pills -->
+            <ul class="nav nav-pills mb-3 gap-2" id="deptQueuePills" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active btn-sm" id="pills-dept-tickets-tab" data-bs-toggle="pill"
+                  data-bs-target="#pills-dept-tickets" type="button" role="tab">
+                  <i class="bi bi-ticket-perforated me-1"></i>Zoo Admission Tickets (<span
+                    id="deptTicketBadge">0</span>)
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link btn-sm" id="pills-dept-adoptions-tab" data-bs-toggle="pill"
+                  data-bs-target="#pills-dept-adoptions" type="button" role="tab">
+                  <i class="bi bi-heart me-1"></i>Wildlife Adoptions (<span id="deptAdoptionBadge">0</span>)
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link btn-sm" id="pills-dept-requests-tab" data-bs-toggle="pill"
+                  data-bs-target="#pills-dept-requests" type="button" role="tab">
+                  <i class="bi bi-stars me-1"></i>Special Ceremonial Requests (<span id="deptRequestBadge">0</span>)
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="deptQueueTabContent">
+              <!-- Sub-queue 1: Tickets -->
+              <div class="tab-pane fade show active" id="pills-dept-tickets" role="tabpanel">
+                <div class="table-responsive">
+                  <table class="table table-bordered table-hover align-middle small mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Ticket No</th>
+                        <th>Booking Date</th>
+                        <th>Visit Date</th>
+                        <th>Visitor Name</th>
+                        <th>Persons</th>
+                        <th>Total Amount</th>
+                        <th>Gate Status</th>
+                        <th>Gate Audit</th>
+                        <th>Inspection</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dept-tickets-queue-tbody">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Sub-queue 2: Adoptions -->
+              <div class="tab-pane fade" id="pills-dept-adoptions" role="tabpanel">
+                <div class="table-responsive">
+                  <table class="table table-bordered table-hover align-middle small mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Adoption ID</th>
+                        <th>Date</th>
+                        <th>Donor Name &amp; Entity</th>
+                        <th>Adopted Species</th>
+                        <th>Tier / Duration</th>
+                        <th>Amount</th>
+                        <th>Message Status</th>
+                        <th>Certificate</th>
+                        <th>Inspection</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dept-adoptions-queue-tbody">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Sub-queue 3: Special Requests -->
+              <div class="tab-pane fade" id="pills-dept-requests" role="tabpanel">
+                <div class="table-responsive">
+                  <table class="table table-bordered table-hover align-middle small mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Request ID</th>
+                        <th>Date</th>
+                        <th>Applicant</th>
+                        <th>Category</th>
+                        <th>Target / Proposed Name</th>
+                        <th>Contribution</th>
+                        <th>Workflow Status</th>
+                        <th>Admin Remarks</th>
+                        <th>Inspection</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dept-requests-queue-tbody">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- MODAL: Department Admin Read-Only Application Inspection -->
+  <div class="modal fade" id="modalDeptAppInspection" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header text-white py-3" style="background-color: #4c1d95;">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check text-warning fs-5"></i>
+            <div>
+              <h5 class="modal-title fs-6 fw-bold mb-0" id="daiModalTitle">Department Executive Scrutiny Desk</h5>
+              <div class="small text-white-50">Head of Forest Force &bull; CCF Wildlife Oversight (Read-Only)</div>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Overview Card -->
+          <div class="card bg-light border-0 rounded-3 p-3 mb-3">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-4">
+                <span class="small text-muted text-uppercase fw-semibold" style="font-size:0.7rem;">Application / Record
+                  ID</span>
+                <div class="fw-bold fs-6 text-dark" id="daiRecordId">-</div>
+                <div class="small text-muted" id="daiRecordType">-</div>
+              </div>
+              <div class="col-md-5">
+                <span class="small text-muted text-uppercase fw-semibold" style="font-size:0.7rem;">Primary Party</span>
+                <div class="fw-bold text-dark" id="daiParty">-</div>
+                <div class="small text-muted" id="daiContact">-</div>
+              </div>
+              <div class="col-md-3 text-md-end">
+                <span class="small text-muted text-uppercase fw-semibold" style="font-size:0.7rem;">Workflow
+                  Status</span>
+                <div id="daiStatusBadge"><span class="badge bg-secondary">-</span></div>
+                <div class="small text-success fw-bold mt-1" id="daiAmount">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fields Breakdown -->
+          <div class="table-responsive mb-3">
+            <table class="table table-sm table-bordered align-middle small mb-0 bg-white">
+              <tbody id="daiFieldsTable">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Chronological Timeline -->
+          <div class="mb-3">
+            <h6 class="fw-bold text-dark mb-2 small text-uppercase" style="letter-spacing: 0.5px;">
+              <i class="bi bi-clock-history me-1 text-primary"></i>Operational Lifecycle &amp; Audit Trail
+            </h6>
+            <div class="timeline ps-3 border-start border-2 ms-2" id="daiTimeline"
+              style="border-color: #6d28d9 !important;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer py-2 bg-light d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span id="daiFooterCertBtn"></span>
+            <span class="small text-muted"><i class="bi bi-info-circle me-1"></i>Executive read-only monitoring
+              record.</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory Footer -->
+  <footer class="gov-footer-wrapper mt-auto py-3 bg-dark text-white-50" role="contentinfo">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+        <div>&copy; 2026 Forest and Environment Department, Government of Sikkim. Executive Desk.</div>
+        <div>Himalayan Zoological Park, Bulbuley, Gangtok &bull; GIGW 3.0 Standard</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/accessibility.js"></script>
+  <script src="wildlife-data.js"></script>
+  <script src="certificate-service.js"></script>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.dept-view').forEach(v => v.classList.add('d-none'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('d-none');
+
+      document.querySelectorAll('#dept-nav .list-group-item').forEach(btn => {
+        btn.classList.remove('gov-nav-active');
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.classList.add('gov-nav-active');
+        }
+      });
+    }
+
+    document.querySelectorAll('#dept-nav button[data-tab]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        switchTab(this.getAttribute('data-tab'));
+      });
+    });
+
+    function renderDeptExecutiveDashboard() {
+      if (!window.WildlifeData) return;
+      const tickets = WildlifeData.getTickets();
+      const adoptions = WildlifeData.getAdoptions();
+      const requests = WildlifeData.getSpecialRequests();
+      const expenses = WildlifeData.getExpenses();
+
+      // Aggregate Metrics
+      let totalTicketRev = 0;
+      let totalVisitors = 0;
+      tickets.forEach(t => {
+        totalTicketRev += (t.totalAmount || 0);
+        totalVisitors += ((t.adults || 0) + (t.children || 0) + (t.students || 0));
+      });
+
+      let totalAdoptionRev = 0;
+      let paidAdoptionsCount = 0;
+      adoptions.forEach(a => {
+        if (WildlifeData.isEligibleForCertificate('adoption', a)) {
+          totalAdoptionRev += (a.amount || 0);
+          paidAdoptionsCount++;
+        }
+      });
+
+      let totalRequestRev = 0;
+      requests.forEach(r => {
+        if (WildlifeData.isEligibleForCertificate('special_request', r)) {
+          totalRequestRev += (r.donationAmount || 0);
+        }
+      });
+
+      let totalExp = 0;
+      expenses.forEach(e => { totalExp += (e.amount || 0); });
+
+      const grandTotalRevenue = totalTicketRev + totalAdoptionRev + totalRequestRev;
+
+      if (document.getElementById('deptRevenue')) document.getElementById('deptRevenue').textContent = `₹${grandTotalRevenue.toLocaleString()}`;
+      if (document.getElementById('deptFaunaCount')) document.getElementById('deptFaunaCount').textContent = `${paidAdoptionsCount} Fauna Guardians`;
+      if (document.getElementById('deptVisitorCount')) document.getElementById('deptVisitorCount').textContent = `${totalVisitors} Persons`;
+      if (document.getElementById('deptExpenseCount')) document.getElementById('deptExpenseCount').textContent = `₹${totalExp.toLocaleString()}`;
+
+      // Badges
+      if (document.getElementById('deptTicketBadge')) document.getElementById('deptTicketBadge').textContent = tickets.length;
+      if (document.getElementById('deptAdoptionBadge')) document.getElementById('deptAdoptionBadge').textContent = adoptions.length;
+      if (document.getElementById('deptRequestBadge')) document.getElementById('deptRequestBadge').textContent = requests.length;
+
+      // Render Queues
+      // 1. Tickets
+      const ticketTbody = document.getElementById('dept-tickets-queue-tbody');
+      if (ticketTbody) {
+        ticketTbody.innerHTML = tickets.map(t => `
+          <tr>
+            <td class="fw-bold text-primary">${t.ticketNo}</td>
+            <td>${t.bookingDate}</td>
+            <td>${t.visitDate}</td>
+            <td><strong>${t.visitorName}</strong><div class="small text-muted">${t.phone || ''}</div></td>
+            <td>${t.adults}A, ${t.children}C, ${t.students}S</td>
+            <td class="fw-bold text-success">₹${t.totalAmount}</td>
+            <td><span class="badge ${t.status === 'Verified' ? 'bg-primary' : (t.status === 'Valid' ? 'bg-success' : 'bg-secondary')}">${t.status}</span></td>
+            <td class="small text-secondary">${t.verifiedAt ? `${t.verifiedAt}<br>${t.verifiedBy}` : 'Pending scan'}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary py-0 px-2" onclick="openDeptAppInspection('ticket', '${t.ticketNo}')" title="Inspect Full Record & Audit History">
+                <i class="bi bi-eye me-1"></i>Inspect
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // 2. Adoptions (Read-Only Monitoring + Read-Only Certificate View)
+      const adoptTbody = document.getElementById('dept-adoptions-queue-tbody');
+      if (adoptTbody) {
+        adoptTbody.innerHTML = adoptions.map(a => {
+          const certEligible = WildlifeData.isEligibleForCertificate('adoption', a) && a.certificateNo;
+          return `
+          <tr>
+            <td class="fw-bold text-success">${a.adoptionId}</td>
+            <td>${a.applicationDate}</td>
+            <td><strong>${a.donorName}</strong><div class="small text-muted">${a.donorType || 'Individual'}</div></td>
+            <td>${a.animalName}</td>
+            <td>${a.durationLabel}</td>
+            <td>
+              <div class="fw-bold text-success">₹${(a.amount || 0).toLocaleString()}</div>
+              <span class="badge ${certEligible ? 'bg-success-subtle text-success border' : 'bg-warning-subtle text-warning-emphasis border'}" style="font-size:0.65rem;">${a.paymentStatus || 'Paid'}</span>
+            </td>
+            <td><span class="badge ${a.messageStatus === 'Approved' ? 'bg-success' : (a.messageStatus === 'Pending Approval' ? 'bg-warning text-dark' : 'bg-danger')}">${a.messageStatus}</span></td>
+            <td>
+              ${certEligible
+              ? `<span class="badge bg-success-subtle text-success border font-monospace">${a.certificateNo}</span><div class="small text-muted" style="font-size:0.65rem;">Issued: ${a.certificateIssueDate || a.applicationDate}</div>`
+              : `<span class="badge bg-secondary-subtle text-secondary border">Not Generated</span>`}
+            </td>
+            <td class="text-end text-nowrap">
+              <div class="d-inline-flex align-items-center gap-1">
+                ${certEligible
+              ? `<button class="btn btn-sm btn-outline-success py-0 px-2" onclick="WildlifeCertService.openCertificateModal('adoption', '${a.adoptionId}', 'dept-admin')" title="View Issued Certificate (Read-Only)">
+                       <i class="bi bi-award me-1"></i>View Cert
+                     </button>`
+              : ''}
+                <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="openDeptAppInspection('adoption', '${a.adoptionId}')" title="Inspect Guardianship Audit">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+        }).join('');
+      }
+
+      // 3. Special Requests (Read-Only Monitoring + Read-Only Certificate View)
+      const reqTbody = document.getElementById('dept-requests-queue-tbody');
+      if (reqTbody) {
+        reqTbody.innerHTML = requests.map(r => {
+          let badgeClass = 'bg-secondary';
+          if (r.status === 'Approved') badgeClass = 'bg-success';
+          else if (r.status === 'Under Review') badgeClass = 'bg-warning text-dark';
+          else if (r.status === 'Scheduled') badgeClass = 'bg-primary';
+          else if (r.status === 'Completed') badgeClass = 'bg-info text-dark';
+          else if (r.status === 'Clarification Required' || r.status === 'Payment Failed' || r.status === 'Rejected') badgeClass = 'bg-danger';
+
+          const certEligible = WildlifeData.isEligibleForCertificate('special_request', r) && r.certificateNo;
+
+          return `
+            <tr>
+              <td>
+                <div class="fw-bold text-dark">${r.requestId}</div>
+                ${certEligible
+              ? `<div class="mt-1"><span class="badge bg-success-subtle text-success border font-monospace" style="font-size:0.68rem;">${r.certificateNo}</span></div>`
+              : `<div class="mt-1"><span class="badge bg-secondary-subtle text-secondary border" style="font-size:0.68rem;">Not Generated</span></div>`}
+              </td>
+              <td>${r.requestDate}</td>
+              <td><strong>${r.applicantName}</strong><div class="small text-muted">${r.phone || ''}</div></td>
+              <td><span class="badge bg-info text-dark">${r.requestTypeLabel || r.requestType}</span></td>
+              <td><strong>${r.proposedName || r.animalTarget}</strong><div class="small text-muted">${r.animalTarget || ''}</div></td>
+              <td>
+                <div class="fw-bold text-success">₹${(r.donationAmount || 0).toLocaleString()}</div>
+                <span class="badge ${certEligible ? 'bg-success-subtle text-success border' : 'bg-danger-subtle text-danger border'}" style="font-size:0.65rem;">${r.paymentStatus || 'Paid'}</span>
+              </td>
+              <td><span class="badge ${badgeClass}">${r.status}</span></td>
+              <td class="small text-secondary" style="max-width: 220px;">${r.adminRemarks || 'Under review'}</td>
+              <td class="text-end text-nowrap">
+                <div class="d-inline-flex align-items-center gap-1">
+                  ${certEligible
+              ? `<button class="btn btn-sm btn-outline-success py-0 px-2" onclick="WildlifeCertService.openCertificateModal('special_request', '${r.requestId}', 'dept-admin')" title="View Issued Certificate (Read-Only)">
+                         <i class="bi bi-award me-1"></i>View Cert
+                       </button>`
+              : ''}
+                  <button class="btn btn-sm btn-outline-dark py-0 px-2" onclick="openDeptAppInspection('request', '${r.requestId}')" title="Inspect Lifecycle History">
+                    <i class="bi bi-eye me-1"></i>Inspect
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // 4. Certificate Issuance Monitoring Register (Tab 4 Audit — Read-Only)
+      const certMonTbody = document.getElementById('dept-cert-monitoring-tbody');
+      if (certMonTbody) {
+        const issuedCerts = WildlifeData.getCertificates ? WildlifeData.getCertificates() : [];
+        const certCountBadge = document.getElementById('deptCertCountBadge');
+        if (certCountBadge) certCountBadge.textContent = `${issuedCerts.length} Issued`;
+
+        const pendingRows = [];
+        adoptions.filter(a => !WildlifeData.isEligibleForCertificate('adoption', a)).forEach(a => {
+          pendingRows.push({
+            certificateNumber: null,
+            applicationId: a.adoptionId,
+            certificateType: 'Adoption Certificate',
+            applicantName: a.donorName,
+            contributionAmount: a.amount || 0,
+            issueDate: '—',
+            documentStatus: `Not Generated (${a.paymentStatus || 'Pending'})`,
+            recordKind: 'adoption',
+            eligible: false
+          });
+        });
+        requests.filter(r => !WildlifeData.isEligibleForCertificate('special_request', r)).forEach(r => {
+          pendingRows.push({
+            certificateNumber: null,
+            applicationId: r.requestId,
+            certificateType: 'Special Request Certificate',
+            applicantName: r.applicantName,
+            contributionAmount: r.donationAmount || 0,
+            issueDate: '—',
+            documentStatus: `Not Generated (${r.paymentStatus || 'Pending'})`,
+            recordKind: 'special_request',
+            eligible: false
+          });
+        });
+
+        const allRows = [
+          ...issuedCerts.map(c => Object.assign({ eligible: true }, c)),
+          ...pendingRows
+        ];
+
+        certMonTbody.innerHTML = allRows.map(c => `
+          <tr>
+            <td>${c.certificateNumber ? `<span class="badge bg-success-subtle text-success border font-monospace">${c.certificateNumber}</span>` : '<span class="text-muted small">—</span>'}</td>
+            <td class="fw-semibold font-monospace">${c.applicationId}</td>
+            <td><span class="badge ${c.recordKind === 'adoption' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-dark'} border">${c.certificateType}</span></td>
+            <td><strong>${c.applicantName}</strong></td>
+            <td class="fw-bold text-success">₹${(c.contributionAmount || 0).toLocaleString()}</td>
+            <td>${c.issueDate}</td>
+            <td><span class="badge ${c.eligible ? 'bg-success' : 'bg-secondary'}">${c.documentStatus}</span></td>
+            <td class="text-end text-nowrap">
+              ${c.eligible
+            ? `<button class="btn btn-sm btn-outline-success py-0 px-2" onclick="WildlifeCertService.openCertificateModal('${c.recordKind}', '${c.applicationId}', 'dept-admin')" title="View Certificate (Read-Only)">
+                     <i class="bi bi-eye me-1"></i>View
+                   </button>`
+            : `<span class="small text-muted"><i class="bi bi-lock me-1"></i>Not Issued</span>`}
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function openDeptAppInspection(type, id) {
+      if (!window.WildlifeData) return;
+      const modalEl = document.getElementById('modalDeptAppInspection');
+      if (!modalEl) return;
+
+      const titleEl = document.getElementById('daiModalTitle');
+      const recordIdEl = document.getElementById('daiRecordId');
+      const recordTypeEl = document.getElementById('daiRecordType');
+      const partyEl = document.getElementById('daiParty');
+      const contactEl = document.getElementById('daiContact');
+      const statusBadgeEl = document.getElementById('daiStatusBadge');
+      const amountEl = document.getElementById('daiAmount');
+      const fieldsTable = document.getElementById('daiFieldsTable');
+      const timelineCont = document.getElementById('daiTimeline');
+      const footerBtnElReset = document.getElementById('daiFooterCertBtn');
+      if (footerBtnElReset) footerBtnElReset.innerHTML = '';
+
+      if (type === 'ticket') {
+        const t = WildlifeData.getTicketByNo(id);
+        if (!t) return;
+
+        titleEl.textContent = 'Zoo Admission Ticket • Executive Scrutiny';
+        recordIdEl.textContent = t.ticketNo;
+        recordTypeEl.textContent = 'Gate Admission Pass';
+        partyEl.textContent = t.visitorName;
+        contactEl.textContent = `${t.phone} • ${t.email || 'N/A'}`;
+        statusBadgeEl.innerHTML = `<span class="badge ${t.status === 'Verified' ? 'bg-primary' : (t.status === 'Valid' ? 'bg-success' : 'bg-secondary')}">${t.status}</span>`;
+        amountEl.textContent = `₹${t.totalAmount} (${t.paymentStatus || 'Paid'})`;
+
+        fieldsTable.innerHTML = `
+          <tr><th class="bg-light text-muted" style="width:30%;">Validity Date</th><td><strong>${t.visitDate}</strong> (Booked: ${t.bookingDate})</td></tr>
+          <tr><th class="bg-light text-muted">Visitor Headcount</th><td>${t.adults} Adults, ${t.children} Children, ${t.students} Students</td></tr>
+          <tr><th class="bg-light text-muted">Channel &amp; Mode</th><td>${t.channel} • ${t.paymentMode}</td></tr>
+          <tr><th class="bg-light text-muted">Gate Audit</th><td>${t.verifiedAt ? `Verified on ${t.verifiedAt} by ${t.verifiedBy}` : 'Pending barcode verification at Entrance Gate'}</td></tr>
+        `;
+
+        const history = (t.history && t.history.length) ? t.history : [
+          { timestamp: t.bookingDate + ' 10:00', actor: t.visitorName, role: 'Visitor', action: 'Online Ticket Issued', remarks: 'Paid online.' }
+        ];
+
+        timelineCont.innerHTML = history.map(h => `
+          <div class="timeline-item">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-dark">${h.action}</span>
+              <span class="small text-muted">${h.timestamp}</span>
+            </div>
+            <div class="small text-muted mb-1"><i class="bi bi-person-badge me-1"></i>${h.actor} <span class="badge bg-light text-dark border ms-1">${h.role}</span></div>
+            <div class="small text-secondary bg-white p-2 rounded border">${h.remarks}</div>
+          </div>
+        `).join('');
+
+      } else if (type === 'adoption') {
+        const a = WildlifeData.getAdoptionById(id);
+        if (!a) return;
+
+        titleEl.textContent = 'Wildlife Adoption Guardianship • Executive Scrutiny';
+        recordIdEl.textContent = a.adoptionId;
+        recordTypeEl.textContent = a.animalName;
+        partyEl.textContent = a.donorName;
+        contactEl.textContent = `${a.donorType || 'Individual'} • ${a.phone}`;
+        statusBadgeEl.innerHTML = `<span class="badge ${a.messageStatus === 'Approved' ? 'bg-success' : (a.messageStatus === 'Pending Approval' ? 'bg-warning text-dark' : 'bg-danger')}">Message: ${a.messageStatus}</span>`;
+        const certEligible = WildlifeData.isEligibleForCertificate('adoption', a) && a.certificateNo;
+        amountEl.textContent = `₹${(a.amount || 0).toLocaleString()} (${a.paymentStatus || 'Paid'})`;
+
+        fieldsTable.innerHTML = `
+          <tr><th class="bg-light text-muted" style="width:30%;">Sponsored Fauna</th><td><strong>${a.animalName}</strong> <span class="badge bg-success-subtle text-success ms-1">${a.animalBadge || ''}</span></td></tr>
+          <tr><th class="bg-light text-muted">Tier &amp; Validity</th><td>${a.durationLabel} • Valid: ${a.startDate || a.applicationDate} to ${a.endDate || 'N/A'}</td></tr>
+          <tr><th class="bg-light text-muted">Certificate Number &amp; Status</th><td>${certEligible ? `<span class="badge bg-success-subtle text-success border font-monospace">${a.certificateNo}</span> <span class="badge bg-success ms-1">Issued (${a.certificateIssueDate || a.applicationDate})</span>` : '<span class="badge bg-secondary-subtle text-secondary border">Not Generated (Payment Pending)</span>'}</td></tr>
+          <tr><th class="bg-light text-muted">Donor Recognition Message</th><td><div class="fst-italic text-secondary">"${a.donorMessage || 'Supporter of Sikkim Wildlife'}"</div></td></tr>
+          <tr><th class="bg-light text-muted">Curator Remarks</th><td><div class="text-primary">${a.adminRemarks || 'Under review'}</div></td></tr>
+        `;
+
+        const footerBtnEl = document.getElementById('daiFooterCertBtn');
+        if (footerBtnEl) {
+          footerBtnEl.innerHTML = certEligible
+            ? `<button type="button" class="btn btn-sm btn-outline-success" onclick="bootstrap.Modal.getInstance(document.getElementById('modalDeptAppInspection')).hide(); WildlifeCertService.openCertificateModal('adoption', '${a.adoptionId}', 'dept-admin');"><i class="bi bi-award me-1"></i>View Certificate (Read-Only)</button>`
+            : '';
+        }
+
+        const history = (a.history && a.history.length) ? a.history : [
+          { timestamp: a.applicationDate + ' 10:00', actor: a.donorName, role: 'Donor', action: 'Adoption Registered', remarks: 'Paid contribution.' }
+        ];
+
+        timelineCont.innerHTML = history.map(h => `
+          <div class="timeline-item">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-dark">${h.action}</span>
+              <span class="small text-muted">${h.timestamp}</span>
+            </div>
+            <div class="small text-muted mb-1"><i class="bi bi-person-badge me-1"></i>${h.actor} <span class="badge bg-light text-dark border ms-1">${h.role}</span></div>
+            <div class="small text-secondary bg-white p-2 rounded border">${h.remarks}</div>
+          </div>
+        `).join('');
+
+      } else if (type === 'request') {
+        const r = WildlifeData.getRequestById(id);
+        if (!r) return;
+
+        const certEligible = WildlifeData.isEligibleForCertificate('special_request', r) && r.certificateNo;
+        titleEl.textContent = 'Special Ceremonial Request • Executive Scrutiny';
+        recordIdEl.textContent = r.requestId;
+        recordTypeEl.textContent = r.requestTypeLabel || 'Ceremonial Request';
+        partyEl.textContent = r.applicantName;
+        contactEl.textContent = `${r.phone} • ${r.email || 'N/A'}`;
+        statusBadgeEl.innerHTML = `<span class="badge ${r.status === 'Approved' ? 'bg-success' : (r.status === 'Under Review' ? 'bg-warning text-dark' : (r.status === 'Payment Failed' ? 'bg-danger' : 'bg-secondary'))}">${r.status}</span>`;
+        amountEl.textContent = `₹${(r.donationAmount || 0).toLocaleString()} (${r.paymentStatus || 'Paid'})`;
+
+        fieldsTable.innerHTML = `
+          <tr><th class="bg-light text-muted" style="width:30%;">Request Category</th><td><span class="badge bg-info text-dark">${r.requestTypeLabel || r.requestType}</span></td></tr>
+          <tr><th class="bg-light text-muted">Target Specimen / Facility</th><td><strong>${r.animalTarget || 'Bulbuley Sanctuary'}</strong></td></tr>
+          <tr><th class="bg-light text-muted">Proposed Name / Details</th><td><strong class="text-success fs-6">${r.proposedName || 'N/A'}</strong></td></tr>
+          <tr><th class="bg-light text-muted">Certificate Number &amp; Status</th><td>${certEligible ? `<span class="badge bg-success-subtle text-success border font-monospace">${r.certificateNo}</span> <span class="badge bg-success ms-1">Issued (${r.certificateIssueDate || r.requestDate})</span>` : '<span class="badge bg-secondary-subtle text-secondary border">Not Generated (Payment Not Confirmed)</span>'}</td></tr>
+          <tr><th class="bg-light text-muted">Curator &amp; Board Action</th><td><div class="text-primary fw-semibold">${r.adminRemarks || 'Under review'}</div></td></tr>
+        `;
+
+        const footerBtnEl = document.getElementById('daiFooterCertBtn');
+        if (footerBtnEl) {
+          footerBtnEl.innerHTML = certEligible
+            ? `<button type="button" class="btn btn-sm btn-outline-success" onclick="bootstrap.Modal.getInstance(document.getElementById('modalDeptAppInspection')).hide(); WildlifeCertService.openCertificateModal('special_request', '${r.requestId}', 'dept-admin');"><i class="bi bi-award me-1"></i>View Certificate (Read-Only)</button>`
+            : '';
+        }
+
+        const history = (r.history && r.history.length) ? r.history : [
+          { timestamp: r.requestDate + ' 10:00', actor: r.applicantName, role: 'Applicant', action: 'Request Submitted', remarks: 'Application registered.' }
+        ];
+
+        timelineCont.innerHTML = history.map(h => `
+          <div class="timeline-item">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-dark">${h.action}</span>
+              <span class="small text-muted">${h.timestamp}</span>
+            </div>
+            <div class="small text-muted mb-1"><i class="bi bi-person-badge me-1"></i>${h.actor} <span class="badge bg-light text-dark border ms-1">${h.role}</span></div>
+            <div class="small text-secondary bg-white p-2 rounded border">${h.remarks}</div>
+          </div>
+        `).join('');
+      }
+
+      new bootstrap.Modal(modalEl).show();
+    }
+
+    // Month-wise Fund Collection & Utilization Reporting
+    function renderDeptMonthlyRevenue(monthKey) {
+      if (!window.WildlifeData) return;
+      const key = monthKey || 'nov-2026';
+
+      const donorEl = document.getElementById('deptMonthlyDonorFund');
+      const donorBreakdownEl = document.getElementById('deptMonthlyDonorBreakdown');
+      const ticketEl = document.getElementById('deptMonthlyTicketFund');
+      const ticketBreakdownEl = document.getElementById('deptMonthlyTicketBreakdown');
+      const expEl = document.getElementById('deptMonthlyExpenses');
+      const expBreakdownEl = document.getElementById('deptMonthlyExpBreakdown');
+      const netEl = document.getElementById('deptMonthlyNetBalance');
+      const tbody = document.getElementById('deptMonthlyTransactionsBody');
+      if (!tbody) return;
+
+      const adoptions = WildlifeData.getAdoptions();
+      const requests = WildlifeData.getSpecialRequests();
+      const expenses = WildlifeData.getExpenses();
+      const tickets = WildlifeData.getTickets();
+
+      let donorTotal = 0;
+      let ticketTotal = 0;
+      let expTotal = 0;
+      let netTotal = 0;
+      let rowsHtml = '';
+
+      if (key === 'nov-2026') {
+        donorTotal = 113000;
+        ticketTotal = 765;
+        expTotal = 22700;
+        netTotal = 91065;
+
+        if (donorEl) donorEl.textContent = '₹1,13,000';
+        if (donorBreakdownEl) donorBreakdownEl.textContent = 'Adoptions: ₹70,500 | Special: ₹42,500';
+        if (ticketEl) ticketEl.textContent = '₹765';
+        if (ticketBreakdownEl) ticketBreakdownEl.textContent = '5 Bookings (14 Visitors)';
+        if (expEl) expEl.textContent = '₹22,700';
+        if (expBreakdownEl) expBreakdownEl.textContent = '4 Vouchers (Feed & Heating)';
+        if (netEl) netEl.textContent = '₹91,065';
+
+        // Build live journal for November 2026
+        rowsHtml = `
+          ${adoptions.map(a => `
+            <tr>
+              <td>${a.applicationDate}</td>
+              <td><code>${a.adoptionId}</code></td>
+              <td><span class="badge bg-success-subtle text-success border">Wildlife Adoption</span></td>
+              <td><strong>${a.donorName}</strong> (${a.animalName})</td>
+              <td><span class="badge bg-light text-dark border">Public Adoption Pool</span></td>
+              <td class="fw-bold text-success">+₹${(a.amount || 0).toLocaleString()}</td>
+              <td class="text-muted">-</td>
+              <td><span class="badge bg-success">Reconciled</span></td>
+            </tr>
+          `).join('')}
+          ${requests.map(r => `
+            <tr>
+              <td>${r.requestDate}</td>
+              <td><code>${r.requestId}</code></td>
+              <td><span class="badge bg-warning-subtle text-dark border">Special Request</span></td>
+              <td><strong>${r.applicantName}</strong> (${r.animalTarget || 'Enclosure'})</td>
+              <td><span class="badge bg-light text-dark border">Special Request Pool</span></td>
+              <td class="fw-bold text-success">+₹${(r.donationAmount || 0).toLocaleString()}</td>
+              <td class="text-muted">-</td>
+              <td><span class="badge bg-success">Reconciled</span></td>
+            </tr>
+          `).join('')}
+          <tr>
+            <td>2026-11-28</td>
+            <td><code>GATE-ADMIT-NOV</code></td>
+            <td><span class="badge bg-primary-subtle text-primary border">Gate Ticket Admissions</span></td>
+            <td>Gate admissions &amp; vehicle parking collections (5 Bookings)</td>
+            <td><span class="badge bg-light text-dark border">Statutory Gate Head</span></td>
+            <td class="fw-bold text-primary">+₹765</td>
+            <td class="text-muted">-</td>
+            <td><span class="badge bg-success">Reconciled</span></td>
+          </tr>
+          ${expenses.map(e => `
+            <tr class="table-light">
+              <td>${e.expenseDate}</td>
+              <td><code>${e.voucherRef || e.expenseId}</code></td>
+              <td><span class="badge bg-danger-subtle text-danger border">${e.category}</span></td>
+              <td>${e.description}</td>
+              <td><span class="badge bg-light text-dark border">${e.donorFundSource}</span></td>
+              <td class="text-muted">-</td>
+              <td class="fw-bold text-danger">-₹${(e.amount || 0).toLocaleString()}</td>
+              <td><span class="badge bg-dark">Voucher Settled</span></td>
+            </tr>
+          `).join('')}
+        `;
+      } else if (key === 'oct-2026') {
+        if (donorEl) donorEl.textContent = '₹95,000';
+        if (donorBreakdownEl) donorBreakdownEl.textContent = 'Adoptions: ₹65,000 | Special: ₹30,000';
+        if (ticketEl) ticketEl.textContent = '₹1,850';
+        if (ticketBreakdownEl) ticketBreakdownEl.textContent = '12 Bookings (38 Visitors)';
+        if (expEl) expEl.textContent = '₹28,400';
+        if (expBreakdownEl) expBreakdownEl.textContent = '5 Vouchers (Enclosure Repairs & Diet)';
+        if (netEl) netEl.textContent = '₹68,450';
+
+        rowsHtml = `
+          <tr>
+            <td>2026-10-31</td>
+            <td><code>MTH-OCT-ADOPT</code></td>
+            <td><span class="badge bg-success-subtle text-success border">Wildlife Adoptions</span></td>
+            <td>October Citizen &amp; Corporate Adoptions (4 Guardians)</td>
+            <td><span class="badge bg-light text-dark border">Public Adoption Pool</span></td>
+            <td class="fw-bold text-success">+₹65,000</td>
+            <td class="text-muted">-</td>
+            <td><span class="badge bg-secondary">Audited &amp; Closed</span></td>
+          </tr>
+          <tr>
+            <td>2026-10-25</td>
+            <td><code>MTH-OCT-SR</code></td>
+            <td><span class="badge bg-warning-subtle text-dark border">Special Request</span></td>
+            <td>Pangolakha Eco-Club Foster Safari Sponsorship</td>
+            <td><span class="badge bg-light text-dark border">Special Request Pool</span></td>
+            <td class="fw-bold text-success">+₹30,000</td>
+            <td class="text-muted">-</td>
+            <td><span class="badge bg-secondary">Audited &amp; Closed</span></td>
+          </tr>
+          <tr>
+            <td>2026-10-31</td>
+            <td><code>GATE-OCT-TOT</code></td>
+            <td><span class="badge bg-primary-subtle text-primary border">Gate Ticket Admissions</span></td>
+            <td>Consolidated Gate Admissions (Dussera Festive Week)</td>
+            <td><span class="badge bg-light text-dark border">Statutory Gate Head</span></td>
+            <td class="fw-bold text-primary">+₹1,850</td>
+            <td class="text-muted">-</td>
+            <td><span class="badge bg-secondary">Audited &amp; Closed</span></td>
+          </tr>
+          <tr class="table-light">
+            <td>2026-10-28</td>
+            <td><code>VCH-OCT-441</code></td>
+            <td><span class="badge bg-danger-subtle text-danger border">Enclosure Repair</span></td>
+            <td>Snow Leopard rock-face safety mesh fortification</td>
+            <td><span class="badge bg-light text-dark border">Donor CSR Dedicated Fund</span></td>
+            <td class="text-muted">-</td>
+            <td class="fw-bold text-danger">-₹16,000</td>
+            <td><span class="badge bg-dark">Settled</span></td>
+          </tr>
+          <tr class="table-light">
+            <td>2026-10-15</td>
+            <td><code>VCH-OCT-390</code></td>
+            <td><span class="badge bg-danger-subtle text-danger border">Veterinary</span></td>
+            <td>Annual multi-strain vaccines for captive carnivores</td>
+            <td><span class="badge bg-light text-dark border">Public Adoption Pool</span></td>
+            <td class="text-muted">-</td>
+            <td class="fw-bold text-danger">-₹12,400</td>
+            <td><span class="badge bg-dark">Settled</span></td>
+          </tr>
+        `;
+      } else if (key === 'sep-2026') {
+        if (donorEl) donorEl.textContent = '₹60,000';
+        if (donorBreakdownEl) donorBreakdownEl.textContent = 'Adoptions: ₹40,000 | Special: ₹20,000';
+        if (ticketEl) ticketEl.textContent = '₹1,420';
+        if (ticketBreakdownEl) ticketBreakdownEl.textContent = '9 Bookings (26 Visitors)';
+        if (expEl) expEl.textContent = '₹21,000';
+        if (expBreakdownEl) expBreakdownEl.textContent = '3 Vouchers (Monsoon Drainage & Feed)';
+        if (netEl) netEl.textContent = '₹40,420';
+
+        rowsHtml = `
+          <tr>
+            <td>2026-09-30</td>
+            <td><code>MTH-SEP-ADOPT</code></td>
+            <td><span class="badge bg-success-subtle text-success border">Wildlife Adoptions</span></td>
+            <td>September Individual Adoptions (3 Guardians)</td>
+            <td><span class="badge bg-light text-dark border">Public Adoption Pool</span></td>
+            <td class="fw-bold text-success">+₹40,000</td>
+            <td class="text-muted">-</td>
+            <td><span class="badge bg-secondary">Audited &amp; Closed</span></td>
+          </tr>
+          <tr>
+            <td>2026-09-20</td>
+            <td><code>MTH-SEP-SR</code></td>
+            <td><span class="badge bg-warning-subtle text-dark border">Special Request</span></td>
+            <td>Memorial Bamboo Plantation Grove contribution</td>
+            <td><span class="badge bg-light text-dark border">Special Request Pool</span></td>
+            <td class="fw-bold text-success">+₹20,000</td>
+            <td class="text-muted">-</td>
+            <td><span class="badge bg-secondary">Audited &amp; Closed</span></td>
+          </tr>
+          <tr>
+            <td>2026-09-30</td>
+            <td><code>GATE-SEP-TOT</code></td>
+            <td><span class="badge bg-primary-subtle text-primary border">Gate Ticket Admissions</span></td>
+            <td>Total Gate Ticketing Collection (Monsoon Season)</td>
+            <td><span class="badge bg-light text-dark border">Statutory Gate Head</span></td>
+            <td class="fw-bold text-primary">+₹1,420</td>
+            <td class="text-muted">-</td>
+            <td><span class="badge bg-secondary">Audited &amp; Closed</span></td>
+          </tr>
+          <tr class="table-light">
+            <td>2026-09-18</td>
+            <td><code>VCH-SEP-210</code></td>
+            <td><span class="badge bg-danger-subtle text-danger border">Animal Feed</span></td>
+            <td>High-protein seasonal feed supply for Himalayan Black Bear</td>
+            <td><span class="badge bg-light text-dark border">Public Adoption Pool</span></td>
+            <td class="text-muted">-</td>
+            <td class="fw-bold text-danger">-₹21,000</td>
+            <td><span class="badge bg-dark">Settled</span></td>
+          </tr>
+        `;
+      } else if (key === 'all-fy') {
+        if (donorEl) donorEl.textContent = '₹2,68,000';
+        if (donorBreakdownEl) donorBreakdownEl.textContent = 'Adoptions: ₹1,75,500 | Special: ₹92,500';
+        if (ticketEl) ticketEl.textContent = '₹4,035';
+        if (ticketBreakdownEl) ticketBreakdownEl.textContent = '26 Bookings (78 Visitors)';
+        if (expEl) expEl.textContent = '₹72,100';
+        if (expBreakdownEl) expBreakdownEl.textContent = '12 Vouchers Audited (Q2-Q3)';
+        if (netEl) netEl.textContent = '₹1,99,935';
+
+        rowsHtml = `
+          <tr class="table-success-subtle fw-bold">
+            <td>Nov 2026</td>
+            <td><code>MONTH-NOV-2026</code></td>
+            <td>Active Month Consolidation</td>
+            <td>Donor Inflow: ₹1,13,000 &bull; Ticket: ₹765 &bull; Expenses: ₹22,700</td>
+            <td>Wildlife Trust Fund</td>
+            <td class="text-success">+₹1,13,765</td>
+            <td class="text-danger">-₹22,700</td>
+            <td><span class="badge bg-success">Live Audited</span></td>
+          </tr>
+          <tr>
+            <td>Oct 2026</td>
+            <td><code>MONTH-OCT-2026</code></td>
+            <td>October Month Closed</td>
+            <td>Donor Inflow: ₹95,000 &bull; Ticket: ₹1,850 &bull; Expenses: ₹28,400</td>
+            <td>Wildlife Trust Fund</td>
+            <td class="text-success">+₹96,850</td>
+            <td class="text-danger">-₹28,400</td>
+            <td><span class="badge bg-secondary">Closed</span></td>
+          </tr>
+          <tr>
+            <td>Sep 2026</td>
+            <td><code>MONTH-SEP-2026</code></td>
+            <td>September Month Closed</td>
+            <td>Donor Inflow: ₹60,000 &bull; Ticket: ₹1,420 &bull; Expenses: ₹21,000</td>
+            <td>Wildlife Trust Fund</td>
+            <td class="text-success">+₹61,420</td>
+            <td class="text-danger">-₹21,000</td>
+            <td><span class="badge bg-secondary">Closed</span></td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    // Department Admin Executive Reports View (Read-Only)
+    function showDeptReport(repId) {
+      if (!window.WildlifeData) return;
+      const titles = {
+        'rep-daily-ticket': '1. Daily Ticket Collection Report',
+        'rep-visitor-footfall': '2. Visitor Footfall & Headcount Distribution',
+        'rep-adoption-ledger': '3. Animal Adoption & Guardianship Register',
+        'rep-donation-summary': '4. Total Donation & CSR Funding Summary',
+        'rep-expense-util': '5. Expense & Donation Fund Utilization Statement',
+        'rep-special-req-log': '6. Special Request & Baby Animal Naming Audit',
+        'rep-sponsor-wall': '7. Sponsor Wall Recognition Register',
+        'rep-fauna-census': '8. Zoo Fauna Health & Census Report',
+        'rep-gate-reconcil': '9. Gate Operator Shift Reconciliation Audit'
+      };
+
+      // Highlight active card
+      document.querySelectorAll('#tab-dept-reports .report-card').forEach(c => c.classList.remove('active'));
+      const activeCard = document.getElementById('dept-' + (repId.startsWith('rep-card-') ? repId : 'rep-card-' + repId.replace('rep-', '')));
+      if (activeCard) activeCard.classList.add('active');
+
+      const titleEl = document.getElementById('deptReportTitle');
+      const subtitleEl = document.getElementById('deptReportSubtitle');
+      const contentEl = document.getElementById('deptReportContent');
+      if (!contentEl) return;
+
+      const tickets = WildlifeData.getTickets();
+      const adoptions = WildlifeData.getAdoptions();
+      const requests = WildlifeData.getSpecialRequests();
+      const expenses = WildlifeData.getExpenses();
+      const sponsorWall = WildlifeData.getApprovedSponsorWallContributions();
+
+      titleEl.textContent = titles[repId] || 'Report';
+
+      let html = '';
+
+      if (repId === 'rep-daily-ticket') {
+        const totalRev = tickets.reduce((acc, t) => acc + (t.totalAmount || 0), 0);
+        const totalHeadcount = tickets.reduce((acc, t) => acc + (t.adults || 0) + (t.children || 0) + (t.students || 0), 0);
+        subtitleEl.innerHTML = `Audit Period: Current Financial Quarter 2026-27 &bull; <strong>${tickets.length} Bookings</strong> &bull; Total Footfall: <strong>${totalHeadcount} Visitors</strong> &bull; Total Collections: <strong class="text-success">₹${totalRev.toLocaleString()}</strong>`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Bookings</div><div class="fs-5 fw-bold text-dark">${tickets.length}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Headcount</div><div class="fs-5 fw-bold text-primary">${totalHeadcount} Persons</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Revenue</div><div class="fs-5 fw-bold text-success">₹${totalRev.toLocaleString()}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Admissions Verified</div><div class="fs-5 fw-bold text-info">${tickets.filter(t => t.status === 'Verified').length} Tickets</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Ticket No</th><th>Booking Date</th><th>Visit Date</th><th>Visitor Name</th><th>Category</th><th>Visitors</th><th>Parking</th><th>Amount</th><th>Channel</th><th>Status</th></tr></thead>
+              <tbody>
+                ${tickets.map(t => `
+                  <tr>
+                    <td><code>${t.ticketNo}</code></td><td>${t.bookingDate}</td><td>${t.visitDate}</td><td><strong>${t.visitorName}</strong></td>
+                    <td><span class="badge bg-light text-dark border">${t.visitorCategory || 'Indian'}</span></td>
+                    <td>${t.adults || 0}A, ${t.children || 0}C, ${t.students || 0}S</td>
+                    <td>${t.parkingRequired ? `<span class="badge bg-info-subtle text-info-emphasis border">Yes (₹${t.parkingFee || 0})</span>` : '<span class="text-muted">No</span>'}</td>
+                    <td class="fw-bold text-success">₹${t.totalAmount || 0}</td>
+                    <td><span class="badge bg-light text-dark border">${t.channel || 'Online'}</span></td>
+                    <td><span class="badge ${t.status === 'Verified' ? 'bg-primary' : 'bg-success'}">${t.status}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (repId === 'rep-visitor-footfall') {
+        const adults = tickets.reduce((a, t) => a + (t.adults || 0), 0);
+        const children = tickets.reduce((a, t) => a + (t.children || 0), 0);
+        const students = tickets.reduce((a, t) => a + (t.students || 0), 0);
+        const total = adults + children + students;
+        subtitleEl.innerHTML = `Gate Headcount Distribution &bull; Adults: <strong>${adults}</strong> &bull; Children: <strong>${children}</strong> &bull; Students: <strong>${students}</strong> &bull; Total Admitted: <strong>${total} Persons</strong>`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Adults (18-60)</div><div class="fs-5 fw-bold text-primary">${adults}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Children (5-12)</div><div class="fs-5 fw-bold text-success">${children}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Students (ID Verified)</div><div class="fs-5 fw-bold text-info">${students}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Footfall</div><div class="fs-5 fw-bold text-dark">${total} Persons</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Visit Date</th><th>Indian Adults</th><th>Indian Children</th><th>Students</th><th>Foreigners</th><th>Vehicles Parked</th><th>Total Headcount</th><th>Peak Entry Window</th><th>Gate Terminal</th></tr></thead>
+              <tbody>
+                <tr><td>2026-11-28</td><td>3</td><td>2</td><td>0</td><td>0</td><td>1 Car</td><td class="fw-bold">5 Persons</td><td>10:30 AM - 12:00 PM</td><td>Main Gate (Turnstile 1)</td></tr>
+                <tr><td>2026-11-27</td><td>2</td><td>1</td><td>1</td><td>0</td><td>1 Two-Wheeler</td><td class="fw-bold">4 Persons</td><td>11:00 AM - 01:00 PM</td><td>Eco Counter Gate</td></tr>
+                <tr><td>2026-11-26</td><td>1</td><td>0</td><td>2</td><td>0</td><td>0</td><td class="fw-bold">3 Persons</td><td>01:30 PM - 03:00 PM</td><td>Main Gate (Turnstile 2)</td></tr>
+                <tr><td>2026-11-25</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="fw-bold">2 Persons</td><td>10:00 AM - 11:30 AM</td><td>Main Gate (Turnstile 1)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (repId === 'rep-adoption-ledger') {
+        const totalAdoptionAmt = adoptions.reduce((a, b) => a + (b.amount || 0), 0);
+        subtitleEl.innerHTML = `Active Guardianship Register &bull; <strong>${adoptions.length} Faunal Guardianships</strong> &bull; Total Corpus Value: <strong class="text-success">₹${totalAdoptionAmt.toLocaleString()}</strong>`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Guardians</div><div class="fs-5 fw-bold text-success">${adoptions.length}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Corpus Collected</div><div class="fs-5 fw-bold text-success">₹${totalAdoptionAmt.toLocaleString()}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Corporate CSR Donors</div><div class="fs-5 fw-bold text-primary">₹50,000 (1)</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Citizen Donors</div><div class="fs-5 fw-bold text-info">₹20,500 (4)</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Adoption ID</th><th>Application Date</th><th>Guardian / Donor</th><th>Category</th><th>Adopted Fauna</th><th>Duration</th><th>Contribution</th><th>Certificate No</th><th>Wall Status</th></tr></thead>
+              <tbody>
+                ${adoptions.map(a => `
+                  <tr>
+                    <td><code>${a.adoptionId}</code></td><td>${a.applicationDate}</td><td><strong>${a.donorName}</strong></td>
+                    <td><span class="badge bg-light text-dark border">${a.donorType || 'Individual'}</span></td>
+                    <td><strong>${a.animalName}</strong></td><td>${a.durationLabel}</td>
+                    <td class="fw-bold text-success">₹${(a.amount || 0).toLocaleString()}</td>
+                    <td><span class="badge bg-info-subtle text-info-emphasis border">${a.certificateNo}</span></td>
+                    <td><span class="badge ${a.messageStatus === 'Approved' ? 'bg-success' : 'bg-secondary'}">${a.messageStatus}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (repId === 'rep-donation-summary') {
+        const totalAdoptionAmt = adoptions.reduce((a, b) => a + (b.amount || 0), 0);
+        const totalReqAmt = requests.reduce((a, b) => a + (b.donationAmount || 0), 0);
+        const grandDonorAmt = totalAdoptionAmt + totalReqAmt;
+        subtitleEl.innerHTML = `Unified Conservation Funding &bull; Adoptions: <strong>₹${totalAdoptionAmt.toLocaleString()}</strong> &bull; Special Requests: <strong>₹${totalReqAmt.toLocaleString()}</strong> &bull; Total Donor Funds: <strong class="text-success">₹${grandDonorAmt.toLocaleString()}</strong>`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Wildlife Adoptions</div><div class="fs-5 fw-bold text-success">₹${totalAdoptionAmt.toLocaleString()}</div><div class="small text-muted">${adoptions.length} Donors (62.4%)</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Special Requests &amp; Naming</div><div class="fs-5 fw-bold text-warning text-dark">₹${totalReqAmt.toLocaleString()}</div><div class="small text-muted">${requests.length} Requests (37.6%)</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Gross Donor Funding</div><div class="fs-5 fw-bold text-success">₹${grandDonorAmt.toLocaleString()}</div><div class="small text-muted">8 Total Contributors</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Avg Donation Size</div><div class="fs-5 fw-bold text-primary">₹${Math.round(grandDonorAmt / (adoptions.length + requests.length)).toLocaleString()}</div><div class="small text-muted">Per Donor Record</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Stream</th><th>Reference</th><th>Date</th><th>Contributor Name</th><th>Category</th><th>Cause / Target</th><th>Amount</th><th>Payment Mode</th><th>Audit Status</th></tr></thead>
+              <tbody>
+                ${adoptions.map(a => `
+                  <tr>
+                    <td><span class="badge bg-success-subtle text-success border">Wildlife Adoption</span></td><td><code>${a.adoptionId}</code></td><td>${a.applicationDate}</td><td><strong>${a.donorName}</strong></td><td>${a.donorType || 'Citizen'}</td><td>${a.animalName} (${a.durationLabel})</td><td class="fw-bold text-success">₹${(a.amount || 0).toLocaleString()}</td><td>${a.channel || 'Online Gateway'}</td><td><span class="badge bg-success">Reconciled</span></td>
+                  </tr>
+                `).join('')}
+                ${requests.map(r => `
+                  <tr>
+                    <td><span class="badge bg-warning-subtle text-dark border">Special Request</span></td><td><code>${r.requestId}</code></td><td>${r.requestDate}</td><td><strong>${r.applicantName}</strong></td><td>${r.requestTypeLabel || r.requestType}</td><td>${r.animalTarget || 'Enclosure'} &bull; "${r.proposedName || 'Sanctuary Care'}"</td><td class="fw-bold text-success">₹${(r.donationAmount || 0).toLocaleString()}</td><td>${r.paymentMode || 'Online Gateway'}</td><td><span class="badge bg-success">Reconciled</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (repId === 'rep-expense-util') {
+        const totalExp = expenses.reduce((a, b) => a + (b.amount || 0), 0);
+        const totalDonorAmt = adoptions.reduce((a, b) => a + (b.amount || 0), 0) + requests.reduce((a, b) => a + (b.donationAmount || 0), 0);
+        const balance = totalDonorAmt - totalExp;
+        subtitleEl.innerHTML = `Conservation Trust Utilization &bull; Total Donor Funds: <strong>₹${totalDonorAmt.toLocaleString()}</strong> &bull; Total Utilized: <strong class="text-danger">₹${totalExp.toLocaleString()}</strong> &bull; Unencumbered Balance: <strong class="text-dark">₹${balance.toLocaleString()}</strong>`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Donor Funds</div><div class="fs-5 fw-bold text-success">₹${totalDonorAmt.toLocaleString()}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Utilized (4 Vouchers)</div><div class="fs-5 fw-bold text-danger">₹${totalExp.toLocaleString()}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Unutilized Balance</div><div class="fs-5 fw-bold text-dark">₹${balance.toLocaleString()}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Audit Verification</div><div class="fs-5 fw-bold text-success">100% Passed</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Voucher No</th><th>Date</th><th>Expense Category</th><th>Description &amp; Justification</th><th>Donor Fund Source</th><th>Amount (₹)</th><th>Recorded By</th><th>Status</th></tr></thead>
+              <tbody>
+                ${expenses.map(e => `
+                  <tr>
+                    <td><code>${e.voucherRef || e.expenseId}</code></td><td>${e.expenseDate}</td><td><span class="badge bg-primary-subtle text-primary border">${e.category}</span></td><td>${e.description}</td><td><span class="badge bg-light text-dark border">${e.donorFundSource}</span></td><td class="fw-bold text-danger">₹${(e.amount || 0).toLocaleString()}</td><td>${e.recordedBy}</td><td><span class="badge bg-success">Audited &amp; Settled</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (repId === 'rep-special-req-log') {
+        const totalReqAmt = requests.reduce((a, b) => a + (b.donationAmount || 0), 0);
+        subtitleEl.innerHTML = `Ceremonial Proposals &amp; Safari Audit &bull; <strong>${requests.length} Total Requests</strong> &bull; Contributions: <strong class="text-success">₹${totalReqAmt.toLocaleString()}</strong>`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Requests</div><div class="fs-5 fw-bold text-dark">${requests.length}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Contributions</div><div class="fs-5 fw-bold text-success">₹${totalReqAmt.toLocaleString()}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Approved / Scheduled</div><div class="fs-5 fw-bold text-primary">${requests.filter(r => r.status === 'Approved' || r.status === 'Scheduled').length}</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Under Review</div><div class="fs-5 fw-bold text-warning text-dark">${requests.filter(r => r.status === 'Under Review').length}</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Request ID</th><th>Date</th><th>Applicant</th><th>Category</th><th>Target / Proposal</th><th>Contribution</th><th>Workflow Status</th><th>Message Status</th><th>Officer Remarks</th></tr></thead>
+              <tbody>
+                ${requests.map(r => `
+                  <tr>
+                    <td><code>${r.requestId}</code></td><td>${r.requestDate}</td><td><strong>${r.applicantName}</strong></td><td><span class="badge bg-light text-dark border">${r.requestTypeLabel || r.requestType}</span></td><td>${r.animalTarget || 'Enclosure'} &bull; <em>"${r.proposedName || 'Sanctuary Care'}"</em></td><td class="fw-bold text-success">₹${(r.donationAmount || 0).toLocaleString()}</td><td><span class="badge ${r.status === 'Approved' ? 'bg-success' : (r.status === 'Under Review' ? 'bg-warning text-dark' : 'bg-primary')}">${r.status}</span></td><td><span class="badge ${r.messageStatus === 'Approved' ? 'bg-success' : 'bg-secondary'}">${r.messageStatus || 'Pending'}</span></td><td class="small text-muted">${r.adminRemarks || 'Under review'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (repId === 'rep-sponsor-wall') {
+        const approvedCount = sponsorWall.length;
+        const totalSponsorVal = sponsorWall.reduce((a, b) => a + (b.amount || 0), 0);
+        subtitleEl.innerHTML = `Public Donor Recognition Audit &bull; <strong>${approvedCount} Approved Citations Published</strong> &bull; Total Recognized Value: <strong class="text-success">₹${totalSponsorVal.toLocaleString()}</strong>`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-4"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Live Citations Published</div><div class="fs-5 fw-bold text-success">${approvedCount} Benefactors</div></div></div>
+            <div class="col-md-4"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Recognized Value</div><div class="fs-5 fw-bold text-success">₹${totalSponsorVal.toLocaleString()}</div></div></div>
+            <div class="col-md-4"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Moderation Policy</div><div class="fs-5 fw-bold text-primary">100% Verified Clean</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Contributor</th><th>Contributor Type</th><th>Funding Stream</th><th>Fauna / Target</th><th>Amount</th><th>Moderated Donor Citation</th><th>Wall Status</th></tr></thead>
+              <tbody>
+                ${sponsorWall.map(s => `
+                  <tr>
+                    <td><strong>${s.donorName}</strong></td><td><span class="badge bg-light text-dark border">${s.donorType || 'Citizen'}</span></td><td><span class="badge ${s.type === 'adoption' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-dark'} border">${s.type === 'adoption' ? 'Wildlife Adoption' : 'Special Request'}</span></td><td>${s.animalOrTarget}</td><td class="fw-bold text-success">₹${(s.amount || 0).toLocaleString()}</td><td><em class="text-secondary">"${s.message || 'Proud Guardian of Sikkim Wildlife'}"</em></td><td><span class="badge bg-success"><i class="bi bi-patch-check-fill me-1"></i>Publicly Displayed</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (repId === 'rep-fauna-census') {
+        subtitleEl.innerHTML = `Biological Asset Register &bull; Central Zoo Authority (CZA) Compliance &bull; Himalayan Zoological Park (Bulbuley)`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Registered Specimens</div><div class="fs-5 fw-bold text-dark">18 Animals</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Priority Species</div><div class="fs-5 fw-bold text-success">6 Species</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Microchip Tagging</div><div class="fs-5 fw-bold text-primary">100% Coverage</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Health Index</div><div class="fs-5 fw-bold text-success">Optimal / Active</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Microchip ID</th><th>Common Name</th><th>Scientific Name</th><th>Gender / Age</th><th>Enclosure</th><th>Health Status</th><th>Daily Feed Quota</th><th>Last Vet Exam</th></tr></thead>
+              <tbody>
+                <tr><td><code>982-0001-HZP</code></td><td><strong>Red Panda (Pema)</strong></td><td><em>Ailurus fulgens</em></td><td>Female (3 Yrs)</td><td>Enclosure 4A</td><td><span class="badge bg-success">Prime Health</span></td><td>Fresh bamboo, fruit mash, protein cake</td><td>2026-11-28</td></tr>
+                <tr><td><code>982-0002-HZP</code></td><td><strong>Snow Leopard (Chhiten)</strong></td><td><em>Panthera uncia</em></td><td>Male (5 Yrs)</td><td>Rocky Ridge Enclosure</td><td><span class="badge bg-success">Prime Health</span></td><td>Lean meat, bone supplement, vitamins</td><td>2026-11-27</td></tr>
+                <tr><td><code>982-0003-HZP</code></td><td><strong>Himalayan Black Bear (Kalu)</strong></td><td><em>Ursus thibetanus</em></td><td>Male (7 Yrs)</td><td>Valley Habitat 1</td><td><span class="badge bg-info text-dark">Pre-Winter Torpor Care</span></td><td>Honey, grains, seasonal berries, fish</td><td>2026-11-26</td></tr>
+                <tr><td><code>982-0004-HZP</code></td><td><strong>Tibetan Wolf (Lopsang)</strong></td><td><em>Canis lupus chanco</em></td><td>Female (4 Yrs)</td><td>High Ridge Habitat</td><td><span class="badge bg-success">Alert &amp; Active</span></td><td>Carnivore enriched diet</td><td>2026-11-25</td></tr>
+                <tr><td><code>982-0005-HZP</code></td><td><strong>Blood Pheasant (Flock)</strong></td><td><em>Ithaginis cruentus</em></td><td>Colony (5 Birds)</td><td>Himalayan Aviary</td><td><span class="badge bg-success">Thriving</span></td><td>Wild seeds, shoots, insect meal</td><td>2026-11-28</td></tr>
+                <tr><td><code>982-0006-HZP</code></td><td><strong>Barking Deer (Kakar)</strong></td><td><em>Muntiacus muntjak</em></td><td>Family of 4</td><td>Forest Meadow 2</td><td><span class="badge bg-success">Healthy</span></td><td>Fresh green browse, salt lick</td><td>2026-11-27</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (repId === 'rep-gate-reconcil') {
+        subtitleEl.innerHTML = `Shift Reconciliations &bull; Gate Terminals &bull; Point-of-Sale (POS) &bull; 2026-11-28`;
+
+        html = `
+          <div class="row g-2 mb-3">
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Active Terminals</div><div class="fs-5 fw-bold text-dark">2 Terminals</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Total Collection</div><div class="fs-5 fw-bold text-success">₹765</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Cash at Counter</div><div class="fs-5 fw-bold text-primary">₹125</div></div></div>
+            <div class="col-md-3"><div class="p-2 bg-white border rounded text-center"><div class="text-muted small">Discrepancy / Variance</div><div class="fs-5 fw-bold text-success">₹0.00 (Balanced)</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered bg-white small align-middle mb-0">
+              <thead class="table-light"><tr><th>Terminal ID</th><th>Shift Timing</th><th>Operator On Duty</th><th>Counter Tickets</th><th>Online QR Scans</th><th>Cash Received</th><th>UPI / Online</th><th>Total Reconciled</th><th>Supervisor Sign-off</th></tr></thead>
+              <tbody>
+                <tr><td><code>TERM-01 (Main Gate)</code></td><td>09:00 AM - 01:00 PM</td><td><strong>Karma Lepcha</strong></td><td>1 Ticket (₹125)</td><td>3 Tickets (₹390)</td><td>₹125</td><td>₹390</td><td class="fw-bold text-success">₹515</td><td><span class="badge bg-success"><i class="bi bi-check2-circle me-1"></i>Verified (Supervisor S. Rai)</span></td></tr>
+                <tr><td><code>TERM-02 (Eco Counter)</code></td><td>01:00 PM - 05:00 PM</td><td><strong>Pema Wangchuk</strong></td><td>0 Tickets (₹0)</td><td>1 Ticket (₹250)</td><td>₹0</td><td>₹250</td><td class="fw-bold text-success">₹250</td><td><span class="badge bg-success"><i class="bi bi-check2-circle me-1"></i>Verified (Supervisor S. Rai)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      contentEl.innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderDeptExecutiveDashboard();
+      renderDeptMonthlyRevenue('nov-2026');
+      showDeptReport('rep-daily-ticket');
+      const urlTab = new URLSearchParams(window.location.search).get('tab');
+      if (urlTab && document.getElementById(urlTab)) {
+        switchTab(urlTab);
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="normal">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114b3f">
+  <meta name="description"
+    content="Super Admin CMS & Configuration - My Child from Wild, Himalayan Zoological Park, Government of Sikkim.">
+  <title>Super Admin CMS & Masters | My Child from Wild | Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Framework Standard CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+
+  <style>
+    html,
+    body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .gov-scenario-bar {
+      background: #092c25;
+      color: #e2e8f0;
+      font-size: 0.8125rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gov-nav-active {
+      background-color: var(--gov-primary-light, #e6f4ea) !important;
+      color: var(--gov-primary, #114b3f) !important;
+      font-weight: 700 !important;
+      border-left: 4px solid var(--gov-primary, #114b3f) !important;
+    }
+  </style>
+</head>
+
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- Skip Links -->
+  <a class="gov-skip-link" href="#main-content">Skip to Main Content</a>
+
+  <!-- Top Tricolor Ribbon -->
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <!-- Reviewer Scenario Control Bar -->
+  <aside class="gov-scenario-bar" aria-label="Reviewer Scenario Controller">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark fw-bold px-2 py-0">PROTOTYPE DEMO</span>
+          <span class="small text-white-50 d-none d-md-inline">Role:</span>
+          <span class="badge bg-danger text-white fw-semibold">Super Admin (K. W. Gyatso &bull; Director IT &
+            Wildlife)</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="role-select.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-arrow-left-right me-1"></i>Switch Persona / Role
+          </a>
+          <a href="index.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-house me-1"></i>Service Landing Page
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Department Masthead -->
+  <header class="gov-header-wrapper" role="banner">
+    <div class="container-fluid px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Sikkim"
+            class="gov-emblem" style="height: 52px;">
+          <div>
+            <div class="gov-department-sub small text-muted">Himalayan Zoological Park &bull; Forest HQ, Deorali</div>
+            <div class="gov-department-title fs-5 fw-bold text-dark mb-0">Super Admin CMS & Master Configuration</div>
+            <div class="small text-muted">Forest and Environment Department &bull; Government of Sikkim</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark small">K. W. Gyatso</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Director (IT & Wildlife Management)</div>
+          </div>
+          <div class="rounded-circle bg-danger text-white d-flex align-items-center justify-content-center fw-bold"
+            style="width: 40px; height: 40px;">
+            KG
+          </div>
+          <a href="role-select.html" class="btn btn-outline-secondary btn-sm" title="Log out">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <div class="container-fluid px-lg-4 py-4 flex-grow-1">
+    <div class="row g-4">
+
+      <!-- Sidebar -->
+      <aside class="col-lg-3 col-xl-2">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden sticky-top" style="top: 20px;">
+          <div class="card-header bg-white py-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-sliders2-vertical text-danger"></i>
+              <span class="fw-bold small text-dark text-uppercase">CMS & Masters</span>
+            </div>
+          </div>
+          <div class="list-group list-group-flush small" id="super-nav">
+            <button class="list-group-item list-group-item-action gov-nav-active py-2" data-tab="tab-cms-about">
+              <i class="bi bi-info-circle me-2 text-primary"></i>About HZP Content
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-cms-animals">
+              <i class="bi bi-tree me-2 text-success"></i>Fauna Catalog Master
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-master-pricing">
+              <i class="bi bi-tag me-2 text-warning"></i>Ticket Pricing Master
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-master-tiers">
+              <i class="bi bi-heart me-2 text-danger"></i>Adoption Tiers Master
+            </button>
+            <button class="list-group-item list-group-item-action py-2" data-tab="tab-wall-config">
+              <i class="bi bi-trophy me-2 text-info"></i>Sponsor Wall Config
+            </button>
+            <!--<button class="list-group-item list-group-item-action py-2" data-tab="tab-workflow-audit">
+              <i class="bi bi-journal-text me-2 text-primary"></i>Workflow Audit Oversight
+            </button>-->
+            <a href="role-select.html" class="list-group-item list-group-item-action py-2 text-danger">
+              <i class="bi bi-power me-2"></i>Switch Role / Logout
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="col-lg-9 col-xl-10" id="main-content">
+
+        <!-- Tab 1: About HZP Content -->
+        <div id="tab-cms-about" class="super-view">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <h2 class="h5 fw-bold text-dark mb-2"><i class="bi bi-info-circle me-2 text-primary"></i>Himalayan
+              Zoological Park Information CMS</h2>
+            <p class="text-secondary small mb-4">Update public landing page details, sanctuary timings, elevation notes,
+              and visitor guidelines.</p>
+
+            <form onsubmit="handleCmsAboutSave(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Park Title</label>
+                  <input type="text" class="form-control" id="cmsTitle"
+                    value="Himalayan Zoological Park (HZP), Bulbuley">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Subtitle / Status</label>
+                  <input type="text" class="form-control" id="cmsSubtitle"
+                    value="First High Altitude Zoological Park in India established in 1992">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Elevation Range</label>
+                  <input type="text" class="form-control" id="cmsElevation" value="6,500 ft to 8,000 ft">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Sanctuary Area</label>
+                  <input type="text" class="form-control" id="cmsArea" value="205 Hectares">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Operating Hours</label>
+                  <input type="text" class="form-control" id="cmsTimings"
+                    value="09:00 AM – 04:30 PM (Closed on Thursdays)">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-bold">Conservation Mission Description</label>
+                  <textarea class="form-control" id="cmsDesc"
+                    rows="3">Perched in the lush hill slopes of Bulbuley overlooking Mount Khangchendzonga, Himalayan Zoological Park is dedicated to ex-situ conservation, captive breeding of endangered Himalayan fauna, and immersive public wildlife education.</textarea>
+                </div>
+                <div class="col-12 text-end">
+                  <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-save me-1"></i>Publish CMS Changes
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 2: Fauna Catalog Master -->
+        <div id="tab-cms-animals" class="super-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 fw-bold text-dark mb-0"><i class="bi bi-tree me-2 text-success"></i>Captive Fauna Species
+                Catalog Master</h2>
+              <button class="btn btn-sm btn-primary" onclick="alert('Add animal modal opens in production.')"><i
+                  class="bi bi-plus-circle me-1"></i>Add Fauna Species</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Scientific Name</th>
+                    <th>Common Name</th>
+                    <th>Local Name</th>
+                    <th>Conservation Status</th>
+                    <th>Dietary Class</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="super-fauna-table">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Ticket Pricing Master -->
+        <div id="tab-master-pricing" class="super-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-tag me-2 text-warning"></i>Entry Ticket & Parking
+                  Tariff Master (Gazette Rates)</h2>
+                <p class="text-secondary small mb-0">Configure government approved gate, online entrance, and vehicle
+                  parking fees under Sikkim Wildlife Gazette.</p>
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success px-3 py-2">
+                <i class="bi bi-shield-check me-1"></i>Enforced & Active
+              </span>
+            </div>
+
+            <!-- Gazette Notification Metadata Header -->
+            <div class="p-3 bg-light rounded-3 border mb-4">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold text-muted mb-1">Gazette Notification No.</label>
+                  <input type="text" class="form-control form-control-sm fw-semibold" id="gazetteNotifNo"
+                    value="FE/WL/HZP/2026/NOTIF-442">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold text-muted mb-1">Notification Date</label>
+                  <input type="date" class="form-control form-control-sm" id="gazetteNotifDate" value="2026-10-25">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold text-muted mb-1">Effective From Date</label>
+                  <input type="date" class="form-control form-control-sm" id="gazetteEffectiveDate" value="2026-11-01">
+                </div>
+              </div>
+            </div>
+
+            <form onsubmit="handleTariffSave(event)">
+              <!-- Section A: Domestic Visitors -->
+              <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
+                <i class="bi bi-person-badge text-primary me-2"></i>1. Domestic (Indian) Visitor Ticket Rates
+              </h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Adult Entrance Fee (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceAdultDom" min="0" value="50" required>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Child Fee (5-12 Yrs) (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceChildDom" min="0" value="25" required>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Student Concession (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceStudentDom" min="0" value="20" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section B: Foreign Visitors -->
+              <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
+                <i class="bi bi-globe-americas text-info me-2"></i>2. Foreign Visitor Ticket Rates
+              </h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Adult Entrance Fee (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceAdultFor" min="0" value="100" required>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Child Fee (5-12 Yrs) (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceChildFor" min="0" value="50" required>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Student Concession (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceStudentFor" min="0" value="50" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section C: Vehicle Parking Rates -->
+              <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
+                <i class="bi bi-p-square text-success me-2"></i>3. Configurable Vehicle Parking Rates (Per Vehicle)
+              </h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Two Wheeler / Motorcycle (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceParkTwo" min="0" value="20" required>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Light Motor Vehicle / Car / SUV (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceParkLmv" min="0" value="40" required>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold">Mini Bus / Tourist Coach (₹) <span
+                      class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceParkBus" min="0" value="100" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section D: Equipment Permits -->
+              <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
+                <i class="bi bi-camera text-secondary me-2"></i>4. Photography & Video Equipment Permits
+              </h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Still Camera Permit (₹)</label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceCamera" min="0" value="50">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Video Camera Permit (₹)</label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" class="form-control" id="priceVideo" min="0" value="250">
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 text-end">
+                <button type="submit" class="btn btn-warning text-dark px-4 fw-semibold">
+                  <i class="bi bi-check-circle me-1"></i>Save Tariff & Parking Configuration
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 4: Adoption Tiers Master -->
+        <div id="tab-master-tiers" class="super-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-heart me-2 text-danger"></i>Animal-Specific
+                  Adoption Duration & Contribution Tiers Master</h2>
+                <p class="text-secondary small mb-0">Define animal-specific sponsorship tiers, base contributions,
+                  sponsor citations, and minimum custom contribution limits.</p>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary-subtle text-primary border border-primary px-3 py-2">
+                  <i class="bi bi-info-circle me-1"></i>Min Custom Donation: ₹10
+                </span>
+              </div>
+            </div>
+
+            <!-- Animal Filter / Selector -->
+            <div class="row g-3 align-items-center mb-3 p-3 bg-light rounded-3 border">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-dark mb-1">Select Fauna Species to Configure Tiers:</label>
+                <select class="form-select" id="selectSuperAdoptionAnimal"
+                  onchange="loadAnimalTiersForSuperAdmin(this.value)">
+                  <option value="red-panda" selected>Red Panda (Ailurus fulgens) - State Animal of Sikkim</option>
+                  <option value="snow-leopard">Snow Leopard (Panthera uncia) - Ghost of the Mountains</option>
+                  <option value="black-bear">Himalayan Black Bear (Ursus thibetanus) - High-Altitude Marvel</option>
+                  <option value="tibetan-wolf">Tibetan Wolf (Canis lupus chanco) - Endangered Predator</option>
+                  <option value="blue-sheep">Bharal / Blue Sheep (Pseudois nayaur) - Cliff Dweller</option>
+                  <option value="blood-pheasant">Blood Pheasant (Ithaginis cruentus) - State Bird of Sikkim</option>
+                </select>
+              </div>
+              <div class="col-md-6 text-md-end">
+                <div class="small text-muted mb-1">Species Status:</div>
+                <span class="badge bg-success" id="superAnimalStatusBadge">Active in Adoption Catalog</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Table of Tiers -->
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered table-hover align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 25%;">Duration Tier</th>
+                    <th style="width: 20%;">Base Contribution (₹)</th>
+                    <th style="width: 45%;">Sponsor Benefits & Citations</th>
+                    <th style="width: 10%;">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="superAdoptionTiersBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top">
+              <div class="small text-muted">
+                <i class="bi bi-shield-lock me-1"></i>Changes take effect immediately across all citizen adoption forms.
+              </div>
+              <button class="btn btn-success px-4 fw-semibold" onclick="saveAnimalTiersForSuperAdmin()">
+                <i class="bi bi-check-circle me-1"></i>Save Animal Adoption Tiers
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Sponsor Wall Config -->
+        <div id="tab-wall-config" class="super-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <h2 class="h5 fw-bold text-dark mb-2"><i class="bi bi-trophy me-2 text-info"></i>Public Sponsor Wall Display
+              Settings</h2>
+            <p class="text-secondary small mb-4">Configure public visibility rules and mandatory moderation thresholds.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-light">
+                  <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="switchModeration" checked>
+                    <label class="form-check-label fw-bold small" for="switchModeration">Require Zoo Admin Approval
+                      Before Public Display</label>
+                  </div>
+                  <div class="small text-muted">Ensures all citizen messages adhere to government decency norms before
+                    going live.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-light">
+                  <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="switchAmounts" checked>
+                    <label class="form-check-label fw-bold small" for="switchAmounts">Show Contribution Tier Badges on
+                      Wall</label>
+                  </div>
+                  <div class="small text-muted">Display badges (e.g. Monthly Adoption, Annual Patron) alongside donor
+                    names.</div>
+                </div>
+              </div>
+              <div class="col-12 text-end">
+                <button class="btn btn-primary px-4" onclick="alert('Display settings saved.')">Save Display
+                  Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Workflow Audit Oversight (Read-Only) -->
+        <div id="tab-workflow-audit" class="super-view d-none">
+          <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-dark mb-1"><i class="bi bi-journal-text me-2 text-primary"></i>Service-Wide
+                  Workflow &amp; Audit Log Oversight</h2>
+                <p class="text-secondary small mb-0">System-wide chronological audit stream tracking citizen
+                  submissions, gate scans, message moderations, and executive sanctions across all modules.</p>
+              </div>
+              <span class="badge bg-secondary-subtle text-secondary border px-3 py-2">
+                <i class="bi bi-eye me-1"></i>Super Admin Oversight (Read-Only)
+              </span>
+            </div>
+
+            <!-- Audit Filter controls -->
+            <div class="row g-2 mb-3 p-3 bg-light rounded-3 border">
+              <div class="col-md-5">
+                <label class="form-label small fw-bold mb-1">Search Audit Stream</label>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                  <input type="text" class="form-control" id="superAuditSearch"
+                    placeholder="Filter by ID, Actor, Action, or Remarks..." oninput="filterSuperAudit()">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold mb-1">Module / Record Type</label>
+                <select class="form-select form-select-sm" id="superAuditType" onchange="filterSuperAudit()">
+                  <option value="ALL">All Application Types</option>
+                  <option value="Ticket Booking">Ticket Booking</option>
+                  <option value="Wildlife Adoption">Wildlife Adoption</option>
+                  <option value="Special Request">Special Request</option>
+                </select>
+              </div>
+              <div class="col-md-3 d-flex align-items-end">
+                <button type="button" class="btn btn-sm btn-outline-secondary w-100" onclick="resetSuperAudit()">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Filter
+                </button>
+              </div>
+            </div>
+
+            <!-- Audit Stream Table -->
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Record ID</th>
+                    <th>Module</th>
+                    <th>Actor &amp; Role</th>
+                    <th>Action Executed</th>
+                    <th>Remarks / Directives</th>
+                    <th>Result Status</th>
+                  </tr>
+                </thead>
+                <tbody id="super-audit-stream-tbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Mandatory Footer -->
+  <footer class="gov-footer-wrapper mt-auto py-3 bg-dark text-white-50" role="contentinfo">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+        <div>&copy; 2026 Forest and Environment Department, Government of Sikkim. Super Admin Console.</div>
+        <div>Himalayan Zoological Park &bull; GIGW 3.0 Standard</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/accessibility.js"></script>
+  <script src="wildlife-data.js"></script>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.super-view').forEach(v => v.classList.add('d-none'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('d-none');
+
+      document.querySelectorAll('#super-nav .list-group-item').forEach(btn => {
+        btn.classList.remove('gov-nav-active');
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.classList.add('gov-nav-active');
+        }
+      });
+    }
+
+    document.querySelectorAll('#super-nav button[data-tab]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        switchTab(this.getAttribute('data-tab'));
+      });
+    });
+
+    function handleCmsAboutSave(e) {
+      e.preventDefault();
+      alert('Himalayan Zoological Park information successfully updated on public portal.');
+    }
+
+    function handleTariffSave(e) {
+      e.preventDefault();
+      if (!window.WildlifeData) return;
+
+      const updatedTicketRates = {
+        domestic: {
+          adult: parseInt(document.getElementById('priceAdultDom').value, 10) || 50,
+          child: parseInt(document.getElementById('priceChildDom').value, 10) || 25,
+          student: parseInt(document.getElementById('priceStudentDom').value, 10) || 20,
+          under5: 0
+        },
+        foreign: {
+          adult: parseInt(document.getElementById('priceAdultFor').value, 10) || 100,
+          child: parseInt(document.getElementById('priceChildFor').value, 10) || 50,
+          student: parseInt(document.getElementById('priceStudentFor').value, 10) || 50,
+          under5: 0
+        }
+      };
+
+      const updatedParkingRates = [
+        { typeId: "two_wheeler", label: "Two Wheeler / Motorcycle / Scooter", rate: parseInt(document.getElementById('priceParkTwo').value, 10) || 20, status: "Active" },
+        { typeId: "small_lmv", label: "Light Motor Vehicle / Car / SUV", rate: parseInt(document.getElementById('priceParkLmv').value, 10) || 40, status: "Active" },
+        { typeId: "heavy_bus", label: "Mini Bus / Tourist Coach", rate: parseInt(document.getElementById('priceParkBus').value, 10) || 100, status: "Active" }
+      ];
+
+      WildlifeData.updateTicketRates(updatedTicketRates);
+      WildlifeData.updateParkingRates(updatedParkingRates);
+
+      const notifNo = document.getElementById('gazetteNotifNo').value;
+      alert(`Success! Gazette Notification [${notifNo}] rates updated.\n- Domestic Adult: ₹${updatedTicketRates.domestic.adult}, Foreign Adult: ₹${updatedTicketRates.foreign.adult}\n- Parking Rates & Permits successfully synced.`);
+    }
+
+    let currentAnimalId = 'red-panda';
+
+    function loadAnimalTiersForSuperAdmin(animalId) {
+      currentAnimalId = animalId;
+      if (!window.WildlifeData) return;
+      const masters = WildlifeData.getAdoptionMasters();
+      const animal = (masters.animals || []).find(a => a.id === animalId);
+      const tbody = document.getElementById('superAdoptionTiersBody');
+      if (!tbody || !animal) return;
+
+      tbody.innerHTML = (animal.durations || []).map((d, idx) => `
+        <tr>
+          <td>
+            <strong>${d.label}</strong>
+            <div class="text-muted" style="font-size: 0.75rem;">ID: <code>${d.durationId}</code></div>
+          </td>
+          <td>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text">₹</span>
+              <input type="number" class="form-control tier-amount-input" data-idx="${idx}" min="10" value="${d.amount}">
+            </div>
+          </td>
+          <td>
+            <input type="text" class="form-control form-control-sm tier-benefits-input" data-idx="${idx}" value="${d.benefits.replace(/"/g, '&quot;')}">
+          </td>
+          <td>
+            <span class="badge bg-success">Active</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveAnimalTiersForSuperAdmin() {
+      if (!window.WildlifeData) return;
+      const masters = WildlifeData.getAdoptionMasters();
+      const animal = (masters.animals || []).find(a => a.id === currentAnimalId);
+      if (!animal) return;
+
+      const amountInputs = document.querySelectorAll('.tier-amount-input');
+      const benefitsInputs = document.querySelectorAll('.tier-benefits-input');
+
+      amountInputs.forEach(inp => {
+        const idx = parseInt(inp.getAttribute('data-idx'), 10);
+        if (animal.durations[idx]) {
+          animal.durations[idx].amount = parseInt(inp.value, 10) || animal.durations[idx].amount;
+        }
+      });
+
+      benefitsInputs.forEach(inp => {
+        const idx = parseInt(inp.getAttribute('data-idx'), 10);
+        if (animal.durations[idx]) {
+          animal.durations[idx].benefits = inp.value || animal.durations[idx].benefits;
+        }
+      });
+
+      WildlifeData.updateAdoptionMasters(masters);
+      alert(`Success! Adoption duration tiers and benefits for ${animal.name} have been updated.`);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.WildlifeData) return;
+
+      // Populate Ticket Rates
+      const tr = WildlifeData.getTicketRates();
+      if (tr && tr.domestic) {
+        if (document.getElementById('priceAdultDom')) document.getElementById('priceAdultDom').value = tr.domestic.adult;
+        if (document.getElementById('priceChildDom')) document.getElementById('priceChildDom').value = tr.domestic.child;
+        if (document.getElementById('priceStudentDom')) document.getElementById('priceStudentDom').value = tr.domestic.student;
+      }
+      if (tr && tr.foreign) {
+        if (document.getElementById('priceAdultFor')) document.getElementById('priceAdultFor').value = tr.foreign.adult;
+        if (document.getElementById('priceChildFor')) document.getElementById('priceChildFor').value = tr.foreign.child;
+        if (document.getElementById('priceStudentFor')) document.getElementById('priceStudentFor').value = tr.foreign.student;
+      }
+
+      // Populate Parking Rates
+      const pr = WildlifeData.getParkingRates();
+      if (pr && Array.isArray(pr)) {
+        const two = pr.find(p => p.typeId === 'two_wheeler');
+        if (two && document.getElementById('priceParkTwo')) document.getElementById('priceParkTwo').value = two.rate;
+        const lmv = pr.find(p => p.typeId === 'small_lmv');
+        if (lmv && document.getElementById('priceParkLmv')) document.getElementById('priceParkLmv').value = lmv.rate;
+        const bus = pr.find(p => p.typeId === 'heavy_bus');
+        if (bus && document.getElementById('priceParkBus')) document.getElementById('priceParkBus').value = bus.rate;
+      }
+
+      // Populate Fauna catalog table
+      const cms = WildlifeData.getCMS();
+      const tbody = document.getElementById('super-fauna-table');
+      if (tbody && cms.animals) {
+        tbody.innerHTML = cms.animals.map(a => `
+          <tr>
+            <td><em>${a.name}</em></td>
+            <td><strong>${a.commonName}</strong></td>
+            <td>${a.localName}</td>
+            <td><span class="badge ${a.status === 'Endangered' ? 'bg-danger' : 'bg-warning text-dark'}">${a.status}</span></td>
+            <td>${a.diet}</td>
+            <td><button class="btn btn-xs btn-outline-secondary py-0 px-2" onclick="alert('Editing ${a.commonName}')"><i class="bi bi-pencil"></i></button></td>
+          </tr>
+        `).join('');
+      }
+
+      // Load initial animal adoption tiers
+      loadAnimalTiersForSuperAdmin('red-panda');
+
+      // Populate Workflow Audit Stream
+      renderSuperAuditStream();
+    });
+
+    // Workflow Audit Stream Functions
+    function renderSuperAuditStream(list) {
+      if (!window.WildlifeData) return;
+      const stream = list || WildlifeData.getWorkflowAuditLog();
+      const tbody = document.getElementById('super-audit-stream-tbody');
+      if (!tbody) return;
+
+      if (!stream.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">No audit trail events found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = stream.map(item => `
+        <tr>
+          <td class="text-nowrap small text-muted">${item.timestamp}</td>
+          <td class="fw-bold text-dark">${item.recordId}</td>
+          <td><span class="${item.badgeClass}">${item.recordType}</span></td>
+          <td><strong>${item.actor}</strong><div class="small text-muted">${item.role}</div></td>
+          <td><span class="fw-semibold text-dark">${item.action}</span></td>
+          <td class="small text-secondary" style="max-width: 280px;">${item.remarks}</td>
+          <td><span class="badge bg-light text-dark border">${item.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function filterSuperAudit() {
+      if (!window.WildlifeData) return;
+      const all = WildlifeData.getWorkflowAuditLog();
+      const search = (document.getElementById('superAuditSearch').value || '').trim().toLowerCase();
+      const type = document.getElementById('superAuditType').value;
+
+      const filtered = all.filter(item => {
+        const matchesSearch = !search ||
+          item.recordId.toLowerCase().includes(search) ||
+          item.actor.toLowerCase().includes(search) ||
+          item.action.toLowerCase().includes(search) ||
+          item.remarks.toLowerCase().includes(search);
+
+        const matchesType = (type === 'ALL') || (item.recordType === type);
+
+        return matchesSearch && matchesType;
+      });
+
+      renderSuperAuditStream(filtered);
+    }
+
+    function resetSuperAudit() {
+      document.getElementById('superAuditSearch').value = '';
+      document.getElementById('superAuditType').value = 'ALL';
+      renderSuperAuditStream();
+    }
+  </script>
+</body>
+
+</html>

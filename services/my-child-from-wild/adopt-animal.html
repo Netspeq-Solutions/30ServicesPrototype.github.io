@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114b3f">
+  <title>Adopt an Animal &bull; My Child from Wild &bull; Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Shared Framework CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+
+  <style>
+    html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .gov-scenario-bar {
+      background: #092c25;
+      color: #e2e8f0;
+      font-size: 0.8125rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .gov-stepper-container {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .gov-stepper-list {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      justify-content: space-between;
+      position: relative;
+    }
+    .gov-stepper-list::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      right: 30px;
+      height: 3px;
+      background: #e2e8f0;
+      z-index: 1;
+    }
+    .gov-stepper-step {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+    }
+    .gov-stepper-bubble {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      color: #64748b;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.4rem;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+    }
+    .gov-stepper-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      max-width: 120px;
+      line-height: 1.2;
+    }
+    .gov-stepper-step.active .gov-stepper-bubble {
+      background: #114b3f;
+      border-color: #114b3f;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(17, 75, 63, 0.15);
+    }
+    .gov-stepper-step.active .gov-stepper-title {
+      color: #114b3f;
+      font-weight: 700;
+    }
+    .gov-stepper-step.completed .gov-stepper-bubble {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .gov-stepper-step.completed .gov-stepper-title {
+      color: #10b981;
+    }
+    .form-step-section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+    .review-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .animal-selection-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #ffffff;
+      height: 100%;
+      overflow: hidden;
+    }
+    .animal-selection-card:hover {
+      border-color: #114b3f;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(17, 75, 63, 0.1);
+    }
+    .animal-selection-card.selected {
+      border-color: #114b3f;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 2px #114b3f;
+    }
+    .tier-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #ffffff;
+      text-align: center;
+      height: 100%;
+    }
+    .tier-card:hover {
+      border-color: #114b3f;
+      background: #f8fafc;
+    }
+    .tier-card.selected {
+      border-color: #114b3f;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 2px #114b3f;
+    }
+    .gov-nav-active {
+      background-color: var(--gov-primary-light, #e6f4ea) !important;
+      color: var(--gov-primary, #114b3f) !important;
+      font-weight: 700 !important;
+      border-left: 4px solid var(--gov-primary, #114b3f) !important;
+    }
+  </style>
+</head>
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100 bg-light">
+
+  <!-- Skip Link -->
+  <a class="gov-skip-link" href="#main-content">Skip to Main Content</a>
+
+  <!-- Top Flag Stripe -->
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <!-- Scenario Bar -->
+  <aside class="gov-scenario-bar" aria-label="Reviewer Scenario Controller">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark fw-bold px-2 py-0">PROTOTYPE DEMO</span>
+          <span class="small text-white-50 d-none d-md-inline">Role:</span>
+          <span class="badge bg-success-subtle text-success border border-success fw-semibold">Citizen / Applicant (Sonam Lepcha)</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="instructions.html?service=adoption" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-info-circle me-1"></i>View Adoption Instructions
+          </a>
+          <a href="dashboard.html" class="btn btn-xs btn-outline-light py-0 px-2 small" style="font-size: 0.75rem;">
+            <i class="bi bi-speedometer2 me-1"></i>Citizen Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Department Masthead -->
+  <header class="gov-header-wrapper" role="banner">
+    <div class="container-fluid px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="../../common/assets/images/sikkim-government-logo-dark.png" alt="Emblem of Sikkim" class="gov-emblem" style="height: 52px;">
+          <div>
+            <div class="gov-department-sub small text-muted">Himalayan Zoological Park, Bulbuley, Gangtok</div>
+            <div class="gov-department-title fs-5 fw-bold text-dark mb-0">Adopt a Wild Animal (Fauna Guardianship)</div>
+            <div class="small text-muted">Forest and Environment Department &bull; Government of Sikkim</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark small">Sonam Lepcha</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Gangtok, Sikkim &bull; Citizen</div>
+          </div>
+          <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">
+            SL
+          </div>
+          <a href="dashboard.html" class="btn btn-outline-secondary btn-sm" title="Return to Dashboard">
+            <i class="bi bi-x-lg"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout with Role-Based Sidebar Shell -->
+  <div class="container-fluid px-lg-4 py-4 flex-grow-1">
+    <div class="row g-4">
+      
+      <!-- Role-Based Citizen Sidebar -->
+      <aside class="col-lg-3 col-xl-2" id="sidebar-nav">
+        <div class="card border-0 shadow-sm rounded-3 overflow-hidden sticky-top" style="top: 20px;">
+          <div class="card-header bg-white py-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-grid-fill text-success"></i>
+              <span class="fw-bold small text-dark text-uppercase">Citizen Menu</span>
+            </div>
+          </div>
+          <div class="list-group list-group-flush small" id="citizen-nav-tabs">
+            <a href="dashboard.html?tab=tab-dashboard" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </a>
+            <a href="instructions.html?service=ticket" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-ticket-perforated me-2 text-primary"></i>Book Zoo Ticket
+            </a>
+            <a href="dashboard.html?tab=tab-my-tickets" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-qr-code me-2"></i>My Ticket Bookings
+            </a>
+            <a href="instructions.html?service=adoption" class="list-group-item list-group-item-action py-2 gov-nav-active">
+              <i class="bi bi-heart me-2 text-danger"></i>Adopt an Animal
+            </a>
+            <a href="dashboard.html?tab=tab-my-adoptions" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-award me-2"></i>My Adoptions / Donations
+            </a>
+            <a href="instructions.html?service=request" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-stars me-2 text-warning"></i>Make Special Request
+            </a>
+            <a href="dashboard.html?tab=tab-my-requests" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-journal-check me-2"></i>My Special Requests
+            </a>
+            <a href="dashboard.html?tab=tab-sponsor-wall" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-trophy me-2 text-success"></i>Official Sponsor Wall
+            </a>
+            <a href="dashboard.html?tab=tab-notifications" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-bell me-2"></i>Notifications
+            </a>
+            <a href="dashboard.html?tab=tab-help" class="list-group-item list-group-item-action py-2">
+              <i class="bi bi-person-circle me-2"></i>My Profile &amp; Help
+            </a>
+            <a href="role-select.html" class="list-group-item list-group-item-action py-2 text-danger">
+              <i class="bi bi-power me-2"></i>Switch Role / Logout
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Form Content Area -->
+      <main class="col-lg-9 col-xl-10" id="main-content">
+
+        <!-- Stepper (1 to 5) -->
+        <div class="gov-stepper-container">
+          <ol class="gov-stepper-list">
+            <li class="gov-stepper-step active" id="stepper-step-1">
+              <div class="gov-stepper-bubble">1</div>
+              <span class="gov-stepper-title">Animal &amp; Donor</span>
+            </li>
+            <li class="gov-stepper-step" id="stepper-step-2">
+              <div class="gov-stepper-bubble">2</div>
+              <span class="gov-stepper-title">Duration &amp; Amount</span>
+            </li>
+            <li class="gov-stepper-step" id="stepper-step-3">
+              <div class="gov-stepper-bubble">3</div>
+              <span class="gov-stepper-title">Preview</span>
+            </li>
+            <li class="gov-stepper-step" id="stepper-step-4">
+              <div class="gov-stepper-bubble">4</div>
+              <span class="gov-stepper-title">Payment</span>
+            </li>
+            <li class="gov-stepper-step" id="stepper-step-5">
+              <div class="gov-stepper-bubble">5</div>
+              <span class="gov-stepper-title">Confirmation</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- STEP 1: Animal & Donor Details -->
+        <div id="step-1" class="form-step-section">
+          <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+            <h2 class="h5 fw-bold text-dark mb-0">
+              <i class="bi bi-heart-fill me-2 text-danger"></i>Step 1: Choose Animal &amp; Fill Donor Details
+            </h2>
+            <span class="small text-muted"><span class="text-danger">*</span> Required fields</span>
+          </div>
+
+          <div class="alert alert-success py-2 px-3 small d-flex align-items-center mb-4">
+            <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+            <div>
+              <strong>Wildlife Guardianship Concept:</strong> Animal adoption signifies voluntary contribution towards animal healthcare, nutritious feed, and enclosure enrichment. The fauna remains safely cared for in the sanctuary.
+            </div>
+          </div>
+
+          <form id="formAdoptStep1" novalidate>
+            
+            <!-- Animal Selection Grid -->
+            <div class="mb-4">
+              <label class="form-label small fw-bold text-dark mb-2">1. Select Captive Animal to Sponsor <span class="text-danger">*</span></label>
+              <div class="row g-3" id="animalSelectionGrid">
+                
+                <!-- Red Panda -->
+                <div class="col-md-4 col-sm-6">
+                  <div class="animal-selection-card selected p-3" onclick="selectAnimal('red-panda', 'Red Panda (Ailurus fulgens)', 'State Animal of Sikkim', this)">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="badge bg-success">State Animal</span>
+                      <i class="bi bi-check-circle-fill text-success fs-5 check-icon"></i>
+                    </div>
+                    <img src="assets/images/red-panda-tree.jpg" alt="Red Panda" class="rounded w-100 mb-2" style="height: 120px; object-fit: cover;">
+                    <h6 class="fw-bold text-dark mb-1">Red Panda</h6>
+                    <div class="small text-muted mb-1"><em>Ailurus fulgens</em></div>
+                    <div class="small text-secondary">Local: <strong>Haapre</strong> &bull; Bamboo Specialist</div>
+                  </div>
+                </div>
+
+                <!-- Snow Leopard -->
+                <div class="col-md-4 col-sm-6">
+                  <div class="animal-selection-card p-3" onclick="selectAnimal('snow-leopard', 'Snow Leopard (Panthera uncia)', 'Ghost of the Mountains', this)">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="badge bg-primary">Vulnerable</span>
+                      <i class="bi bi-circle text-muted fs-5 check-icon"></i>
+                    </div>
+                    <img src="assets/images/snow-leopard.jpg" alt="Snow Leopard" class="rounded w-100 mb-2" style="height: 120px; object-fit: cover;">
+                    <h6 class="fw-bold text-dark mb-1">Snow Leopard</h6>
+                    <div class="small text-muted mb-1"><em>Panthera uncia</em></div>
+                    <div class="small text-secondary">Local: <strong>Sah</strong> &bull; Ghost of Mountains</div>
+                  </div>
+                </div>
+
+                <!-- Himalayan Black Bear -->
+                <div class="col-md-4 col-sm-6">
+                  <div class="animal-selection-card p-3" onclick="selectAnimal('black-bear', 'Himalayan Black Bear (Ursus thibetanus)', 'High-Altitude Marvel', this)">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="badge bg-warning text-dark">High Altitude</span>
+                      <i class="bi bi-circle text-muted fs-5 check-icon"></i>
+                    </div>
+                    <img src="assets/images/himalayan-bear.jpg" alt="Himalayan Bear" class="rounded w-100 mb-2" style="height: 120px; object-fit: cover;">
+                    <h6 class="fw-bold text-dark mb-1">Himalayan Black Bear</h6>
+                    <div class="small text-muted mb-1"><em>Ursus thibetanus</em></div>
+                    <div class="small text-secondary">Local: <strong>Dom</strong> &bull; Omnivorous Marvel</div>
+                  </div>
+                </div>
+
+                <!-- Tibetan Wolf -->
+                <div class="col-md-4 col-sm-6">
+                  <div class="animal-selection-card p-3" onclick="selectAnimal('tibetan-wolf', 'Tibetan Wolf (Canis lupus chanco)', 'Endangered Predator', this)">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="badge bg-danger">Endangered</span>
+                      <i class="bi bi-circle text-muted fs-5 check-icon"></i>
+                    </div>
+                    <img src="assets/images/tibetan-wolf.jpg" alt="Tibetan Wolf" class="rounded w-100 mb-2" style="height: 120px; object-fit: cover;">
+                    <h6 class="fw-bold text-dark mb-1">Tibetan Wolf</h6>
+                    <div class="small text-muted mb-1"><em>Canis lupus chanco</em></div>
+                    <div class="small text-secondary">Local: <strong>Chanku</strong> &bull; High Plateau Predator</div>
+                  </div>
+                </div>
+
+                <!-- Blue Sheep -->
+                <div class="col-md-4 col-sm-6">
+                  <div class="animal-selection-card p-3" onclick="selectAnimal('blue-sheep', 'Bharal / Blue Sheep (Pseudois nayaur)', 'Cliff Dweller', this)">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="badge bg-secondary">Herbivore</span>
+                      <i class="bi bi-circle text-muted fs-5 check-icon"></i>
+                    </div>
+                    <img src="assets/images/blue-sheep.jpg" alt="Blue Sheep" class="rounded w-100 mb-2" style="height: 120px; object-fit: cover;">
+                    <h6 class="fw-bold text-dark mb-1">Bharal (Blue Sheep)</h6>
+                    <div class="small text-muted mb-1"><em>Pseudois nayaur</em></div>
+                    <div class="small text-secondary">Local: <strong>Na</strong> &bull; Cliff Dweller</div>
+                  </div>
+                </div>
+
+                <!-- Blood Pheasant -->
+                <div class="col-md-4 col-sm-6">
+                  <div class="animal-selection-card p-3" onclick="selectAnimal('blood-pheasant', 'Blood Pheasant (Ithaginis cruentus)', 'State Bird of Sikkim', this)">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="badge bg-info text-dark">State Bird</span>
+                      <i class="bi bi-circle text-muted fs-5 check-icon"></i>
+                    </div>
+                    <img src="assets/images/blood-pheasant.jpg" alt="Blood Pheasant" class="rounded w-100 mb-2" style="height: 120px; object-fit: cover;">
+                    <h6 class="fw-bold text-dark mb-1">Blood Pheasant</h6>
+                    <div class="small text-muted mb-1"><em>Ithaginis cruentus</em></div>
+                    <div class="small text-secondary">Local: <strong>Chilimey</strong> &bull; State Bird</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Donor Type & Details -->
+            <div class="mb-4">
+              <label class="form-label small fw-bold text-dark mb-2">2. Donor Classification <span class="text-danger">*</span></label>
+              <div class="d-flex gap-4 mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="donorType" id="donorTypeInd" value="Individual Citizen" checked onchange="toggleDonorType('Individual')">
+                  <label class="form-check-label fw-bold small" for="donorTypeInd">Individual Citizen / Nature Lover</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="donorType" id="donorTypeCorp" value="Corporate / Company / CSR" onchange="toggleDonorType('Corporate')">
+                  <label class="form-check-label fw-bold small" for="donorTypeCorp">Corporate Entity / Trust / CSR Partner</label>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="donorName" class="form-label small fw-bold text-dark" id="lblDonorName">Donor Full Name for Certificate <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="donorName" value="Sonam Lepcha" required>
+                  <div class="invalid-feedback">Please enter the donor / citation name.</div>
+                </div>
+                <div class="col-md-6" id="divCompanyInfo" style="display: none;">
+                  <label for="companyReg" class="form-label small fw-bold text-dark">Company CIN / CSR Registration No.</label>
+                  <input type="text" class="form-control" id="companyReg" placeholder="e.g. U74999SK2020PTC012345">
+                </div>
+                <div class="col-md-6">
+                  <label for="donorMobile" class="form-label small fw-bold text-dark">Contact Mobile Number <span class="text-danger">*</span></label>
+                  <input type="tel" class="form-control" id="donorMobile" value="9832012345" pattern="[0-9]{10}" required>
+                  <div class="invalid-feedback">Please enter a valid 10-digit mobile number.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="donorEmail" class="form-label small fw-bold text-dark">Email Address (for Digital Certificate)</label>
+                  <input type="email" class="form-control" id="donorEmail" value="sonam.lepcha@gmail.com">
+                </div>
+                <div class="col-12">
+                  <label for="donorAddress" class="form-label small fw-bold text-dark">Residential / Office Address</label>
+                  <input type="text" class="form-control" id="donorAddress" value="Development Area, Gangtok, Sikkim - 737101">
+                </div>
+              </div>
+            </div>
+
+            <!-- Public Sponsor Wall Message & Unselected Consent Checkbox -->
+            <div class="card border bg-light p-3 mb-4">
+              <h6 class="fw-bold text-dark mb-2"><i class="bi bi-trophy-fill me-1 text-warning"></i> Sponsor Wall of Honour Citation</h6>
+              <div class="mb-3">
+                <label for="donorMessage" class="form-label small fw-bold text-dark">
+                  Personal Citation Message (Optional)
+                  <span class="text-muted fw-normal">&bull; Maximum 180 characters</span>
+                </label>
+                <textarea class="form-control" id="donorMessage" rows="2" maxlength="180" placeholder="e.g. Dedicated to the cheerful spirit of our Himalayan wilderness. In memory of..., or celebrating...">Dedicated to the cheerful spirit of our Himalayan forests. May our Red Pandas thrive safely forever!</textarea>
+              </div>
+              
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="wallConsentCheckbox">
+                <label class="form-check-label small text-secondary" for="wallConsentCheckbox">
+                  I give consent to publish my name, selected animal, and message on the official public <strong>Sponsor Wall</strong> following Zoo Admin review and moderation. (Uncheck to remain an anonymous donor).
+                </label>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="instructions.html?service=adoption" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Back to Instructions
+              </a>
+              <button type="button" class="btn btn-success px-4 fw-semibold" onclick="goToStep2Amount()">
+                Proceed to Duration &amp; Amount <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- STEP 2: Animal-Specific Duration & Contribution Tiers -->
+        <div id="step-2" class="form-step-section d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0">
+                <i class="bi bi-hourglass-split me-2 text-primary"></i>Step 2: Choose Animal-Specific Duration Tier
+              </h2>
+              <div class="small text-muted">Durations and rates configured exclusively for the selected fauna species.</div>
+            </div>
+            <span class="badge bg-success-subtle text-success border border-success fs-6" id="selectedAnimalPill">Red Panda</span>
+          </div>
+
+          <!-- Dynamic Animal-Wise Duration Tiers Grid -->
+          <div class="row g-3 mb-4" id="animalTiersContainer">
+            <!-- Dynamically populated based on selected animal -->
+          </div>
+
+          <!-- Custom Contribution Section: MINIMUM ₹10 (NOT ₹1000) -->
+          <div class="p-3 bg-light border rounded mb-4 d-none" id="customAmountSection">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="customDonationAmount" class="form-label small fw-bold text-dark mb-0">Enter Custom Contribution Amount (₹) <span class="text-danger">*</span></label>
+              <span class="badge bg-info-subtle text-info-emphasis border">Minimum ₹10 Contribution</span>
+            </div>
+            <div class="input-group" style="max-width: 320px;">
+              <span class="input-group-text bg-white">₹</span>
+              <input type="number" class="form-control" id="customDonationAmount" min="10" value="10" placeholder="Minimum ₹10" oninput="updateCustomAmount(this)">
+            </div>
+            <div class="small text-danger d-none mt-1" id="customAmountError">Please enter a valid donation amount of at least ₹10.</div>
+          </div>
+
+          <!-- Summary Bar -->
+          <div class="p-3 bg-success-subtle border border-success rounded-3 mb-4 d-flex justify-content-between align-items-center">
+            <div>
+              <span class="fw-bold text-success fs-6"><i class="bi bi-heart-fill me-1"></i> Selected Animal Plan:</span>
+              <div class="small text-secondary" id="tierSummaryText">Monthly Adoption (30 Days) for Red Panda</div>
+            </div>
+            <div class="fs-3 fw-bold text-success" id="displayAdoptTotal">₹5,000</div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <button type="button" class="btn btn-outline-secondary" onclick="goToStep(1)">
+              <i class="bi bi-arrow-left me-1"></i>Back to Animal &amp; Donor Details
+            </button>
+            <button type="button" class="btn btn-success px-4 fw-semibold" onclick="goToStep3Preview()">
+              Preview Adoption Details <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Preview Adoption Details -->
+        <div id="step-3" class="form-step-section d-none">
+          <div class="review-section-header">
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0"><i class="bi bi-eye me-2 text-primary"></i>Step 3: Preview Adoption Details</h2>
+              <div class="small text-muted">Review your sponsorship declaration before proceeding to payment.</div>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" onclick="goToStep(1)">
+              <i class="bi bi-pencil-square me-1"></i>Edit Details
+            </button>
+          </div>
+
+          <div class="table-responsive mb-4">
+            <table class="table table-bordered align-middle small bg-white">
+              <tbody>
+                <tr>
+                  <th class="table-light" style="width: 25%;">Target Animal</th>
+                  <td id="prevAdoptAnimal" class="fw-bold text-dark">Red Panda (Ailurus fulgens)</td>
+                  <th class="table-light" style="width: 25%;">Duration Tier</th>
+                  <td id="prevAdoptTier" class="fw-bold text-primary">Monthly Adoption (30 Days)</td>
+                </tr>
+                <tr>
+                  <th class="table-light">Donor Full Name</th>
+                  <td id="prevAdoptDonor" class="fw-bold">Sonam Lepcha</td>
+                  <th class="table-light">Donor Classification</th>
+                  <td id="prevAdoptDonorType">Individual Citizen</td>
+                </tr>
+                <tr>
+                  <th class="table-light">Contact Mobile</th>
+                  <td id="prevAdoptMobile">+91 98320 12345</td>
+                  <th class="table-light">Email Address</th>
+                  <td id="prevAdoptEmail">sonam.lepcha@gmail.com</td>
+                </tr>
+                <tr>
+                  <th class="table-light">Residential Address</th>
+                  <td colspan="3" id="prevAdoptAddress">Development Area, Gangtok, Sikkim - 737101</td>
+                </tr>
+                <tr>
+                  <th class="table-light">Sponsor Wall Citation</th>
+                  <td colspan="3" id="prevAdoptMessage" class="fst-italic">"Dedicated to the cheerful spirit of our Himalayan forests."</td>
+                </tr>
+                <tr>
+                  <th class="table-light">Sponsor Wall Consent</th>
+                  <td colspan="3" id="prevAdoptConsent"><span class="badge bg-secondary">Anonymous / Unchecked</span></td>
+                </tr>
+                <tr class="table-success">
+                  <th class="fs-6 text-success">Total Donation Contribution</th>
+                  <td colspan="3" class="fs-4 fw-bold text-success" id="prevAdoptAmount">₹5,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <button type="button" class="btn btn-outline-secondary" onclick="goToStep(2)">
+              <i class="bi bi-arrow-left me-1"></i>Back to Duration
+            </button>
+            <button type="button" class="btn btn-success px-4 fw-semibold" onclick="goToStep4Payment()">
+              Confirm &amp; Proceed to Payment <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Payment -->
+        <div id="step-4" class="form-step-section d-none">
+          <div class="review-section-header">
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0"><i class="bi bi-credit-card me-2 text-primary"></i>Step 4: Simulated Donation Payment</h2>
+              <div class="small text-muted">Sikkim State Wildlife Conservation Fund e-Payment Gateway</div>
+            </div>
+            <span class="badge bg-warning text-dark px-3 py-2">SIMULATED GATEWAY</span>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-md-5">
+              <div class="card border bg-light p-3 h-100">
+                <h6 class="fw-bold text-dark mb-2 border-bottom pb-2">Adoption Order Summary</h6>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted">Target Fauna:</span>
+                  <strong id="payAdoptAnimal">Red Panda</strong>
+                </div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted">Donor Name:</span>
+                  <strong id="payAdoptDonor">Sonam Lepcha</strong>
+                </div>
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="text-muted">Plan:</span>
+                  <strong id="payAdoptPlan">Monthly Adoption</strong>
+                </div>
+                <div class="p-3 bg-white rounded border d-flex justify-content-between align-items-center mt-auto">
+                  <span class="fw-bold text-dark">Donation Amount:</span>
+                  <span class="fs-4 fw-bold text-success" id="payAdoptAmountDisplay">₹5,000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-7">
+              <div class="card border p-3 h-100">
+                <h6 class="fw-bold text-dark mb-3">Select Simulated Payment Channel</h6>
+                
+                <div class="d-flex flex-column gap-2 mb-3">
+                  <div class="p-2 border rounded bg-white">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="payAdoptMethod" id="payAdoptUPI" value="UPI" checked>
+                      <label class="form-check-label fw-bold text-dark" for="payAdoptUPI">
+                        <i class="bi bi-qr-code me-2 text-primary"></i>Sikkim e-Payment / UPI (GooglePay, PhonePe, BHIM)
+                      </label>
+                    </div>
+                  </div>
+                  <div class="p-2 border rounded bg-white">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="payAdoptMethod" id="payAdoptCard" value="Card">
+                      <label class="form-check-label fw-bold text-dark" for="payAdoptCard">
+                        <i class="bi bi-credit-card me-2 text-success"></i>Debit / Credit Card (RuPay, Visa, MasterCard)
+                      </label>
+                    </div>
+                  </div>
+                  <div class="p-2 border rounded bg-white">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="payAdoptMethod" id="payAdoptNet" value="NetBanking">
+                      <label class="form-check-label fw-bold text-dark" for="payAdoptNet">
+                        <i class="bi bi-bank me-2 text-warning"></i>Internet Banking (State Bank of India / HDFC)
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-secondary py-2 px-3 small mb-0">
+                  <i class="bi bi-info-circle me-1"></i> Demonstration mode: Simulated e-receipt will be generated and saved.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <button type="button" class="btn btn-outline-secondary" onclick="goToStep(3)">
+              <i class="bi bi-arrow-left me-1"></i>Back to Preview
+            </button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-danger" onclick="simulateAdoptFail()">
+                <i class="bi bi-x-circle me-1"></i>Simulate Failed Payment
+              </button>
+              <button type="button" class="btn btn-success px-4 fw-semibold" onclick="simulateAdoptSuccess()">
+                <i class="bi bi-check-circle me-1"></i>Simulate Successful Donation
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Payment Success / Adoption Confirmation -->
+        <div id="step-5" class="form-step-section d-none">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex p-3 rounded-circle bg-success-subtle text-success mb-2">
+              <i class="bi bi-award-fill" style="font-size: 3rem;"></i>
+            </div>
+            <h2 class="h4 fw-bold text-success mb-1">Wildlife Adoption Confirmed!</h2>
+            <div class="small text-muted">Thank you for supporting Himalayan wildlife conservation at Bulbuley Sanctuary.</div>
+          </div>
+
+          <div class="card border-0 shadow-sm mx-auto mb-4 bg-white" style="max-width: 650px;">
+            <div class="card-header bg-dark text-white p-3 text-center">
+              <div class="small text-warning fw-bold text-uppercase">Forest and Environment Department &bull; Government of Sikkim</div>
+              <div class="fs-5 fw-bold">Official Wildlife Guardianship Citation</div>
+            </div>
+            <div class="card-body p-4">
+              
+              <div class="text-center mb-3">
+                <span class="badge bg-success-subtle text-success border border-success px-3 py-1 fs-6" id="confAdoptId">AD-2026-306</span>
+                <div class="small text-muted mt-1">Certificate No: <strong id="confCertNo">HZP-CERT-2026-115</strong></div>
+              </div>
+
+              <div class="table-responsive text-start small mb-3">
+                <table class="table table-bordered mb-0">
+                  <tbody>
+                    <tr>
+                      <th class="table-light" style="width: 35%;">Adopted Fauna</th>
+                      <td id="confAdoptAnimal" class="fw-bold text-success">Red Panda (Ailurus fulgens)</td>
+                    </tr>
+                    <tr>
+                      <th class="table-light">Guardian / Donor</th>
+                      <td id="confAdoptDonor">Sonam Lepcha</td>
+                    </tr>
+                    <tr>
+                      <th class="table-light">Duration &amp; Plan</th>
+                      <td id="confAdoptTier">Monthly Adoption (30 Days)</td>
+                    </tr>
+                    <tr>
+                      <th class="table-light">Citation Message</th>
+                      <td id="confAdoptMessage" class="fst-italic">"Dedicated to the cheerful spirit of our Himalayan forests."</td>
+                    </tr>
+                    <tr>
+                      <th class="table-light">Sponsor Wall Status</th>
+                      <td id="confAdoptWallStatus"><span class="badge bg-warning text-dark">Pending Zoo Admin Approval</span></td>
+                    </tr>
+                    <tr class="table-success">
+                      <th class="fw-bold text-success">Donation Received</th>
+                      <td class="fw-bold text-success fs-5" id="confAdoptAmount">₹5,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="alert alert-info py-2 px-3 small mb-0">
+                <i class="bi bi-shield-lock-fill me-1"></i>
+                <strong>Sponsor Wall Notice:</strong> If consent was granted, your donor message is currently under review by Zoo Admin. Once approved, it will appear publicly on the official Sponsor Wall.
+              </div>
+
+            </div>
+            <div class="card-footer bg-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <button type="button" class="btn btn-success btn-sm px-3 fw-semibold" id="btnConfOpenAdoptCert" onclick="openConfirmedAdoptionCertificate()">
+                <i class="bi bi-award-fill me-1"></i>Preview / Download Certificate
+              </button>
+              <a href="dashboard.html?tab=tab-my-adoptions" class="btn btn-outline-success btn-sm px-3">
+                <i class="bi bi-speedometer2 me-1"></i>Go to Citizen Dashboard
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Mandatory Footer -->
+  <footer class="gov-footer-wrapper mt-auto py-3 bg-dark text-white-50" role="contentinfo">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+        <div>&copy; 2026 Forest and Environment Department, Government of Sikkim. All Rights Reserved.</div>
+        <div>Himalayan Zoological Park, Bulbuley, Gangtok &bull; GIGW 3.0 Standard</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/accessibility.js"></script>
+  <script src="wildlife-data.js"></script>
+  <script src="certificate-service.js"></script>
+
+  <script>
+    let adoptState = {
+      animalId: 'red-panda',
+      animalName: 'Red Panda (Ailurus fulgens)',
+      animalBadge: 'State Animal of Sikkim',
+      donorType: 'Individual Citizen',
+      donorName: 'Sonam Lepcha',
+      mobile: '9832012345',
+      email: 'sonam.lepcha@gmail.com',
+      address: 'Development Area, Gangtok, Sikkim - 737101',
+      message: 'Dedicated to the cheerful spirit of our Himalayan forests. May our Red Pandas thrive safely forever!',
+      wallConsent: false,
+      tierId: 'monthly',
+      tierLabel: 'Monthly Adoption (30 Days)',
+      amount: 5000,
+      paymentMethod: 'Sikkim e-Payment / UPI'
+    };
+
+    function selectAnimal(id, name, badge, cardEl) {
+      adoptState.animalId = id;
+      adoptState.animalName = name;
+      adoptState.animalBadge = badge;
+
+      document.querySelectorAll('.animal-selection-card').forEach(c => {
+        c.classList.remove('selected');
+        c.querySelector('.check-icon').className = 'bi bi-circle text-muted fs-5 check-icon';
+      });
+
+      cardEl.classList.add('selected');
+      cardEl.querySelector('.check-icon').className = 'bi bi-check-circle-fill text-success fs-5 check-icon';
+
+      document.getElementById('selectedAnimalPill').textContent = name.split('(')[0].trim();
+      loadAnimalSpecificTiers(id);
+    }
+
+    function toggleDonorType(type) {
+      adoptState.donorType = (type === 'Corporate') ? 'Corporate / Company / CSR' : 'Individual Citizen';
+      const compDiv = document.getElementById('divCompanyInfo');
+      const lbl = document.getElementById('lblDonorName');
+      if (type === 'Corporate') {
+        compDiv.style.display = 'block';
+        lbl.textContent = 'Company / Organisation Name for Certificate *';
+      } else {
+        compDiv.style.display = 'none';
+        lbl.textContent = 'Donor Full Name for Certificate *';
+      }
+    }
+
+    // LOAD ANIMAL-SPECIFIC DURATION TIERS FROM MASTER
+    function loadAnimalSpecificTiers(animalId) {
+      const container = document.getElementById('animalTiersContainer');
+      const durations = window.WildlifeData ? WildlifeData.getAdoptionTiersForAnimal(animalId) : [];
+
+      if (!durations || durations.length === 0) {
+        container.innerHTML = `
+          <div class="col-12">
+            <div class="alert alert-warning">No active adoption duration tiers currently configured for this fauna species. Please select another animal.</div>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      durations.forEach((d, idx) => {
+        const isSelected = (idx === 1 || (durations.length === 1 && idx === 0));
+        if (isSelected) {
+          adoptState.tierId = d.durationId;
+          adoptState.tierLabel = d.label;
+          adoptState.amount = d.amount;
+        }
+
+        html += `
+          <div class="col-md-4 col-sm-6">
+            <div class="tier-card ${isSelected ? 'selected' : ''} p-3" onclick="selectTier('${d.durationId}', '${d.label}', ${d.amount}, this)">
+              ${d.durationId === 'monthly' ? '<div class="badge bg-success mb-1">Recommended</div>' : ''}
+              ${d.durationId === 'annually' ? '<div class="badge bg-warning text-dark mb-1">Grand Patron</div>' : ''}
+              <div class="fw-bold text-dark mb-1">${d.label.split('(')[0].trim()}</div>
+              <div class="fs-4 fw-bold text-success mb-2">₹${d.amount.toLocaleString()}</div>
+              <div class="badge bg-light text-dark border mb-2">${d.label.includes('(') ? d.label.split('(')[1].replace(')', '') : d.durationId}</div>
+              <p class="small text-muted mb-0">${d.benefits || 'Sanctuary conservation support'}</p>
+            </div>
+          </div>
+        `;
+      });
+
+      // Append Custom Contribution Option (Min ₹10)
+      html += `
+        <div class="col-md-4 col-sm-6">
+          <div class="tier-card p-3" onclick="selectTier('custom', 'Custom Contribution', 10, this)">
+            <div class="fw-bold text-dark mb-1">Custom Contribution</div>
+            <div class="fs-4 fw-bold text-primary mb-2">Any Amount</div>
+            <div class="badge bg-info-subtle text-info-emphasis border mb-2">Minimum ₹10</div>
+            <p class="small text-muted mb-0">Donate any custom amount (min ₹10) towards animal care.</p>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+      updateTierSummary();
+    }
+
+    function selectTier(id, label, amount, cardEl) {
+      adoptState.tierId = id;
+      adoptState.tierLabel = label;
+
+      document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+
+      const customSection = document.getElementById('customAmountSection');
+      if (id === 'custom') {
+        customSection.classList.remove('d-none');
+        let currentCustomVal = parseInt(document.getElementById('customDonationAmount').value) || 10;
+        if (currentCustomVal < 10) currentCustomVal = 10;
+        adoptState.amount = currentCustomVal;
+      } else {
+        customSection.classList.add('d-none');
+        adoptState.amount = amount;
+      }
+
+      updateTierSummary();
+    }
+
+    function updateCustomAmount(input) {
+      const err = document.getElementById('customAmountError');
+      let val = parseInt(input.value) || 0;
+      if (val < 10) {
+        err.classList.remove('d-none');
+        adoptState.amount = 0;
+      } else {
+        err.classList.add('d-none');
+        adoptState.amount = val;
+      }
+      updateTierSummary();
+    }
+
+    function updateTierSummary() {
+      document.getElementById('displayAdoptTotal').textContent = '₹' + (adoptState.amount ? adoptState.amount.toLocaleString() : '0');
+      document.getElementById('tierSummaryText').textContent = `${adoptState.tierLabel} for ${adoptState.animalName.split('(')[0].trim()}`;
+    }
+
+    function goToStep(stepNumber) {
+      for (let i = 1; i <= 5; i++) {
+        const section = document.getElementById(`step-${i}`);
+        const stepper = document.getElementById(`stepper-step-${i}`);
+        if (section) section.classList.add('d-none');
+        if (stepper) {
+          stepper.classList.remove('active');
+          if (i < stepNumber) {
+            stepper.classList.add('completed');
+          } else {
+            stepper.classList.remove('completed');
+          }
+        }
+      }
+
+      const targetSection = document.getElementById(`step-${stepNumber}`);
+      const targetStepper = document.getElementById(`stepper-step-${stepNumber}`);
+      if (targetSection) targetSection.classList.remove('d-none');
+      if (targetStepper) targetStepper.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStep2Amount() {
+      const name = document.getElementById('donorName');
+      const mobile = document.getElementById('donorMobile');
+
+      let valid = true;
+      if (!name.value.trim()) { name.classList.add('is-invalid'); valid = false; } else { name.classList.remove('is-invalid'); }
+      if (!mobile.value.trim() || mobile.value.length < 10) { mobile.classList.add('is-invalid'); valid = false; } else { mobile.classList.remove('is-invalid'); }
+
+      if (!valid) return;
+
+      adoptState.donorName = name.value.trim();
+      adoptState.mobile = mobile.value.trim();
+      adoptState.email = document.getElementById('donorEmail').value.trim();
+      adoptState.address = document.getElementById('donorAddress').value.trim();
+      adoptState.message = document.getElementById('donorMessage').value.trim();
+      adoptState.wallConsent = document.getElementById('wallConsentCheckbox').checked;
+
+      loadAnimalSpecificTiers(adoptState.animalId);
+      goToStep(2);
+    }
+
+    function goToStep3Preview() {
+      if (adoptState.tierId === 'custom') {
+        const val = parseInt(document.getElementById('customDonationAmount').value) || 0;
+        if (val < 10) {
+          alert('Custom donation contribution must be at least ₹10.');
+          return;
+        }
+        adoptState.amount = val;
+      }
+
+      document.getElementById('prevAdoptAnimal').textContent = adoptState.animalName;
+      document.getElementById('prevAdoptTier').textContent = adoptState.tierLabel;
+      document.getElementById('prevAdoptDonor').textContent = adoptState.donorName;
+      document.getElementById('prevAdoptDonorType').textContent = adoptState.donorType;
+      document.getElementById('prevAdoptMobile').textContent = '+91 ' + adoptState.mobile;
+      document.getElementById('prevAdoptEmail').textContent = adoptState.email || 'N/A';
+      document.getElementById('prevAdoptAddress').textContent = adoptState.address || 'N/A';
+      document.getElementById('prevAdoptMessage').textContent = adoptState.message ? `"${adoptState.message}"` : 'None Provided';
+      
+      const consentSpan = document.getElementById('prevAdoptConsent');
+      if (adoptState.wallConsent) {
+        consentSpan.innerHTML = '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Consent Granted (Subject to Zoo Admin Moderation)</span>';
+      } else {
+        consentSpan.innerHTML = '<span class="badge bg-secondary">Consent Withheld (Anonymous / No Wall Display)</span>';
+      }
+
+      document.getElementById('prevAdoptAmount').textContent = '₹' + adoptState.amount.toLocaleString();
+
+      goToStep(3);
+    }
+
+    function goToStep4Payment() {
+      document.getElementById('payAdoptAnimal').textContent = adoptState.animalName.split('(')[0].trim();
+      document.getElementById('payAdoptDonor').textContent = adoptState.donorName;
+      document.getElementById('payAdoptPlan').textContent = adoptState.tierLabel;
+      document.getElementById('payAdoptAmountDisplay').textContent = '₹' + adoptState.amount.toLocaleString();
+
+      goToStep(4);
+    }
+
+    function simulateAdoptFail() {
+      alert('Simulated Payment Failed! (UPI payment declined by bank). No adoption record created. Please retry.');
+    }
+
+    function simulateAdoptSuccess() {
+      if (!window.WildlifeData) {
+        alert('Data engine not initialized.');
+        return;
+      }
+
+      const payMethod = document.querySelector('input[name="payAdoptMethod"]:checked').value;
+      const newAdoption = WildlifeData.adoptAnimal({
+        donorName: adoptState.donorName,
+        donorType: adoptState.donorType,
+        phone: '+91 ' + adoptState.mobile,
+        email: adoptState.email,
+        address: adoptState.address,
+        animalId: adoptState.animalId,
+        animalName: adoptState.animalName,
+        animalBadge: adoptState.animalBadge,
+        planId: adoptState.tierId,
+        durationLabel: adoptState.tierLabel,
+        amount: adoptState.amount,
+        donorMessage: adoptState.message,
+        messageStatus: adoptState.wallConsent ? 'Pending Approval' : 'Rejected',
+        adminRemarks: adoptState.wallConsent ? 'Awaiting moderation for Sponsor Wall display.' : 'Donor opted for private adoption without Sponsor Wall display.',
+        channel: 'Citizen Portal'
+      });
+
+      // Populate Confirmation Step 5
+      window._lastConfirmedAdoptionId = newAdoption.adoptionId;
+      document.getElementById('confAdoptId').textContent = newAdoption.adoptionId;
+      document.getElementById('confCertNo').textContent = newAdoption.certificateNo;
+      document.getElementById('confAdoptAnimal').textContent = newAdoption.animalName;
+      document.getElementById('confAdoptDonor').textContent = newAdoption.donorName;
+      document.getElementById('confAdoptTier').textContent = newAdoption.durationLabel;
+      document.getElementById('confAdoptMessage').textContent = newAdoption.donorMessage ? `"${newAdoption.donorMessage}"` : 'No message';
+      
+      const wallBadge = document.getElementById('confAdoptWallStatus');
+      if (adoptState.wallConsent) {
+        wallBadge.innerHTML = '<span class="badge bg-warning text-dark"><i class="bi bi-clock-history me-1"></i>Pending Zoo Admin Approval</span>';
+      } else {
+        wallBadge.innerHTML = '<span class="badge bg-secondary">Private Adoption (Not Published)</span>';
+      }
+
+      document.getElementById('confAdoptAmount').textContent = '₹' + newAdoption.amount.toLocaleString();
+
+      goToStep(5);
+    }
+
+    function openConfirmedAdoptionCertificate() {
+      if (window.WildlifeCertService && window._lastConfirmedAdoptionId) {
+        WildlifeCertService.openCertificateModal('adoption', window._lastConfirmedAdoptionId, 'citizen');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadAnimalSpecificTiers(adoptState.animalId);
+    });
+  </script>
+</body>
+</html>

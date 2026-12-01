@@ -1,0 +1,3635 @@
+<!DOCTYPE html>
+<html lang="en" data-font-size="normal">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#114b3f">
+  <meta name="description"
+    content="My Child from Wild - Forest and Environment Department, Government of Sikkim. Official public gateway for wildlife adoption, animal sponsorship, and biodiversity conservation at Himalayan Zoological Park, Bulbuley, Gangtok.">
+  <title>My Child from Wild | Forest and Environment Department | Government of Sikkim</title>
+
+  <!-- Google Fonts: Noto Sans & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Framework Standard CSS -->
+  <link rel="stylesheet" href="../../common/css/gigw-template.css">
+  <link rel="stylesheet" href="../../common/css/themes.css">
+  <link rel="stylesheet" href="../../common/css/components.css">
+  <link rel="stylesheet" href="../../common/css/responsive.css">
+  <style>
+    html,
+    body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .cursor-pointer {
+      cursor: pointer;
+    }
+
+    /* Navigation Bar Styling */
+    .gov-navbar .nav-link {
+      font-size: 0.88rem;
+      padding: 0.65rem 0.8rem;
+      white-space: nowrap;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .gov-navbar .nav-link:hover,
+    .gov-navbar .nav-link.active {
+      color: #ffd166 !important;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       WILDLIFE HERO BANNER & CAROUSEL (MODIFY HTML PROTOTYPE SPECIFICATION)
+       ========================================================================== */
+    .home-hero {
+      position: relative;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      color: #ffffff;
+      background: #09261f;
+      border-bottom: 4px solid #114b3f;
+    }
+
+    /* Background Slide Layers */
+    .hero-slide-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease-in-out, transform 1.2s ease-out;
+      transform: scale(1.04);
+      z-index: 1;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-slide-layer.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    /* Slide Scrim / Dark Gradient Overlay to ensure WCAG AAA text contrast */
+    .hero-slide-scrim {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg,
+          rgba(6, 26, 21, 0.94) 0%,
+          rgba(10, 42, 34, 0.84) 45%,
+          rgba(13, 56, 47, 0.65) 80%,
+          rgba(17, 75, 63, 0.45) 100%);
+      z-index: 2;
+    }
+
+    /* Content Area */
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      max-width: 820px;
+      padding: 4.5rem 1.5rem 4.5rem 0;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.3rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-content p {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      max-width: 660px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Hero Action Buttons */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-actions button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease-in-out;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      min-height: 48px;
+    }
+
+    .hero-primary {
+      background: #d97706 !important;
+      color: #ffffff !important;
+    }
+
+    .hero-primary:hover {
+      background: #b45309 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4) !important;
+    }
+
+    .hero-adopt {
+      background: #114b3f !important;
+      color: #ffffff !important;
+      border: 1.5px solid #2ecc71 !important;
+    }
+
+    .hero-adopt:hover {
+      background: #0d382f !important;
+      border-color: #ffd166 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(46, 204, 113, 0.35) !important;
+    }
+
+    .hero-support {
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.5) !important;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-support:hover {
+      background: rgba(255, 255, 255, 0.25) !important;
+      border-color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2) !important;
+    }
+
+    /* Carousel Prev/Next Controls */
+    .hero-carousel-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(6, 26, 21, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-carousel-control:hover {
+      background: #d97706;
+      border-color: #ffd166;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .hero-carousel-prev {
+      left: 20px;
+    }
+
+    .hero-carousel-next {
+      right: 20px;
+    }
+
+    /* Carousel Dots */
+    .hero-carousel-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .hero-carousel-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1.5px solid transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .hero-carousel-dot:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .hero-carousel-dot.active {
+      width: 36px;
+      border-radius: 8px;
+      background: #ffd166;
+      border-color: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.5);
+    }
+
+    /* Mobile responsive adjustments */
+    @media (max-width: 991.98px) {
+      .home-hero {
+        min-height: 520px;
+      }
+
+      .hero-content {
+        padding: 3.5rem 1rem 4rem 1rem;
+      }
+
+      .hero-carousel-prev {
+        left: 10px;
+        width: 42px;
+        height: 42px;
+        font-size: 24px;
+      }
+
+      .hero-carousel-next {
+        right: 10px;
+        width: 42px;
+        height: 42px;
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .home-hero {
+        min-height: 480px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+      }
+
+      .hero-actions button {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-carousel-control {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       ANIMAL CARD CUSTOM ENHANCEMENTS
+       ========================================================================== */
+    .animal-card {
+      transition: all 0.25s ease-in-out;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .animal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(17, 75, 63, 0.14) !important;
+      border-color: #114b3f;
+    }
+
+    .animal-card-header-art {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #093b31 0%, #114b3f 60%, #1e5a4d 100%);
+    }
+
+    .animal-card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .animal-diet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    /* Duration Option Card */
+    .duration-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
+      background: #ffffff;
+      text-align: center;
+      transition: all 0.2s ease;
+      height: 100%;
+    }
+
+    .duration-card:hover {
+      border-color: #114b3f;
+      background: #f7faf8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(17, 75, 63, 0.08);
+    }
+
+    .duration-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(17, 75, 63, 0.08);
+      color: #114b3f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* About HZP Feature Cards */
+    .hzp-feature-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      height: 100%;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .hzp-feature-card:hover {
+      border-color: #114b3f;
+      box-shadow: 0 8px 20px rgba(17, 75, 63, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .hzp-stat-box {
+      background: linear-gradient(135deg, rgba(17, 75, 63, 0.06) 0%, rgba(17, 75, 63, 0.02) 100%);
+      border: 1px solid rgba(17, 75, 63, 0.15);
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+
+    /* Gallery Media Items */
+    .gallery-item-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item-card:hover {
+      transform: translateY(-4px);
+      border-color: #114b3f;
+      box-shadow: 0 10px 24px rgba(17, 75, 63, 0.12);
+    }
+
+    .gallery-thumb-container {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .gallery-thumb-container svg,
+    .gallery-thumb-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item-card:hover .gallery-thumb-container svg,
+    .gallery-item-card:hover .gallery-thumb-container img {
+      transform: scale(1.05);
+    }
+
+    .gallery-video-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      background: rgba(17, 75, 63, 0.85);
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .gallery-item-card:hover .gallery-video-play-btn {
+      background: #d97706;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Sponsor Wall Custom Styling */
+    .sponsor-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 1.5rem;
+      transition: all 0.2s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sponsor-card:hover {
+      border-color: #114b3f;
+      box-shadow: 0 8px 24px rgba(17, 75, 63, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .sponsor-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .sponsor-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Filter Pill Buttons */
+    .filter-btn-group .btn {
+      font-size: 0.85rem;
+      border-radius: 20px;
+      padding: 0.35rem 1rem;
+      font-weight: 600;
+    }
+
+    .filter-btn-group .btn.active {
+      background-color: #114b3f;
+      color: #ffffff;
+      border-color: #114b3f;
+    }
+
+    /* Step visual card adjustments */
+    .gov-step-card {
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body data-theme="forest-green" class="d-flex flex-column min-vh-100">
+
+  <!-- ======================================================================
+       GIGW 3.0 ACCESSIBILITY SKIP LINKS
+       ====================================================================== -->
+  <a class="gov-skip-link" href="#how-to-apply">Skip to Main Content</a>
+  <a class="gov-skip-link" href="#govNavbar">Skip to Navigation</a>
+
+  <!-- ======================================================================
+       1. TOP INDIAN TRICOLOR FLAG STRIPE
+       ====================================================================== -->
+  <div class="gov-flag-stripe" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       2. TOP ACCESSIBILITY & UTILITY BAR (GIGW 3.0 MANDATORY)
+       ====================================================================== -->
+  <header class="gov-top-bar" role="region" aria-label="Accessibility and Utility Controls">
+    <div class="container-xl">
+      <div class="d-flex align-items-center justify-content-between gap-2 py-0">
+        <!-- Left: Official Government Identification with Badge -->
+        <div class="d-flex align-items-center gap-2">
+          <span class="gov-official-badge">
+            <i class="fas fa-shield-alt text-warning" aria-hidden="true"></i> OFFICIAL
+          </span>
+          <span class="fw-semibold">Government of Sikkim</span>
+          <span class="text-white-50 d-none d-sm-inline">|</span>
+          <span class="text-white-50 d-none d-sm-inline">सिक्किम सरकार</span>
+        </div>
+
+        <!-- Right: Accessibility Toolbar -->
+        <div class="d-flex align-items-center gap-2">
+          <!-- Skip to Main Content Link -->
+          <a href="#how-to-apply" class="gov-top-link d-inline-flex align-items-center gap-1"
+            title="Skip to Main Content (Application Instructions)"
+            aria-label="Skip to main content and application instructions">
+            <i class="fas fa-arrow-down small" aria-hidden="true"></i>
+            <span>Skip to Main Content</span>
+          </a>
+
+          <span class="text-white-50 d-none d-md-inline">|</span>
+
+          <!-- Screen Reader Access Link -->
+          <a href="#screenReaderModal" data-bs-toggle="modal"
+            class="gov-top-link d-none d-md-inline-flex align-items-center gap-1"
+            aria-label="Screen Reader Access information" title="Screen Reader Access">
+            <i class="fas fa-volume-up small" aria-hidden="true"></i>
+            <span>Screen Reader</span>
+          </a>
+
+          <span class="text-white-50 d-none d-sm-inline">|</span>
+
+          <!-- Font Sizing Controls (GIGW 3.0 Standard) -->
+          <div class="btn-group btn-group-sm" role="group" aria-label="Text Size Controls">
+            <button type="button" class="btn btn-outline-gov-light" id="btn-font-decrease" data-font-action="decrease"
+              title="Decrease font size" aria-label="Decrease text size">A-</button>
+            <button type="button" class="btn btn-outline-gov-light active" id="btn-font-reset" data-font-action="reset"
+              title="Normal font size" aria-label="Reset text size to default">A</button>
+            <button type="button" class="btn btn-outline-gov-light" id="btn-font-increase" data-font-action="increase"
+              title="Increase font size" aria-label="Increase text size">A+</button>
+          </div>
+
+          <!-- High Contrast Toggle (Icon Only) -->
+          <button type="button" class="btn btn-outline-gov-light btn-sm" id="btn-contrast-toggle" aria-pressed="false"
+            title="Toggle High Contrast Mode" aria-label="Toggle High Contrast Mode">
+            <i class="fas fa-adjust" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       3. GOVERNMENT OF SIKKIM & DEPARTMENT BRAND HEADER
+       ====================================================================== -->
+  <div class="gov-header" role="banner">
+    <div class="container-xl">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <!-- Left: Official Department & Service Identity -->
+        <div class="d-flex align-items-center gap-3">
+          <a href="index.html" class="d-inline-block text-decoration-none"
+            title="Return to Forest and Environment Department Home">
+            <img src="../../common/assets/images/sikkim-government-logo-dark.png"
+              alt="Official Emblem of the Government of Sikkim" class="gov-header-emblem">
+          </a>
+          <div>
+            <div class="gov-header-dept-eyebrow">Forest and Environment Department</div>
+            <h1 class="gov-header-title">My Child from Wild</h1>
+            <div class="gov-header-subtitle">Wildlife Conservation &amp; Animal Adoption Portal &bull; Government of
+              Sikkim</div>
+          </div>
+        </div>
+
+        <!-- Right Side: Helpline & Action Buttons (Sikkim GO SSO + Services) -->
+        <div class="d-flex flex-column align-items-end gap-2">
+          <!-- Top Sub-row: Subtle Helpline Pill -->
+          <div>
+            <a href="#help-contacts" class="gov-helpline-pill" title="Citizen Wildlife Helpline: 03592-281212">
+              <i class="fas fa-headset text-success" aria-hidden="true"></i>
+              <span>Helpline: <strong>03592-281212 / Forest Secretariat</strong></span>
+            </a>
+          </div>
+
+          <!-- Bottom Sub-row: Sikkim GO (SSO) & Services Buttons -->
+          <div class="d-flex align-items-center gap-2">
+            <a href="role-select.html" class="btn btn-header-sso" title="Access Role Selection & Citizen Dashboard">
+              <i class="fas fa-user-circle" aria-hidden="true"></i>
+              <span>Role Selection / SSO</span>
+            </a>
+            <a href="role-select.html" class="btn btn-header-services" title="Access Role Selection and Dashboards">
+              <i class="fas fa-th-large" aria-hidden="true"></i>
+              <span>Dashboards</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       4. PRIMARY NAVIGATION BAR (RETAIN ALL EXISTING + 4 NEW SECTIONS)
+       ====================================================================== -->
+  <nav class="gov-navbar navbar navbar-expand-lg" id="govNavbar" aria-label="Main Navigation">
+    <div class="container-xl">
+      <button class="navbar-toggler text-white border-white py-2" type="button" data-bs-toggle="collapse"
+        data-bs-target="#portalNav" aria-controls="portalNav" aria-expanded="false" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars me-1" aria-hidden="true"></i> Menu
+      </button>
+      <div class="collapse navbar-collapse" id="portalNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- 1. Home (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">
+              <i class="fas fa-home me-1" aria-hidden="true"></i> Home
+            </a>
+          </li>
+          <!-- 2. About HZP (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#about-hzp">About HZP</a>
+          </li>
+          <!-- 3. Animals (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#animals-section">Animals</a>
+          </li>
+          <!-- 4. Service Overview (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#service-overview">Service Overview</a>
+          </li>
+          <!-- 5. Eligibility & Checklist (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#eligibility-criteria">Eligibility &amp; Checklist</a>
+          </li>
+          <!-- 6. How to Apply (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#how-to-apply">How to Apply</a>
+          </li>
+          <!-- 7. Gallery (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#gallery-section">Gallery</a>
+          </li>
+          <!-- 8. Sponsor Wall (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#sponsor-wall">Sponsor Wall</a>
+          </li>
+          <!-- 9. Notifications (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#notifications-section">Notifications</a>
+          </li>
+          <!-- 10. FAQs (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#faq-section">FAQs</a>
+          </li>
+          <!-- 11. Helpline (Retained) -->
+          <li class="nav-item">
+            <a class="nav-link" href="#help-contacts">Helpline</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       MAIN CONTENT AREA
+       ====================================================================== -->
+  <main id="main-content" tabindex="-1" class="flex-grow-1">
+
+    <!-- ====================================================================
+         SECTION 2 – WILDLIFE HERO BANNER (MODIFY HTML PROTOTYPE CAROUSEL)
+         ==================================================================== -->
+    <section class="hero home-hero" id="home-hero-carousel">
+
+      <!-- Slide 1 Background Layer: Sanctuary & Forest Landscape -->
+      <div class="hero-slide-layer active" id="hero-slide-0"
+        style="background: linear-gradient(135deg, #061c16 0%, #0d382f 50%, #164e43 100%);">
+        <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" class="w-100 h-100"
+          style="position: absolute; top:0; left:0; opacity: 0.45;" aria-hidden="true">
+          <!-- Distant Mt. Khangchendzonga Peaks -->
+          <polygon points="400,600 680,120 960,600" fill="#f8fafc" opacity="0.3" />
+          <polygon points="630,200 680,120 730,200 680,250" fill="#e2e8f0" opacity="0.5" />
+          <polygon points="120,600 350,180 580,600" fill="#ffffff" opacity="0.2" />
+          <polygon points="800,600 1050,190 1300,600" fill="#ffffff" opacity="0.22" />
+          <!-- Midground Ridge -->
+          <path d="M0,450 Q 360,320 720,400 T 1440,360 L 1440,600 L 0,600 Z" fill="#072b24" opacity="0.75" />
+          <!-- High Canopy Pine & Oak Forest Silhouettes -->
+          <polygon points="40,600 90,380 140,600" fill="#041a15" />
+          <polygon points="110,600 160,350 210,600" fill="#041a15" />
+          <polygon points="180,600 230,410 280,600" fill="#041a15" />
+          <polygon points="980,600 1040,360 1100,600" fill="#051f19" />
+          <polygon points="1060,600 1120,320 1180,600" fill="#051f19" />
+          <polygon points="1150,600 1220,390 1290,600" fill="#051f19" />
+          <polygon points="1260,600 1330,340 1400,600" fill="#051f19" />
+        </svg>
+      </div>
+
+      <!-- Slide 2 Background Layer: Red Panda & Bamboo Forest -->
+      <div class="hero-slide-layer" id="hero-slide-1"
+        style="background: linear-gradient(135deg, #183318 0%, #0f392b 50%, #1a4936 100%);">
+        <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" class="w-100 h-100"
+          style="position: absolute; top:0; left:0; opacity: 0.45;" aria-hidden="true">
+          <!-- Warm Himalayan sunrise glow -->
+          <circle cx="1080" cy="180" r="160" fill="#ffd166" opacity="0.15" />
+          <!-- Temperate Oak Branches -->
+          <path d="M 600,420 Q 900,320 1200,400 Q 1380,440 1440,380" stroke="#3e2723" stroke-width="40" fill="none"
+            opacity="0.6" />
+          <path d="M 850,340 Q 980,240 1120,290" stroke="#4e342e" stroke-width="22" fill="none" opacity="0.6" />
+          <!-- Red Panda Silhouette Motif on Branch -->
+          <ellipse cx="1040" cy="270" rx="65" ry="36" fill="#d9531e" opacity="0.8" />
+          <circle cx="980" cy="250" r="30" fill="#d9531e" opacity="0.8" />
+          <ellipse cx="970" cy="255" rx="14" ry="10" fill="#ffffff" opacity="0.75" />
+          <polygon points="960,225 975,240 955,245" fill="#a0320a" opacity="0.85" />
+          <polygon points="995,225 980,240 1000,245" fill="#a0320a" opacity="0.85" />
+          <!-- Bushy ringed tail -->
+          <path d="M 1100,280 C 1170,300 1200,360 1175,410" stroke="#d9531e" stroke-width="24" stroke-linecap="round"
+            fill="none" opacity="0.8" />
+          <!-- Bamboo Grove silhouettes -->
+          <line x1="720" y1="600" x2="720" y2="150" stroke="#84cc16" stroke-width="10" opacity="0.3" />
+          <line x1="760" y1="600" x2="760" y2="180" stroke="#84cc16" stroke-width="8" opacity="0.25" />
+          <line x1="820" y1="600" x2="820" y2="120" stroke="#84cc16" stroke-width="12" opacity="0.3" />
+        </svg>
+      </div>
+
+      <!-- Slide 3 Background Layer: Snow Leopard Alpine Ridge -->
+      <div class="hero-slide-layer" id="hero-slide-2"
+        style="background: linear-gradient(135deg, #0b2228 0%, #133c3f 50%, #1c5253 100%);">
+        <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" class="w-100 h-100"
+          style="position: absolute; top:0; left:0; opacity: 0.45;" aria-hidden="true">
+          <!-- Rugged Alpine Crags -->
+          <polygon points="0,600 480,240 850,520 1440,180 1440,600" fill="#0f172a" opacity="0.8" />
+          <polygon points="750,560 1020,290 1280,480" fill="#1e293b" opacity="0.75" />
+          <polygon points="980,310 1020,290 1060,310 1020,335" fill="#f8fafc" opacity="0.3" />
+          <!-- Snow Leopard Silhouette on Crag -->
+          <ellipse cx="1060" cy="275" rx="70" ry="30" fill="#cbd5e1" opacity="0.85" />
+          <circle cx="995" cy="255" r="26" fill="#e2e8f0" opacity="0.85" />
+          <ellipse cx="985" cy="250" rx="5" ry="4" fill="#0ea5e9" opacity="0.9" />
+          <path d="M 1125,280 C 1190,290 1230,340 1210,380" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round"
+            fill="none" opacity="0.85" />
+          <!-- Distant Alpine Stars / Sky Elements -->
+          <circle cx="300" cy="90" r="2" fill="#ffffff" opacity="0.8" />
+          <circle cx="550" cy="140" r="1.5" fill="#ffffff" opacity="0.7" />
+          <circle cx="850" cy="70" r="2.5" fill="#ffffff" opacity="0.85" />
+        </svg>
+      </div>
+
+      <!-- Dark Gradient Overlay for Guaranteed Contrast -->
+      <div class="hero-slide-scrim" aria-hidden="true"></div>
+
+      <!-- Carousel Previous Control -->
+      <button class="hero-carousel-control hero-carousel-prev" aria-label="Previous banner"
+        onclick="changeHeroSlide(-1)">‹</button>
+
+      <!-- Carousel Next Control -->
+      <button class="hero-carousel-control hero-carousel-next" aria-label="Next banner"
+        onclick="changeHeroSlide(1)">›</button>
+
+      <!-- Carousel Indicator Dots -->
+      <div class="hero-carousel-dots">
+        <button class="hero-carousel-dot active" aria-label="Banner 1" onclick="setHeroSlide(0)"></button>
+
+        <button class="hero-carousel-dot" aria-label="Banner 2" onclick="setHeroSlide(1)"></button>
+
+        <button class="hero-carousel-dot" aria-label="Banner 3" onclick="setHeroSlide(2)"></button>
+      </div>
+
+      <!-- Hero Banner Content Container -->
+      <div class="container-xl" style="position: relative; z-index: 5;">
+        <div class="hero-content">
+
+          <div class="hero-kicker">
+            Himalayan Zoological Park · Bulbulay, Gangtok
+          </div>
+
+          <h1>
+            Wildlife Today<br>
+            for a Wilder Tomorrow
+          </h1>
+
+          <p>
+            Explore. Learn. Support. Help us protect the incredible
+            wildlife of the Himalayas for future generations.
+          </p>
+
+          <div class="hero-actions">
+
+            <button class="hero-primary" onclick="startBooking()">
+              <span aria-hidden="true">▣</span>
+              Book Ticket
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button class="hero-adopt" onclick="startAdoption()">
+              <span aria-hidden="true">🐾</span>
+              Adopt an Animal
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button class="hero-support" onclick="startSpecialRequest()">
+              <span aria-hidden="true">♡</span>
+              Make a Special Request
+              <span aria-hidden="true">→</span>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3 – CONSERVATION HIGHLIGHTS FLOATING STRIP
+         ==================================================================== -->
+    <div class="gov-metrics-strip">
+      <div class="container-xl">
+        <div class="gov-metrics-bar shadow-sm">
+          <div class="row g-3 text-center text-sm-start">
+            <!-- Highlight 1: Wildlife Conservation -->
+            <div class="col-6 col-md-3 gov-metric-item">
+              <div class="d-flex align-items-center gap-3">
+                <div class="gov-action-icon mb-0 d-none d-sm-inline-flex"
+                  style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                  <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="gov-metric-value">Wildlife Conservation</div>
+                  <div class="gov-metric-label">Sanctuary Habitat Protection</div>
+                </div>
+              </div>
+            </div>
+            <!-- Highlight 2: Support Animal Care -->
+            <div class="col-6 col-md-3 gov-metric-item">
+              <div class="d-flex align-items-center gap-3">
+                <div class="gov-action-icon mb-0 d-none d-sm-inline-flex"
+                  style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                  <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="gov-metric-value">Support Animal Care</div>
+                  <div class="gov-metric-label">Veterinary &amp; Dietary Sustenance</div>
+                </div>
+              </div>
+            </div>
+            <!-- Highlight 3: Protect Biodiversity -->
+            <div class="col-6 col-md-3 gov-metric-item">
+              <div class="d-flex align-items-center gap-3">
+                <div class="gov-action-icon mb-0 d-none d-sm-inline-flex"
+                  style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                  <i class="fas fa-leaf" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="gov-metric-value">Protect Biodiversity</div>
+                  <div class="gov-metric-label">Endangered Himalayan Species</div>
+                </div>
+              </div>
+            </div>
+            <!-- Highlight 4: Contribute to Nature -->
+            <div class="col-6 col-md-3 gov-metric-item">
+              <div class="d-flex align-items-center gap-3">
+                <div class="gov-action-icon mb-0 d-none d-sm-inline-flex"
+                  style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                  <i class="fas fa-hands-helping" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div class="gov-metric-value">Contribute to Nature</div>
+                  <div class="gov-metric-label">Citizen Guardianship Partnership</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 4 – ABOUT HZP (HIMALAYAN ZOOLOGICAL PARK, BULBULEY, GANGTOK)
+         ==================================================================== -->
+    <section id="about-hzp" class="py-5 bg-white" aria-labelledby="hzp-heading">
+      <div class="container-xl">
+        <div class="gov-section-header text-center">
+          <div class="gov-section-eyebrow">CONSERVATION SANCTUARY &bull; BULBULEY, GANGTOK</div>
+          <h2 id="hzp-heading" class="gov-section-title">Himalayan Zoological Park (HZP)</h2>
+          <p class="text-muted">Sikkim's premier ex-situ wildlife sanctuary and high-altitude conservation breeding
+            center</p>
+        </div>
+
+        <!-- HZP Overview Card and Intro -->
+        <div class="row g-4 align-items-center mb-4">
+          <div class="col-lg-7">
+            <div class="pe-lg-3">
+              <span
+                class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 mb-3 rounded-pill fw-semibold">
+                <i class="fas fa-map-pin me-1"></i> Bulbuley, Gangtok, East Sikkim &bull; Altitude: 1,780m &ndash;
+                2,200m
+              </span>
+              <h3 class="h4 fw-bold text-dark mb-3">Natural Habitat Sanctuary for Himalayan Wildlife</h3>
+              <p class="text-secondary leading-relaxed mb-3">
+                Spread across <strong>205 hectares</strong> of lush alpine forests at Bulbuley, situated just 3
+                kilometers from Gangtok, the <strong>Himalayan Zoological Park (HZP)</strong> is the first zoological
+                park of its kind in India. Established with the vision of maintaining animals in open, naturalistic
+                enclosures simulating their natural Himalayan habitats, HZP offers a sanctuary where high-altitude
+                species thrive in an unconfined environment.
+              </p>
+              <p class="text-secondary small leading-relaxed mb-4">
+                HZP is also recognized globally as a premier center for <strong>ex-situ conservation breeding</strong>
+                of endangered species, most notably the Red Panda (Sikkim's State Animal) and the Snow Leopard. The
+                <em>My Child from Wild</em> initiative connects citizens directly to this sanctuary, allowing supporters
+                to play an active, recognized role in the nutritional care, medical supervision, and enclosure upkeep of
+                the resident animals.
+              </p>
+
+              <!-- Quick Location Badges -->
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-light text-dark border px-3 py-2 small"><i
+                    class="fas fa-mountain text-primary me-1"></i> Elevation: 1,780 &ndash; 2,200 m</span>
+                <span class="badge bg-light text-dark border px-3 py-2 small"><i
+                    class="fas fa-tree text-success me-1"></i> Area: 205 Hectares</span>
+                <span class="badge bg-light text-dark border px-3 py-2 small"><i
+                    class="fas fa-shield-alt text-warning me-1"></i> Ex-Situ Breeding Hub</span>
+                <span class="badge bg-light text-dark border px-3 py-2 small"><i
+                    class="fas fa-award text-danger me-1"></i> Central Zoo Authority Recognized</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: HZP Sanctuary Graphic Showcase -->
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden"
+              style="background: linear-gradient(145deg, #0d382f 0%, #114b3f 70%, #1e5a4d 100%);">
+              <div class="p-4 text-white text-center">
+                <!-- Stylized Wildlife Sanctuary Silhouette Artwork -->
+                <svg viewBox="0 0 360 170" class="w-100 mb-3" style="max-height: 170px;" aria-hidden="true">
+                  <!-- Mountain Ridges -->
+                  <polygon points="40,170 120,50 200,170" fill="#ffffff" opacity="0.15" />
+                  <polygon points="140,170 230,30 320,170" fill="#ffffff" opacity="0.25" />
+                  <polygon points="210,55 230,30 250,55 230,70" fill="#ffffff" opacity="0.6" />
+                  <!-- Sun / Moon Behind Ridge -->
+                  <circle cx="90" cy="50" r="22" fill="#ffd166" opacity="0.85" />
+                  <!-- Canopy Forest Layer -->
+                  <path
+                    d="M 0,170 L 20,130 L 40,170 L 60,120 L 80,170 L 110,125 L 140,170 L 180,115 L 210,170 L 250,110 L 290,170 L 320,130 L 360,170 Z"
+                    fill="#072b24" />
+                  <!-- High-altitude Sanctuary Boundary Marker -->
+                  <line x1="30" y1="165" x2="330" y2="165" stroke="#ffd166" stroke-width="2" stroke-dasharray="6,4" />
+                  <!-- Flying Himalayan Bird Silhouettes -->
+                  <path d="M 120,40 Q 128,32 136,40 Q 144,32 152,40 Q 144,36 136,42 Q 128,36 120,40 Z" fill="#ffffff"
+                    opacity="0.9" />
+                  <path d="M 155,50 Q 161,44 167,50 Q 173,44 179,50 Q 173,47 167,52 Q 161,47 155,50 Z" fill="#ffffff"
+                    opacity="0.8" />
+                </svg>
+
+                <h4 class="h5 fw-bold text-white mb-1">Bulbuley Sanctuary Enclosure</h4>
+                <p class="small text-white-50 mb-3">Immersive natural habitats set among rhododendron, oak and conifer
+                  canopies.</p>
+
+                <div class="row g-2 text-start small">
+                  <div class="col-6">
+                    <div class="bg-white bg-opacity-10 p-2.5 rounded-2">
+                      <div class="text-warning fw-bold"><i class="fas fa-heartbeat me-1"></i> Animal Health</div>
+                      <div class="text-white-50" style="font-size: 0.75rem;">Daily veterinary check-up &amp; dietary
+                        audit</div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="bg-white bg-opacity-10 p-2.5 rounded-2">
+                      <div class="text-warning fw-bold"><i class="fas fa-dna me-1"></i> Bio-Diversity</div>
+                      <div class="text-white-50" style="font-size: 0.75rem;">Endangered Eastern Himalayan fauna</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HZP Core Pillars: 4 Visual Cards -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 mb-4">
+          <!-- Card 1: Ex-Situ Breeding -->
+          <div class="col">
+            <div class="hzp-feature-card">
+              <div class="gov-action-icon mb-3" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                <i class="fas fa-dna"></i>
+              </div>
+              <h4 class="h6 fw-bold text-dark mb-2">Ex-Situ Breeding</h4>
+              <p class="small text-secondary mb-0">
+                Pioneering planned breeding programs for high-risk endangered species, including the Red Panda, Snow
+                Leopard, and Tibetan Wolf.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Open-Air Enclosures -->
+          <div class="col">
+            <div class="hzp-feature-card">
+              <div class="gov-action-icon mb-3" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                <i class="fas fa-mountain"></i>
+              </div>
+              <h4 class="h6 fw-bold text-dark mb-2">Naturalistic Habitats</h4>
+              <p class="small text-secondary mb-0">
+                Animals live in vast, open-canopy forest enclosures surrounded by native flora, ensuring zero
+                confinement stress and natural behavior.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Rescue & Care -->
+          <div class="col">
+            <div class="hzp-feature-card">
+              <div class="gov-action-icon mb-3" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                <i class="fas fa-hospital-user"></i>
+              </div>
+              <h4 class="h6 fw-bold text-dark mb-2">Rescue &amp; Rehabilitation</h4>
+              <p class="small text-secondary mb-0">
+                A dedicated transit hospital and rescue station tending to orphaned, injured, or displaced Himalayan
+                wildlife from across Sikkim.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Education & Outreach -->
+          <div class="col">
+            <div class="hzp-feature-card">
+              <div class="gov-action-icon mb-3" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                <i class="fas fa-chalkboard-teacher"></i>
+              </div>
+              <h4 class="h6 fw-bold text-dark mb-2">Eco-Education Hub</h4>
+              <p class="small text-secondary mb-0">
+                Sensitizing students, tourists, and eco-clubs through guided nature trails, interpretative centers, and
+                adoption programs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HZP Key Statistics Counter Strip -->
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+          <div class="col">
+            <div class="hzp-stat-box">
+              <div class="fs-3 fw-bold text-success mb-1">205</div>
+              <div class="fw-semibold text-dark small">Hectares Forest Canopy</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Protected sanctuary territory</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="hzp-stat-box">
+              <div class="fs-3 fw-bold text-success mb-1">1,780 &ndash; 2,200m</div>
+              <div class="fw-semibold text-dark small">Altitude Elevation</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Optimal temperate climate</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="hzp-stat-box">
+              <div class="fs-3 fw-bold text-success mb-1">20+</div>
+              <div class="fw-semibold text-dark small">Protected Himalayan Species</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Faunal richness &amp; care</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="hzp-stat-box">
+              <div class="fs-3 fw-bold text-success mb-1">100%</div>
+              <div class="fw-semibold text-dark small">Direct Care Allocation</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Audited state conservation fund</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5 – ANIMALS AVAILABLE FOR ADOPTION (ENHANCED CARDS + MODALS)
+         ==================================================================== -->
+    <section id="animals-section" class="py-5 bg-light" aria-labelledby="wildlife-heading">
+      <!-- Anchor alias for backward compatibility -->
+      <span id="meet-our-wildlife" style="display:block; position:relative; top:-80px; visibility:hidden;"></span>
+      <div class="container-xl">
+        <div class="gov-section-header text-center">
+          <div class="gov-section-eyebrow">FEATURED SANCTUARY FAUNA AVAILABLE FOR GUARDIANSHIP</div>
+          <h2 id="wildlife-heading" class="gov-section-title">Meet Our Wildlife</h2>
+          <p class="text-muted">Learn about the extraordinary animals under the dedicated care of Sikkim's wildlife
+            conservation facilities</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+          <!-- Animal 1: Red Panda -->
+          <div class="col">
+            <div class="animal-card shadow-xs">
+              <div class="animal-card-header-art">
+                <span class="animal-card-badge bg-danger text-white">State Animal</span>
+                <!-- SVG Stylized Red Panda Artwork -->
+                <svg viewBox="0 0 200 160" width="160" height="130" aria-hidden="true">
+                  <!-- Red panda face outline & ears -->
+                  <circle cx="100" cy="85" r="50" fill="#d9531e" />
+                  <polygon points="60,45 80,65 50,75" fill="#a0320a" />
+                  <polygon points="63,50 77,65 55,72" fill="#ffffff" />
+                  <polygon points="140,45 120,65 150,75" fill="#a0320a" />
+                  <polygon points="137,50 123,65 145,72" fill="#ffffff" />
+                  <!-- White muzzle & tear marks -->
+                  <ellipse cx="100" cy="100" rx="28" ry="20" fill="#ffffff" />
+                  <ellipse cx="78" cy="88" rx="8" ry="14" fill="#ffffff" />
+                  <ellipse cx="122" cy="88" rx="8" ry="14" fill="#ffffff" />
+                  <!-- Eyes -->
+                  <circle cx="85" cy="82" r="5.5" fill="#2d1508" />
+                  <circle cx="87" cy="80" r="1.5" fill="#ffffff" />
+                  <circle cx="115" cy="82" r="5.5" fill="#2d1508" />
+                  <circle cx="117" cy="80" r="1.5" fill="#ffffff" />
+                  <!-- Nose & Mouth -->
+                  <polygon points="100,94 95,90 105,90" fill="#1e1005" />
+                  <path d="M 96,98 Q 100,102 104,98" stroke="#1e1005" stroke-width="2" fill="none" />
+                  <!-- Ringed tail peek -->
+                  <path d="M 145,115 C 165,110 180,85 170,70" stroke="#d9531e" stroke-width="14" stroke-linecap="round"
+                    fill="none" />
+                  <path d="M 152,105 C 158,100 162,90 164,80" stroke="#fef08a" stroke-width="8" fill="none" />
+                </svg>
+              </div>
+              <div class="card-body p-3.5 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h3 class="h6 fw-bold text-dark mb-0">Red Panda</h3>
+                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle small"
+                    style="font-size: 0.7rem;">Schedule I</span>
+                </div>
+                <div class="text-muted small fst-italic mb-2" style="font-size: 0.78rem;">Ailurus fulgens</div>
+                <p class="small text-secondary mb-3 flex-grow-1" style="line-height: 1.55;">
+                  The beloved State Animal of Sikkim. Inhabits temperate oak-bamboo forests of the Eastern Himalayas.
+                  Under intensive protection at Himalayan Zoological Park, Bulbuley.
+                </p>
+                <div class="mb-3 d-flex flex-wrap gap-1">
+                  <span class="animal-diet-pill"><i class="fas fa-leaf text-success me-1"></i> Bamboo &amp; Fruit</span>
+                  <span class="animal-diet-pill"><i class="fas fa-mountain text-primary me-1"></i> Bulbuley,
+                    Gangtok</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary w-50 btn-view-animal"
+                    data-animal-id="red-panda">
+                    <i class="fas fa-info-circle me-1"></i> Details
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-success w-50" data-bs-toggle="modal"
+                    data-bs-target="#stageNoticeModal" data-animal-name="Red Panda">
+                    <i class="fas fa-heart me-1"></i> Adopt
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animal 2: Snow Leopard -->
+          <div class="col">
+            <div class="animal-card shadow-xs">
+              <div class="animal-card-header-art">
+                <span class="animal-card-badge bg-primary text-white">High Altitude</span>
+                <!-- SVG Stylized Snow Leopard Artwork -->
+                <svg viewBox="0 0 200 160" width="160" height="130" aria-hidden="true">
+                  <!-- Cat head silhouette -->
+                  <circle cx="100" cy="85" r="48" fill="#e2e8f0" />
+                  <polygon points="65,48 85,65 60,75" fill="#94a3b8" />
+                  <polygon points="68,52 80,65 65,72" fill="#cbd5e1" />
+                  <polygon points="135,48 115,65 140,75" fill="#94a3b8" />
+                  <polygon points="132,52 120,65 135,72" fill="#cbd5e1" />
+                  <!-- Rosette spots on head -->
+                  <circle cx="100" cy="58" r="3.5" fill="#475569" />
+                  <circle cx="90" cy="66" r="3" fill="#475569" />
+                  <circle cx="110" cy="66" r="3" fill="#475569" />
+                  <!-- Eyes: Icy green/blue -->
+                  <ellipse cx="84" cy="82" rx="6" ry="5" fill="#0ea5e9" />
+                  <circle cx="84" cy="82" r="3" fill="#0f172a" />
+                  <ellipse cx="116" cy="82" rx="6" ry="5" fill="#0ea5e9" />
+                  <circle cx="116" cy="82" r="3" fill="#0f172a" />
+                  <!-- Muzzle -->
+                  <ellipse cx="100" cy="98" rx="20" ry="14" fill="#ffffff" />
+                  <polygon points="100,92 94,88 106,88" fill="#64748b" />
+                  <path d="M 96,96 Q 100,100 104,96" stroke="#475569" stroke-width="1.8" fill="none" />
+                  <!-- Whiskers -->
+                  <line x1="72" y1="96" x2="52" y2="94" stroke="#94a3b8" stroke-width="1" />
+                  <line x1="72" y1="100" x2="54" y2="103" stroke="#94a3b8" stroke-width="1" />
+                  <line x1="128" y1="96" x2="148" y2="94" stroke="#94a3b8" stroke-width="1" />
+                  <line x1="128" y1="100" x2="146" y2="103" stroke="#94a3b8" stroke-width="1" />
+                </svg>
+              </div>
+              <div class="card-body p-3.5 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h3 class="h6 fw-bold text-dark mb-0">Snow Leopard</h3>
+                  <span class="badge bg-danger-subtle text-danger border border-danger-subtle small"
+                    style="font-size: 0.7rem;">Vulnerable</span>
+                </div>
+                <div class="text-muted small fst-italic mb-2" style="font-size: 0.78rem;">Panthera uncia</div>
+                <p class="small text-secondary mb-3 flex-grow-1" style="line-height: 1.55;">
+                  The elusive "Ghost of the Mountains." Apex predator of Sikkim's rugged alpine slopes. Crucial
+                  indicator of healthy Himalayan ecosystems and glacier regions.
+                </p>
+                <div class="mb-3 d-flex flex-wrap gap-1">
+                  <span class="animal-diet-pill"><i class="fas fa-drumstick-bite text-danger me-1"></i> High-Protein
+                    Feed</span>
+                  <span class="animal-diet-pill"><i class="fas fa-snowflake text-info me-1"></i> Alpine Enclosure</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary w-50 btn-view-animal"
+                    data-animal-id="snow-leopard">
+                    <i class="fas fa-info-circle me-1"></i> Details
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-success w-50" data-bs-toggle="modal"
+                    data-bs-target="#stageNoticeModal" data-animal-name="Snow Leopard">
+                    <i class="fas fa-heart me-1"></i> Adopt
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animal 3: Himalayan Black Bear -->
+          <div class="col">
+            <div class="animal-card shadow-xs">
+              <div class="animal-card-header-art">
+                <span class="animal-card-badge bg-dark text-white">Forest Native</span>
+                <!-- SVG Stylized Himalayan Black Bear Artwork -->
+                <svg viewBox="0 0 200 160" width="160" height="130" aria-hidden="true">
+                  <!-- Bear head silhouette -->
+                  <circle cx="100" cy="85" r="50" fill="#1e293b" />
+                  <!-- Round ears -->
+                  <circle cx="62" cy="52" r="16" fill="#0f172a" />
+                  <circle cx="62" cy="52" r="9" fill="#475569" />
+                  <circle cx="138" cy="52" r="16" fill="#0f172a" />
+                  <circle cx="138" cy="52" r="9" fill="#475569" />
+                  <!-- Brown muzzle -->
+                  <ellipse cx="100" cy="98" rx="24" ry="18" fill="#78350f" />
+                  <ellipse cx="100" cy="98" rx="20" ry="14" fill="#92400e" />
+                  <!-- Nose -->
+                  <ellipse cx="100" cy="90" rx="9" ry="6" fill="#0f172a" />
+                  <!-- Eyes -->
+                  <circle cx="82" cy="78" r="4.5" fill="#fef08a" />
+                  <circle cx="82" cy="78" r="2.5" fill="#0f172a" />
+                  <circle cx="118" cy="78" r="4.5" fill="#fef08a" />
+                  <circle cx="118" cy="78" r="2.5" fill="#0f172a" />
+                  <!-- White 'V' chest marking indication -->
+                  <path d="M 85,124 Q 100,138 115,124" stroke="#ffffff" stroke-width="5" stroke-linecap="round"
+                    fill="none" />
+                </svg>
+              </div>
+              <div class="card-body p-3.5 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h3 class="h6 fw-bold text-dark mb-0">Himalayan Black Bear</h3>
+                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle small"
+                    style="font-size: 0.7rem;">Schedule I</span>
+                </div>
+                <div class="text-muted small fst-italic mb-2" style="font-size: 0.78rem;">Ursus thibetanus laniger</div>
+                <p class="small text-secondary mb-3 flex-grow-1" style="line-height: 1.55;">
+                  Distinguished by its characteristic white crescent chest marking. Inhabits dense temperate forest
+                  belts of Sikkim under active veterinary supervision.
+                </p>
+                <div class="mb-3 d-flex flex-wrap gap-1">
+                  <span class="animal-diet-pill"><i class="fas fa-apple-alt text-warning me-1"></i> Omnivore Diet</span>
+                  <span class="animal-diet-pill"><i class="fas fa-tree text-success me-1"></i> Temperate Forest</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary w-50 btn-view-animal"
+                    data-animal-id="black-bear">
+                    <i class="fas fa-info-circle me-1"></i> Details
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-success w-50" data-bs-toggle="modal"
+                    data-bs-target="#stageNoticeModal" data-animal-name="Himalayan Black Bear">
+                    <i class="fas fa-heart me-1"></i> Adopt
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animal 4: Yak -->
+          <div class="col">
+            <div class="animal-card shadow-xs">
+              <div class="animal-card-header-art">
+                <span class="animal-card-badge bg-info text-white">Cultural Heritage</span>
+                <!-- SVG Stylized Yak Artwork -->
+                <svg viewBox="0 0 200 160" width="160" height="130" aria-hidden="true">
+                  <!-- Curved horns -->
+                  <path d="M 68,68 C 45,55 35,30 50,15 C 55,25 65,45 80,60" fill="#334155" />
+                  <path d="M 132,68 C 155,55 165,30 150,15 C 145,25 135,45 120,60" fill="#334155" />
+                  <!-- Head -->
+                  <ellipse cx="100" cy="85" rx="36" ry="42" fill="#1e293b" />
+                  <!-- Long shaggy hair fringe -->
+                  <polygon points="76,68 100,95 124,68 116,60 100,75 84,60" fill="#0f172a" />
+                  <!-- Eyes -->
+                  <circle cx="82" cy="80" r="4.5" fill="#f8fafc" />
+                  <circle cx="82" cy="80" r="2.5" fill="#0f172a" />
+                  <circle cx="118" cy="80" r="4.5" fill="#f8fafc" />
+                  <circle cx="118" cy="80" r="2.5" fill="#0f172a" />
+                  <!-- Muzzle & nostrils -->
+                  <ellipse cx="100" cy="110" rx="18" ry="12" fill="#334155" />
+                  <ellipse cx="94" cy="110" rx="3.5" ry="5" fill="#0f172a" />
+                  <ellipse cx="106" cy="110" rx="3.5" ry="5" fill="#0f172a" />
+                </svg>
+              </div>
+              <div class="card-body p-3.5 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h3 class="h6 fw-bold text-dark mb-0">Yak</h3>
+                  <span class="badge bg-info-subtle text-info border border-info-subtle small"
+                    style="font-size: 0.7rem;">Alpine Pastoral</span>
+                </div>
+                <div class="text-muted small fst-italic mb-2" style="font-size: 0.78rem;">Bos grunniens</div>
+                <p class="small text-secondary mb-3 flex-grow-1" style="line-height: 1.55;">
+                  The iconic guardian of Sikkim's cold alpine highlands in North and East Sikkim. Critical to the
+                  high-altitude pastoral heritage and high-mountain biodiversity.
+                </p>
+                <div class="mb-3 d-flex flex-wrap gap-1">
+                  <span class="animal-diet-pill"><i class="fas fa-seedling text-success me-1"></i> Alpine Grasses</span>
+                  <span class="animal-diet-pill"><i class="fas fa-mountain text-secondary me-1"></i> Highland
+                    Pasture</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary w-50 btn-view-animal"
+                    data-animal-id="yak">
+                    <i class="fas fa-info-circle me-1"></i> Details
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-success w-50" data-bs-toggle="modal"
+                    data-bs-target="#stageNoticeModal" data-animal-name="Yak">
+                    <i class="fas fa-heart me-1"></i> Adopt
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6 – ADOPTION AND SPONSORSHIP DURATIONS
+         ==================================================================== -->
+    <section id="adoption-options" class="py-5 bg-white" aria-labelledby="options-heading">
+      <div class="container-xl">
+        <div class="gov-section-header text-center">
+          <div class="gov-section-eyebrow">GUARDIANSHIP PERIODS &amp; BENEFITS</div>
+          <h2 id="options-heading" class="gov-section-title">Adoption &amp; Sponsorship Durations</h2>
+          <p class="text-muted">Flexible commitment choices designed for individual citizens, schools, societies, and
+            corporate bodies</p>
+        </div>
+
+        <!-- 5 Duration Cards -->
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mb-4">
+          <!-- 1. Weekly -->
+          <div class="col">
+            <div class="duration-card">
+              <div class="duration-icon-box">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Weekly</h3>
+              <p class="small text-muted mb-2">Short-term special occasion sponsorship</p>
+              <div class="badge bg-light text-secondary border small">Birthdays &bull; Milestones</div>
+            </div>
+          </div>
+
+          <!-- 2. Monthly -->
+          <div class="col">
+            <div class="duration-card">
+              <div class="duration-icon-box">
+                <i class="bi bi-calendar-month"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Monthly</h3>
+              <p class="small text-muted mb-2">Regular monthly nutritional sustenance</p>
+              <div class="badge bg-light text-secondary border small">Individual Guardians</div>
+            </div>
+          </div>
+
+          <!-- 3. Quarterly -->
+          <div class="col">
+            <div class="duration-card">
+              <div class="duration-icon-box">
+                <i class="bi bi-calendar3"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Quarterly</h3>
+              <p class="small text-muted mb-2">Seasonal health and dietary support</p>
+              <div class="badge bg-light text-secondary border small">Seasonal Guardian</div>
+            </div>
+          </div>
+
+          <!-- 4. Half-Yearly -->
+          <div class="col">
+            <div class="duration-card">
+              <div class="duration-icon-box">
+                <i class="bi bi-calendar-range"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Half-Yearly</h3>
+              <p class="small text-muted mb-2">Extended foster support &amp; upkeep</p>
+              <div class="badge bg-light text-secondary border small">Institutions &bull; Groups</div>
+            </div>
+          </div>
+
+          <!-- 5. Annually -->
+          <div class="col">
+            <div class="duration-card">
+              <div class="duration-icon-box" style="background: rgba(217, 119, 6, 0.1); color: #d97706;">
+                <i class="bi bi-award-fill"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Annually</h3>
+              <p class="small text-muted mb-2">Full-year dedicated foster care guardianship</p>
+              <div class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle small">Premier
+                Recognition</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statutory Notice Regarding Animal-Wise Pricing -->
+        <div class="alert alert-info border-0 shadow-xs rounded-3 p-3">
+          <div class="d-flex align-items-start gap-2">
+            <i class="fas fa-info-circle text-primary mt-1"></i>
+            <div class="small">
+              <strong>Official Adoption Fee Structure Notice:</strong> Animal-wise adoption rates and feeding
+              contribution schedules are established by the Forest and Environment Department, Government of Sikkim in
+              accordance with species-specific dietary and veterinary standards. Official fee schedules will be
+              displayed upon selecting an animal in the upcoming Stage 02 citizen portal.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7 – CITIZEN QUICK ACCESS TILES
+         ==================================================================== -->
+    <section class="py-5 bg-light" aria-labelledby="quick-access-heading">
+      <div class="container-xl">
+        <div class="gov-section-header text-center">
+          <div class="gov-section-eyebrow">CITIZEN QUICK ACCESS</div>
+          <h2 id="quick-access-heading" class="gov-section-title">What would you like to do today?</h2>
+          <p class="text-muted">Choose an action below to participate in wildlife adoption or explore guidelines</p>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+          <!-- Tile 1: Adopt an Animal -->
+          <div class="col">
+            <a href="#animals-section" class="gov-action-tile">
+              <div class="gov-action-tile-icon">
+                <i class="fas fa-paw" aria-hidden="true"></i>
+              </div>
+              <div class="gov-action-tile-title">Adopt an Animal</div>
+              <p class="gov-action-tile-desc">Choose wildlife companion</p>
+            </a>
+          </div>
+
+          <!-- Tile 2: About HZP -->
+          <div class="col">
+            <a href="#about-hzp" class="gov-action-tile">
+              <div class="gov-action-tile-icon">
+                <i class="fas fa-tree" aria-hidden="true"></i>
+              </div>
+              <div class="gov-action-tile-title">About HZP</div>
+              <p class="gov-action-tile-desc">Bulbuley sanctuary guide</p>
+            </a>
+          </div>
+
+          <!-- Tile 3: Adoption Guidelines -->
+          <div class="col">
+            <a href="#eligibility-criteria" class="gov-action-tile">
+              <div class="gov-action-tile-icon">
+                <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+              </div>
+              <div class="gov-action-tile-title">Adoption Guidelines</div>
+              <p class="gov-action-tile-desc">Terms &amp; prerequisites</p>
+            </a>
+          </div>
+
+          <!-- Tile 4: Gallery & Media -->
+          <div class="col">
+            <a href="#gallery-section" class="gov-action-tile">
+              <div class="gov-action-tile-icon">
+                <i class="fas fa-images" aria-hidden="true"></i>
+              </div>
+              <div class="gov-action-tile-title">Gallery &amp; Media</div>
+              <p class="gov-action-tile-desc">Photos and park videos</p>
+            </a>
+          </div>
+
+          <!-- Tile 5: Sponsor Wall -->
+          <div class="col">
+            <a href="#sponsor-wall" class="gov-action-tile">
+              <div class="gov-action-tile-icon">
+                <i class="fas fa-award" aria-hidden="true"></i>
+              </div>
+              <div class="gov-action-tile-title">Sponsor Wall</div>
+              <p class="gov-action-tile-desc">Citizen guardians honor roll</p>
+            </a>
+          </div>
+
+          <!-- Tile 6: Contact Support -->
+          <div class="col">
+            <a href="#help-contacts" class="gov-action-tile">
+              <div class="gov-action-tile-icon">
+                <i class="fas fa-headset" aria-hidden="true"></i>
+              </div>
+              <div class="gov-action-tile-title">Contact Support</div>
+              <p class="gov-action-tile-desc">Department helpdesk</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 8 – ABOUT MY CHILD FROM WILD (SERVICE OVERVIEW)
+         ==================================================================== -->
+    <section id="service-overview" class="py-5 bg-white" aria-labelledby="about-heading">
+      <div class="container-xl">
+        <div class="gov-section-header">
+          <div class="gov-section-eyebrow">ABOUT THE INITIATIVE</div>
+          <h2 id="about-heading" class="gov-section-title">About My Child from Wild</h2>
+          <p class="text-muted">A flagship conservation partnership between the citizens and the Forest and Environment
+            Department</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-6">
+            <div class="card h-100 p-4 border-0 shadow-xs bg-light rounded-3">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="gov-action-icon mb-0" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                  <i class="fas fa-heart"></i>
+                </div>
+                <div>
+                  <span
+                    class="badge bg-success-subtle text-success border border-success-subtle px-2 py-0.5 small">Department
+                    Vision</span>
+                  <h3 class="h5 fw-bold text-dark mb-0">Bridging Citizens &amp; Nature</h3>
+                </div>
+              </div>
+              <p class="text-secondary leading-relaxed mb-3">
+                <strong>My Child from Wild</strong> is an initiative of the Forest and Environment Department,
+                Government of Sikkim, encouraging citizens to participate in wildlife conservation by supporting the
+                care and protection of animals housed at Himalayan Zoological Park, Bulbuley.
+              </p>
+              <p class="text-secondary small mb-3">
+                Through symbolic adoption and sponsorship, individuals, educational institutions, community groups, and
+                corporate enterprises can directly contribute towards the nourishment, healthcare, enclosure upkeep, and
+                enrichment of rescued, orphaned, or captive wildlife under Sikkim's recognized conservation facilities.
+              </p>
+              <div class="mt-auto pt-3 border-top d-flex align-items-center gap-2 text-muted small">
+                <i class="fas fa-check-circle text-success"></i>
+                <span>Managed directly under the Wildlife Wing, Forest and Environment Department.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card h-100 p-4 border-0 shadow-xs bg-light rounded-3">
+              <h3 class="h6 fw-bold text-dark mb-3"><i class="fas fa-star text-warning me-2"></i>Core Pillars of the
+                Program</h3>
+
+              <div class="d-flex gap-3 mb-3">
+                <div class="flex-shrink-0 text-success fs-5"><i class="fas fa-seedling"></i></div>
+                <div>
+                  <h4 class="h6 fw-bold mb-1 text-dark">Wildlife Care &amp; Nutrition</h4>
+                  <p class="small text-muted mb-0">Direct contributions go towards customized dietary feeds, seasonal
+                    supplements, and veterinary care prescribed by specialized wildlife biologists.</p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 mb-3">
+                <div class="flex-shrink-0 text-primary fs-5"><i class="fas fa-users"></i></div>
+                <div>
+                  <h4 class="h6 fw-bold mb-1 text-dark">Citizen Participation</h4>
+                  <p class="small text-muted mb-0">Inspiring empathy and ecological stewardship among youth, students,
+                    and citizens to cultivate deep-rooted respect for Himalayan biodiversity.</p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3">
+                <div class="flex-shrink-0 text-warning fs-5"><i class="fas fa-certificate"></i></div>
+                <div>
+                  <h4 class="h6 fw-bold mb-1 text-dark">Official Guardianship Recognition</h4>
+                  <p class="small text-muted mb-0">Guardians receive an official digital certificate of adoption, entry
+                    on the public Sponsor Wall, and regular animal wellness bulletins.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Eligibility and Checklist Matrix -->
+        <div class="row row-cols-1 row-cols-md-3 g-4 mt-2" id="eligibility-criteria">
+          <!-- Card 1: Who Can Adopt -->
+          <div class="col">
+            <div class="gov-card p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="gov-action-icon"
+                  style="width: 52px; height: 52px; font-size: 1.5rem; background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                  <i class="fas fa-user-check" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <span class="gov-card-badge mb-1">Prerequisites</span>
+                  <h3 class="h6 fw-bold mb-0">Who Can Adopt</h3>
+                </div>
+              </div>
+              <div class="alert alert-info py-2 px-3 small mb-3">
+                <i class="fas fa-info-circle me-1"></i>
+                Open to all citizens and registered organizations across India.
+              </div>
+              <ul class="small text-secondary mb-3 ps-3">
+                <li class="mb-2">Individual citizens and wildlife lovers of all age groups.</li>
+                <li class="mb-2">Schools, colleges, student environmental clubs, and eco-clubs.</li>
+                <li class="mb-2">Non-Governmental Organizations (NGOs) and civil societies.</li>
+                <li>Commercial establishments and corporate CSR bodies.</li>
+              </ul>
+              <div class="mt-auto pt-2 border-top">
+                <span class="small text-muted"><i class="fas fa-check text-success me-1"></i> Verified via Sikkim GO
+                  Single Sign-On (SSO).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Required Checklist -->
+          <div class="col">
+            <div class="gov-card p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="gov-action-icon"
+                  style="width: 52px; height: 52px; font-size: 1.5rem; background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                  <i class="fas fa-id-card" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <span class="gov-card-badge mb-1">Checklist</span>
+                  <h3 class="h6 fw-bold mb-0">Information Required</h3>
+                </div>
+              </div>
+              <div class="alert alert-warning py-2 px-3 small mb-3">
+                <i class="fas fa-exclamation-triangle me-1"></i>
+                Keep your identity credentials handy for Sikkim GO verification.
+              </div>
+              <ul class="small text-secondary mb-3 ps-3">
+                <li class="mb-2"><strong>Valid Mobile Number:</strong> For Sikkim GO SSO OTP verification.</li>
+                <li class="mb-2"><strong>Guardian Identity:</strong> Aadhaar / Voter ID / Passport / PAN details.</li>
+                <li class="mb-2"><strong>Organization PAN / Registration:</strong> For corporate / school adoptions.
+                </li>
+                <li><strong>Communication Address:</strong> For delivery of certificates and notices.</li>
+              </ul>
+              <div class="mt-auto pt-2 border-top">
+                <span class="small text-muted"><i class="fas fa-shield-alt text-success me-1"></i> Protected under
+                  Government data security standards.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: What Guardians Receive -->
+          <div class="col">
+            <div class="gov-card p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="gov-action-icon"
+                  style="width: 52px; height: 52px; font-size: 1.5rem; background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                  <i class="fas fa-gift" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <span class="gov-card-badge mb-1">Entitlements</span>
+                  <h3 class="h6 fw-bold mb-0">What You Receive</h3>
+                </div>
+              </div>
+              <div class="alert alert-success py-2 px-3 small mb-3">
+                <i class="fas fa-award me-1"></i>
+                Official recognition from the Forest and Environment Department.
+              </div>
+              <ul class="small text-secondary mb-3 ps-3">
+                <li class="mb-2"><strong>Digital Certificate:</strong> QR-verified adoption certificate signed by
+                  department authorities.</li>
+                <li class="mb-2"><strong>Sponsor Wall Honor:</strong> Name &amp; dedication featured on the official
+                  portal.</li>
+                <li class="mb-2"><strong>Wellness Updates:</strong> Periodic health and care bulletins regarding your
+                  adopted animal.</li>
+                <li><strong>Free Visitation Passes:</strong> Subject to departmental guidelines and duration selected.
+                </li>
+              </ul>
+              <div class="mt-auto pt-2 border-top">
+                <span class="small text-muted"><i class="fas fa-ribbon text-warning me-1"></i> Non-ownership symbolic
+                  foster guardianship.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 9 – HOW TO PARTICIPATE (5-STEP VISUAL PROCESS)
+         ==================================================================== -->
+    <section id="how-to-apply" tabindex="-1" class="py-5 bg-light" aria-labelledby="steps-heading">
+      <div class="container-xl">
+        <div class="gov-section-header text-center">
+          <div class="gov-section-eyebrow">DIGITAL WORKFLOW</div>
+          <h2 id="steps-heading" class="gov-section-title">How to Participate (5 Easy Steps)</h2>
+          <p class="text-muted">A clear, transparent journey to becoming an official wildlife guardian in Sikkim</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-5 g-3">
+          <!-- Step 1 -->
+          <div class="col">
+            <div class="gov-step-card">
+              <div class="gov-step-number">1</div>
+              <h3 class="h6 fw-bold mb-2">Explore Available Wildlife</h3>
+              <p class="small text-muted mb-0">
+                Browse our featured animals &ndash; Red Panda, Snow Leopard, Black Bear, and Yak &ndash; to learn about
+                their conservation needs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="col">
+            <div class="gov-step-card">
+              <div class="gov-step-number">2</div>
+              <h3 class="h6 fw-bold mb-2">Login through Sikkim GO</h3>
+              <p class="small text-muted mb-0">
+                Authenticate securely through the Sikkim GO Single Sign-On (SSO) gateway using your registered mobile
+                number.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="col">
+            <div class="gov-step-card">
+              <div class="gov-step-number">3</div>
+              <h3 class="h6 fw-bold mb-2">Select an Animal</h3>
+              <p class="small text-muted mb-0">
+                Choose the individual wildlife companion or species you wish to sponsor under the My Child from Wild
+                program.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="col">
+            <div class="gov-step-card">
+              <div class="gov-step-number">4</div>
+              <h3 class="h6 fw-bold mb-2">Choose Duration</h3>
+              <p class="small text-muted mb-0">
+                Pick your preferred adoption duration (Weekly, Monthly, Quarterly, Half-Yearly, or Annually) and
+                complete preferences.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="col">
+            <div class="gov-step-card">
+              <div class="gov-step-number">5</div>
+              <h3 class="h6 fw-bold mb-2">Complete the Process</h3>
+              <p class="small text-muted mb-0">
+                Submit the required details, confirm foster care terms, and receive your official digital Adoption
+                Certificate.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4 pt-2">
+          <a href="https://sso.sikkim.gov.in/" class="btn btn-gov-accent btn-lg px-4 shadow-sm">
+            <i class="fas fa-lock me-2" aria-hidden="true"></i> Login via Sikkim GO to Begin
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 10 – GALLERY SECTION (IMAGE & VIDEO SHOWCASE)
+         ==================================================================== -->
+    <section id="gallery-section" class="py-5 bg-white" aria-labelledby="gallery-heading">
+      <div class="container-xl">
+        <div class="gov-section-header text-center">
+          <div class="gov-section-eyebrow">VISUAL ARCHIVE &bull; HIMALAYAN ZOOLOGICAL PARK</div>
+          <h2 id="gallery-heading" class="gov-section-title">Wildlife &amp; Sanctuary Gallery</h2>
+          <p class="text-muted">A glimpse into the daily life, natural enclosures, and conservation efforts at Bulbuley
+          </p>
+        </div>
+
+        <!-- Filter Pill Tabs -->
+        <div class="d-flex justify-content-center mb-4">
+          <div class="btn-group filter-btn-group" role="group" aria-label="Gallery media filters">
+            <button type="button" class="btn btn-outline-secondary active" data-gallery-filter="all">All Media</button>
+            <button type="button" class="btn btn-outline-secondary" data-gallery-filter="photos">Wildlife
+              Photos</button>
+            <button type="button" class="btn btn-outline-secondary" data-gallery-filter="park">Park &amp;
+              Enclosures</button>
+            <button type="button" class="btn btn-outline-secondary" data-gallery-filter="videos">Video Clips</button>
+          </div>
+        </div>
+
+        <!-- Gallery Grid (Photos & Videos) -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="galleryContainer">
+          <!-- Item 1: Red Panda Photo -->
+          <div class="col gallery-card-wrapper" data-category="photos">
+            <div class="gallery-item-card" data-media-type="image" data-media-title="Red Panda on Mossy Oak Bough"
+              data-media-caption="A resident adult Red Panda resting among temperate oak boughs at Himalayan Zoological Park, Bulbuley.">
+              <div class="gallery-thumb-container">
+                <span class="badge bg-danger position-absolute top-0 start-0 m-2 z-2"
+                  style="font-size: 0.7rem;">Photo</span>
+                <!-- SVG Art for Red Panda in Forest -->
+                <svg viewBox="0 0 400 240" class="w-100 h-100" aria-hidden="true">
+                  <rect width="400" height="240" fill="#1b4332" />
+                  <circle cx="280" cy="80" r="140" fill="#2d6a4f" opacity="0.4" />
+                  <!-- Forest branches -->
+                  <path d="M 0,160 Q 150,140 280,180 Q 360,200 400,160" stroke="#582f0e" stroke-width="26"
+                    fill="none" />
+                  <path d="M 120,150 Q 170,100 220,120" stroke="#7f4f24" stroke-width="12" fill="none" />
+                  <!-- Red panda stylized resting on branch -->
+                  <ellipse cx="220" cy="140" rx="45" ry="25" fill="#d9531e" />
+                  <circle cx="180" cy="130" r="22" fill="#d9531e" />
+                  <ellipse cx="172" cy="135" rx="10" ry="7" fill="#ffffff" />
+                  <polygon points="165,115 175,125 160,128" fill="#a0320a" />
+                  <polygon points="190,115 180,125 195,128" fill="#a0320a" />
+                  <!-- Ringed tail -->
+                  <path d="M 260,145 C 310,160 330,195 315,215" stroke="#d9531e" stroke-width="18"
+                    stroke-linecap="round" fill="none" />
+                  <path d="M 275,160 C 295,175 305,190 300,205" stroke="#fef08a" stroke-width="10"
+                    stroke-linecap="round" fill="none" />
+                </svg>
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-success-subtle text-success small">State Animal</span>
+                  <small class="text-muted"><i class="fas fa-camera me-1"></i> Bulbuley HZP</small>
+                </div>
+                <h3 class="h6 fw-bold text-dark mb-1">Red Panda on Forest Bough</h3>
+                <p class="small text-secondary mb-0">High-canopy naturalistic enclosure simulating temperate bamboo
+                  ecosystems.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Snow Leopard Photo -->
+          <div class="col gallery-card-wrapper" data-category="photos">
+            <div class="gallery-item-card" data-media-type="image" data-media-title="Snow Leopard on Rocky Crag"
+              data-media-caption="An agile Snow Leopard observing its surroundings from a rocky ridge inside the specialized high-altitude enclosure.">
+              <div class="gallery-thumb-container">
+                <span class="badge bg-primary position-absolute top-0 start-0 m-2 z-2"
+                  style="font-size: 0.7rem;">Photo</span>
+                <!-- SVG Art for Snow Leopard on Rock -->
+                <svg viewBox="0 0 400 240" class="w-100 h-100" aria-hidden="true">
+                  <rect width="400" height="240" fill="#1e293b" />
+                  <polygon points="0,240 180,140 280,180 400,120 400,240" fill="#334155" />
+                  <polygon points="140,160 210,110 270,165" fill="#475569" />
+                  <!-- Snow leopard body -->
+                  <ellipse cx="230" cy="115" rx="55" ry="24" fill="#cbd5e1" />
+                  <circle cx="180" cy="100" r="22" fill="#e2e8f0" />
+                  <!-- Spots -->
+                  <circle cx="210" cy="110" r="4" fill="#475569" />
+                  <circle cx="235" cy="118" r="5" fill="#475569" />
+                  <circle cx="255" cy="112" r="4" fill="#475569" />
+                  <!-- Eyes -->
+                  <ellipse cx="173" cy="98" rx="3.5" ry="3" fill="#0ea5e9" />
+                  <!-- Long bushy tail -->
+                  <path d="M 280,120 C 330,125 360,150 350,175" stroke="#cbd5e1" stroke-width="16"
+                    stroke-linecap="round" fill="none" />
+                </svg>
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-primary-subtle text-primary small">Alpine Predator</span>
+                  <small class="text-muted"><i class="fas fa-camera me-1"></i> Alpine Zone</small>
+                </div>
+                <h3 class="h6 fw-bold text-dark mb-1">Snow Leopard on High Crag</h3>
+                <p class="small text-secondary mb-0">High-altitude rocky cliff simulation ensuring vital climbing
+                  exercise.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: Video 1 (Park Tour) -->
+          <div class="col gallery-card-wrapper" data-category="videos">
+            <div class="gallery-item-card" data-media-type="video"
+              data-media-title="Sanctuary Tour: A Day at Himalayan Zoological Park"
+              data-media-caption="An official visual journey through the 205-hectare temperate sanctuary of Bulbuley, Gangtok, exploring animal care and habitat enrichment."
+              data-video-duration="3:45">
+              <div class="gallery-thumb-container">
+                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2 z-2"
+                  style="font-size: 0.7rem;"><i class="fas fa-play me-1"></i>Video</span>
+                <span class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 end-0 m-2 z-2"
+                  style="font-size: 0.7rem;">3:45</span>
+                <!-- SVG Art for Video Thumb -->
+                <svg viewBox="0 0 400 240" class="w-100 h-100" aria-hidden="true">
+                  <rect width="400" height="240" fill="#064e3b" />
+                  <polygon points="0,240 100,100 200,240 300,80 400,240" fill="#047857" opacity="0.4" />
+                  <!-- Pathway through trees -->
+                  <path d="M 160,240 L 195,160 L 205,160 L 240,240 Z" fill="#d97706" opacity="0.35" />
+                  <circle cx="200" cy="90" r="30" fill="#ffd166" opacity="0.3" />
+                </svg>
+                <div class="gallery-video-play-btn">
+                  <i class="fas fa-play" style="margin-left: 3px;"></i>
+                </div>
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-warning-subtle text-warning-emphasis small">Featured Video</span>
+                  <small class="text-muted"><i class="fas fa-clock me-1"></i> 3m 45s</small>
+                </div>
+                <h3 class="h6 fw-bold text-dark mb-1">A Day at Himalayan Zoological Park</h3>
+                <p class="small text-secondary mb-0">Documentary tour of natural enclosures, veterinary ward, and
+                  feeding routines.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4: Himalayan Black Bear Photo -->
+          <div class="col gallery-card-wrapper" data-category="photos">
+            <div class="gallery-item-card" data-media-type="image" data-media-title="Himalayan Black Bear Foraging"
+              data-media-caption="A Himalayan Black Bear foraging naturally in the dense broadleaf woodland enclosure at Bulbuley sanctuary.">
+              <div class="gallery-thumb-container">
+                <span class="badge bg-dark text-white position-absolute top-0 start-0 m-2 z-2"
+                  style="font-size: 0.7rem;">Photo</span>
+                <!-- SVG Art for Bear -->
+                <svg viewBox="0 0 400 240" class="w-100 h-100" aria-hidden="true">
+                  <rect width="400" height="240" fill="#14532d" />
+                  <!-- Dense Trees -->
+                  <rect x="50" y="40" width="16" height="200" fill="#3f2e18" />
+                  <rect x="330" y="20" width="22" height="220" fill="#3f2e18" />
+                  <!-- Bear Body -->
+                  <ellipse cx="200" cy="150" rx="60" ry="40" fill="#0f172a" />
+                  <circle cx="145" cy="135" r="26" fill="#0f172a" />
+                  <circle cx="132" cy="115" r="9" fill="#1e293b" />
+                  <circle cx="158" cy="115" r="9" fill="#1e293b" />
+                  <!-- White Chest Crescent -->
+                  <path d="M 140,165 Q 155,180 170,165" stroke="#ffffff" stroke-width="6" stroke-linecap="round"
+                    fill="none" />
+                </svg>
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-secondary-subtle text-secondary small">Forest Enclosure</span>
+                  <small class="text-muted"><i class="fas fa-camera me-1"></i> Temperate Forest</small>
+                </div>
+                <h3 class="h6 fw-bold text-dark mb-1">Himalayan Black Bear Foraging</h3>
+                <p class="small text-secondary mb-0">Preserving instinctual foraging habits within expansive woodland
+                  areas.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5: Park & Enclosure Photo -->
+          <div class="col gallery-card-wrapper" data-category="park">
+            <div class="gallery-item-card" data-media-type="image" data-media-title="Bulbuley Sanctuary Nature Trail"
+              data-media-caption="The scenic walking trail at 2,000 meters elevation, surrounded by virgin rhododendron and conifer canopies with Mount Khangchendzonga vistas.">
+              <div class="gallery-thumb-container">
+                <span class="badge bg-success text-white position-absolute top-0 start-0 m-2 z-2"
+                  style="font-size: 0.7rem;">Sanctuary</span>
+                <!-- SVG Art for Park Trail -->
+                <svg viewBox="0 0 400 240" class="w-100 h-100" aria-hidden="true">
+                  <rect width="400" height="240" fill="#047857" />
+                  <!-- Distant Snowy Peaks -->
+                  <polygon points="120,120 180,40 240,120" fill="#f8fafc" />
+                  <polygon points="200,120 270,30 340,120" fill="#f8fafc" />
+                  <!-- Winding Nature Trail -->
+                  <path d="M 80,240 Q 150,180 190,160 Q 230,140 220,120" stroke="#b45309" stroke-width="24"
+                    stroke-linecap="round" fill="none" opacity="0.6" />
+                  <!-- Fence boundary line -->
+                  <line x1="60" y1="240" x2="180" y2="150" stroke="#fef08a" stroke-width="2" stroke-dasharray="6,4" />
+                </svg>
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-success-subtle text-success small">Sanctuary Trail</span>
+                  <small class="text-muted"><i class="fas fa-compass me-1"></i> Bulbuley Trail</small>
+                </div>
+                <h3 class="h6 fw-bold text-dark mb-1">High-Canopy Nature Trail</h3>
+                <p class="small text-secondary mb-0">Immersive educational trails through 205 hectares of protected
+                  mountain woodland.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6: Video 2 (Red Panda Care Clip) -->
+          <div class="col gallery-card-wrapper" data-category="videos">
+            <div class="gallery-item-card" data-media-type="video" data-media-title="Conserving the Red Panda in Sikkim"
+              data-media-caption="An in-depth look at the daily dietary preparation, enrichment routines, and health assessments carried out for the resident Red Pandas."
+              data-video-duration="2:30">
+              <div class="gallery-thumb-container">
+                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2 z-2"
+                  style="font-size: 0.7rem;"><i class="fas fa-play me-1"></i>Video</span>
+                <span class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 end-0 m-2 z-2"
+                  style="font-size: 0.7rem;">2:30</span>
+                <!-- SVG Art for Red Panda Video -->
+                <svg viewBox="0 0 400 240" class="w-100 h-100" aria-hidden="true">
+                  <rect width="400" height="240" fill="#78350f" />
+                  <circle cx="200" cy="120" r="70" fill="#9a3412" opacity="0.7" />
+                  <!-- Bamboo Shoots -->
+                  <line x1="80" y1="240" x2="80" y2="40" stroke="#84cc16" stroke-width="8" />
+                  <line x1="320" y1="240" x2="320" y2="40" stroke="#84cc16" stroke-width="8" />
+                </svg>
+                <div class="gallery-video-play-btn">
+                  <i class="fas fa-play" style="margin-left: 3px;"></i>
+                </div>
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-warning-subtle text-warning-emphasis small">Care Focus</span>
+                  <small class="text-muted"><i class="fas fa-clock me-1"></i> 2m 30s</small>
+                </div>
+                <h3 class="h6 fw-bold text-dark mb-1">Red Panda Nutritional Care</h3>
+                <p class="small text-secondary mb-0">Daily dietary prep with fresh ringal bamboo, protein supplements
+                  and fruit treats.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 11 – SPONSOR WALL (SHOWCASE OF GUARDIANS & DONORS)
+         ==================================================================== -->
+    <section id="sponsor-wall" class="py-5 bg-light" aria-labelledby="sponsor-wall-heading">
+      <div class="container-xl">
+        <div class="gov-section-header text-center">
+          <div class="gov-section-eyebrow">HONORING OUR SUPPORTERS &bull; GUARDIAN REGISTRY</div>
+          <h2 id="sponsor-wall-heading" class="gov-section-title">Citizen Guardian Sponsor Wall</h2>
+          <p class="text-muted">Celebrating individuals, eco-clubs, and organizations contributing to Sikkim's wildlife
+            foster care</p>
+        </div>
+
+        <!-- Guardian Summary Statistics Bar -->
+        <div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+          <div class="col">
+            <div class="sponsor-stat-card">
+              <div class="fs-3 fw-bold text-success mb-1">140+</div>
+              <div class="fw-semibold text-dark small">Active Wildlife Guardians</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Citizens &amp; organizations</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="sponsor-stat-card">
+              <div class="fs-3 fw-bold text-success mb-1">18</div>
+              <div class="fw-semibold text-dark small">Faunal Species Adopted</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Under foster sponsorship</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="sponsor-stat-card">
+              <div class="fs-3 fw-bold text-success mb-1">6 Districts</div>
+              <div class="fw-semibold text-dark small">Statewide Participation</div>
+              <div class="text-muted" style="font-size: 0.72rem;">East, West, North, South, Soreng, Pakyong</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="sponsor-stat-card">
+              <div class="fs-3 fw-bold text-success mb-1">100%</div>
+              <div class="fw-semibold text-dark small">State Supervised</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Forest &amp; Environment Dept</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Pill Tabs for Sponsor Wall -->
+        <div class="d-flex justify-content-center mb-4">
+          <div class="btn-group filter-btn-group" role="group" aria-label="Sponsor Wall Categories">
+            <button type="button" class="btn btn-outline-secondary active" data-sponsor-filter="all">All
+              Guardians</button>
+            <button type="button" class="btn btn-outline-secondary" data-sponsor-filter="individual">Individual
+              Citizens</button>
+            <button type="button" class="btn btn-outline-secondary" data-sponsor-filter="schools">Schools &amp;
+              Eco-Clubs</button>
+            <button type="button" class="btn btn-outline-secondary" data-sponsor-filter="corporate">Corporate /
+              CSR</button>
+          </div>
+        </div>
+
+        <!-- Sponsor Wall Cards Grid -->
+        <div class="row row-cols-1 row-cols-md-3 g-4 mb-4" id="sponsorContainer">
+          <!-- Sponsor 1: Individual Guardian -->
+          <div class="col sponsor-card-wrapper" data-category="individual">
+            <div class="sponsor-card shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="sponsor-avatar bg-success text-white">
+                  P
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-0">Pema Tshering Lepcha</h3>
+                  <span class="text-muted small">Individual Citizen Guardian &bull; Gangtok</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                  <i class="fas fa-paw me-1"></i> Red Panda Guardian
+                </span>
+                <span class="badge bg-light text-secondary border">
+                  <i class="fas fa-calendar-check me-1"></i> Annual Plan
+                </span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 fst-italic" style="line-height: 1.55;">
+                "Supporting the conservation of Sikkim's state animal is our sacred duty to future generations. The Red
+                Panda brings pride to our state."
+              </p>
+              <div class="pt-2 border-top d-flex justify-content-between align-items-center text-muted small">
+                <span><i class="fas fa-shield-alt text-success me-1"></i> Verified Guardian</span>
+                <span class="text-secondary">Gangtok District</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sponsor 2: School & Eco-Club -->
+          <div class="col sponsor-card-wrapper" data-category="schools">
+            <div class="sponsor-card shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="sponsor-avatar bg-primary text-white">
+                  S
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-0">Sikkim Eco-Youth Club</h3>
+                  <span class="text-muted small">Student Society &bull; Namchi</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                  <i class="fas fa-paw me-1"></i> Snow Leopard Guardian
+                </span>
+                <span class="badge bg-light text-secondary border">
+                  <i class="fas fa-calendar-check me-1"></i> Half-Yearly
+                </span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 fst-italic" style="line-height: 1.55;">
+                "Our school students pooled their monthly pocket money to sponsor dietary supplements for the
+                high-altitude snow leopard facility."
+              </p>
+              <div class="pt-2 border-top d-flex justify-content-between align-items-center text-muted small">
+                <span><i class="fas fa-shield-alt text-primary me-1"></i> Verified Eco-Club</span>
+                <span class="text-secondary">Namchi District</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sponsor 3: Corporate Partner -->
+          <div class="col sponsor-card-wrapper" data-category="corporate">
+            <div class="sponsor-card shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="sponsor-avatar bg-warning text-dark">
+                  T
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-0">Tashi Delek Travels &amp; Hospitality</h3>
+                  <span class="text-muted small">Corporate CSR Partner &bull; Mangan</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">
+                  <i class="fas fa-paw me-1"></i> Himalayan Black Bear
+                </span>
+                <span class="badge bg-light text-secondary border">
+                  <i class="fas fa-calendar-check me-1"></i> Annual Premier
+                </span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 fst-italic" style="line-height: 1.55;">
+                "Proud to contribute to Sikkim's living heritage through sustainable conservation sponsorship as part of
+                our corporate green responsibility."
+              </p>
+              <div class="pt-2 border-top d-flex justify-content-between align-items-center text-muted small">
+                <span><i class="fas fa-award text-warning me-1"></i> CSR Partner Seal</span>
+                <span class="text-secondary">Mangan District</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sponsor 4: Individual Guardian -->
+          <div class="col sponsor-card-wrapper" data-category="individual">
+            <div class="sponsor-card shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="sponsor-avatar bg-info text-white">
+                  D
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-0">Dr. Karma Choden Bhutia</h3>
+                  <span class="text-muted small">Individual Citizen Guardian &bull; Gyalshing</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="badge bg-info-subtle text-info border border-info-subtle">
+                  <i class="fas fa-paw me-1"></i> Highland Yak Guardian
+                </span>
+                <span class="badge bg-light text-secondary border">
+                  <i class="fas fa-calendar-check me-1"></i> Half-Yearly
+                </span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 fst-italic" style="line-height: 1.55;">
+                "Highland pastoral culture is inseparable from Sikkim's identity. Sponsoring a yak honors our ancient
+                nomadic alpine traditions."
+              </p>
+              <div class="pt-2 border-top d-flex justify-content-between align-items-center text-muted small">
+                <span><i class="fas fa-shield-alt text-success me-1"></i> Verified Guardian</span>
+                <span class="text-secondary">Gyalshing District</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sponsor 5: School Society -->
+          <div class="col sponsor-card-wrapper" data-category="schools">
+            <div class="sponsor-card shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="sponsor-avatar bg-success text-white">
+                  K
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-0">Khangchendzonga Nature Club</h3>
+                  <span class="text-muted small">Higher Secondary Eco-Club &bull; Soreng</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                  <i class="fas fa-paw me-1"></i> Red Panda Foster
+                </span>
+                <span class="badge bg-light text-secondary border">
+                  <i class="fas fa-calendar-check me-1"></i> Quarterly
+                </span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 fst-italic" style="line-height: 1.55;">
+                "Our students created a wildlife bulletin board in school to document our adopted Red Panda's dietary
+                milestones and seasonal updates."
+              </p>
+              <div class="pt-2 border-top d-flex justify-content-between align-items-center text-muted small">
+                <span><i class="fas fa-shield-alt text-primary me-1"></i> Verified Eco-Club</span>
+                <span class="text-secondary">Soreng District</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sponsor 6: Corporate Partner -->
+          <div class="col sponsor-card-wrapper" data-category="corporate">
+            <div class="sponsor-card shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="sponsor-avatar bg-secondary text-white">
+                  T
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-0">Teesta Valley Green Initiatives</h3>
+                  <span class="text-muted small">Sustainable Enterprise &bull; Pakyong</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                  <i class="fas fa-paw me-1"></i> Snow Leopard Guardian
+                </span>
+                <span class="badge bg-light text-secondary border">
+                  <i class="fas fa-calendar-check me-1"></i> Annual Premier
+                </span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1 fst-italic" style="line-height: 1.55;">
+                "Environmental protection requires corporate commitment. Supporting ex-situ breeding at Bulbuley
+                directly advances state biodiversity goals."
+              </p>
+              <div class="pt-2 border-top d-flex justify-content-between align-items-center text-muted small">
+                <span><i class="fas fa-award text-warning me-1"></i> CSR Partner Seal</span>
+                <span class="text-secondary">Pakyong District</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sponsor Call to Action -->
+        <div class="card border-0 bg-white p-4 shadow-xs text-center rounded-3">
+          <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+            <div class="text-md-start">
+              <h4 class="h6 fw-bold text-dark mb-1">Want your name or institution featured on the Sponsor Wall?</h4>
+              <p class="text-muted small mb-0">Join the growing community of citizen guardians protecting Sikkim's
+                wildlife heritage.</p>
+            </div>
+            <div>
+              <a href="https://sso.sikkim.gov.in/" class="btn btn-gov-primary btn-sm px-4 py-2">
+                <i class="fas fa-user-plus me-1"></i> Become a Guardian via Sikkim GO
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 12 – WILDLIFE CONSERVATION INFORMATION
+         ==================================================================== -->
+    <section id="wildlife-conservation" class="py-5 bg-white" aria-labelledby="conservation-heading">
+      <div class="container-xl">
+        <div class="gov-section-header">
+          <div class="gov-section-eyebrow">PRESERVING HIMALAYAN BIODIVERSITY</div>
+          <h2 id="conservation-heading" class="gov-section-title">Wildlife &amp; Ecosystem Protection in Sikkim</h2>
+          <p class="text-muted">A global biodiversity hotspot safeguarded by dedicated state policies and community
+            guardianship</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Item 1: High Protected Area Coverage -->
+          <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-xs bg-light rounded-3">
+              <div class="gov-action-icon mb-3" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                <i class="fas fa-map-marked-alt"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-2">Protected Area Network</h3>
+              <p class="small text-secondary mb-0">
+                Over 26% of Sikkim's geographical area is enclosed within protected sanctuaries and national parks,
+                including Khangchendzonga National Park (UNESCO World Heritage Site).
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: Ex-Situ Conservation -->
+          <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-xs bg-light rounded-3">
+              <div class="gov-action-icon mb-3" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                <i class="fas fa-clinic-medical"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-2">Himalayan Zoological Park</h3>
+              <p class="small text-secondary mb-0">
+                Spanning across 205 hectares at Bulbuley near Gangtok, the park simulates natural Himalayan high-canopy
+                habitats for endangered wildlife under specialized conservation care.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: Legal & Ethical Guardianship -->
+          <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-xs bg-light rounded-3">
+              <div class="gov-action-icon mb-3" style="background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+                <i class="fas fa-balance-scale"></i>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-2">Statutory Protection</h3>
+              <p class="small text-secondary mb-0">
+                All adopted animals remain under the sole statutory ownership and custody of the Government of Sikkim
+                under the Wildlife (Protection) Act, 1972, ensuring utmost animal welfare.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 13 – NOTIFICATIONS & CIRCULARS
+         ==================================================================== -->
+    <section id="notifications-section" class="py-5 bg-light" aria-labelledby="notifications-heading">
+      <div class="container-xl">
+        <div class="gov-section-header">
+          <div class="gov-section-eyebrow">OFFICIAL CIRCULARS &amp; ANNOUNCEMENTS</div>
+          <h2 id="notifications-heading" class="gov-section-title">Departmental Notifications</h2>
+          <p class="text-muted">Current orders and official notifications issued by the Forest and Environment
+            Department</p>
+        </div>
+
+        <div class="card border-0 shadow-xs bg-white rounded-3 p-4">
+          <div class="table-responsive small">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th style="width: 140px;">Notification No.</th>
+                  <th style="width: 120px;">Date</th>
+                  <th>Subject / Description</th>
+                  <th style="width: 140px;" class="text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-bold text-dark">FE-WL/2026/04</td>
+                  <td class="text-muted">15 Oct 2026</td>
+                  <td>
+                    <strong>Launch of My Child from Wild Initiative:</strong>
+                    <div class="text-secondary small">Notification of guidelines for public wildlife adoption and
+                      citizen foster sponsorship at Himalayan Zoological Park.</div>
+                  </td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal"
+                      data-bs-target="#stageNoticeModal" data-modal-title="Notification FE-WL/2026/04"
+                      data-modal-desc="Official PDF document will be downloadable upon departmental gazette upload.">
+                      <i class="fas fa-file-pdf me-1"></i> View Notice
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="fw-bold text-dark">FE-WL/2026/01</td>
+                  <td class="text-muted">02 Jan 2026</td>
+                  <td>
+                    <strong>Standard Operating Guidelines for Animal Foster Care:</strong>
+                    <div class="text-secondary small">Prescription of veterinary supervision, dietary allocation
+                      standards, and guardian recognition protocols.</div>
+                  </td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal"
+                      data-bs-target="#stageNoticeModal" data-modal-title="Notification FE-WL/2026/01"
+                      data-modal-desc="Official PDF document will be downloadable upon departmental gazette upload.">
+                      <i class="fas fa-file-pdf me-1"></i> View Notice
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 14 – OFFICIAL DOWNLOADS AND RESOURCES
+         ==================================================================== -->
+    <section id="resources-section" class="py-5 bg-white" aria-labelledby="resources-heading">
+      <div class="container-xl">
+        <div class="gov-section-header">
+          <div class="gov-section-eyebrow">CITIZEN DOWNLOADS</div>
+          <h2 id="resources-heading" class="gov-section-title">Official Resources &amp; Documents</h2>
+          <p class="text-muted">Informational brochures and guidelines for wildlife adoption</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          <!-- Resource 1 -->
+          <div class="col">
+            <div class="card h-100 p-3 border rounded-3 bg-white shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <div class="text-danger fs-3"><i class="fas fa-file-pdf"></i></div>
+                <div>
+                  <h3 class="h6 fw-bold mb-0 text-dark">Wildlife Adoption Guidelines</h3>
+                  <span class="text-muted small">PDF Document &bull; 1.2 MB</span>
+                </div>
+              </div>
+              <p class="small text-muted flex-grow-1">Official guidelines outlining citizen adoption terms, animal
+                welfare ethics, and guardian recognition.</p>
+              <button type="button" class="btn btn-sm btn-outline-secondary w-100" data-bs-toggle="modal"
+                data-bs-target="#stageNoticeModal" data-modal-title="Wildlife Adoption Guidelines"
+                data-modal-desc="This resource is currently under official departmental review and will be available for download shortly.">
+                <i class="fas fa-download me-1"></i> Download Guidelines
+              </button>
+            </div>
+          </div>
+
+          <!-- Resource 2 -->
+          <div class="col">
+            <div class="card h-100 p-3 border rounded-3 bg-white shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <div class="text-danger fs-3"><i class="fas fa-file-pdf"></i></div>
+                <div>
+                  <h3 class="h6 fw-bold mb-0 text-dark">Sikkim Wildlife Species Booklet</h3>
+                  <span class="text-muted small">PDF Document &bull; 3.4 MB</span>
+                </div>
+              </div>
+              <p class="small text-muted flex-grow-1">Comprehensive biological and ecological overview of endangered
+                fauna of Sikkim Himalayas.</p>
+              <button type="button" class="btn btn-sm btn-outline-secondary w-100" data-bs-toggle="modal"
+                data-bs-target="#stageNoticeModal" data-modal-title="Sikkim Wildlife Species Booklet"
+                data-modal-desc="This publication will be made available for digital download by the Department.">
+                <i class="fas fa-download me-1"></i> Download Booklet
+              </button>
+            </div>
+          </div>
+
+          <!-- Resource 3 -->
+          <div class="col">
+            <div class="card h-100 p-3 border rounded-3 bg-white shadow-xs">
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <div class="text-danger fs-3"><i class="fas fa-file-pdf"></i></div>
+                <div>
+                  <h3 class="h6 fw-bold mb-0 text-dark">Wildlife Protection Act Reference</h3>
+                  <span class="text-muted small">PDF Document &bull; 850 KB</span>
+                </div>
+              </div>
+              <p class="small text-muted flex-grow-1">Extract of statutory provisions under the Wildlife (Protection)
+                Act, 1972 applicable to captive animal adoption.</p>
+              <button type="button" class="btn btn-sm btn-outline-secondary w-100" data-bs-toggle="modal"
+                data-bs-target="#stageNoticeModal" data-modal-title="Wildlife Protection Act Reference"
+                data-modal-desc="Statutory reference extract will be available upon publication.">
+                <i class="fas fa-download me-1"></i> Download Reference
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 15 – FREQUENTLY ASKED QUESTIONS (FAQ) ACCORDION
+         ==================================================================== -->
+    <section id="faq-section" class="py-5 bg-light" aria-labelledby="faq-heading">
+      <div class="container-xl">
+        <div class="gov-section-header text-center">
+          <div class="gov-section-eyebrow">CITIZEN HELPDESK</div>
+          <h2 id="faq-heading" class="gov-section-title">Frequently Asked Questions</h2>
+          <p class="text-muted">Official answers regarding wildlife adoption and animal foster care in Sikkim</p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="accordion" id="portalFaqAccordion">
+              <!-- FAQ 1 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqOneHeading">
+                  <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                    1. What is My Child from Wild?
+                  </button>
+                </h3>
+                <div id="faqOne" class="accordion-collapse collapse show" aria-labelledby="faqOneHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    My Child from Wild is an official initiative of the Forest and Environment Department, Government of
+                    Sikkim, that enables citizens, students, and organizations to participate in wildlife conservation
+                    through symbolic foster adoption of animals housed at Himalayan Zoological Park, Bulbuley, Gangtok.
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 2 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqTwoHeading">
+                  <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                    2. Which animals are available for adoption?
+                  </button>
+                </h3>
+                <div id="faqTwo" class="accordion-collapse collapse" aria-labelledby="faqTwoHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Currently, key featured animals under the program include the Red Panda (State Animal of Sikkim),
+                    Snow Leopard, Himalayan Black Bear, and Highland Yak, along with other high-altitude Himalayan
+                    species under care at Bulbuley.
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 3 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqThreeHeading">
+                  <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                    3. How can I adopt an animal?
+                  </button>
+                </h3>
+                <div id="faqThree" class="accordion-collapse collapse" aria-labelledby="faqThreeHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Citizens can explore the available wildlife on this portal, log in securely through the Sikkim GO
+                    (SSO) citizen gateway, select an animal, choose a guardianship duration, and submit their adoption
+                    request online.
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 4 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqFourHeading">
+                  <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                    4. What adoption durations are available?
+                  </button>
+                </h3>
+                <div id="faqFour" class="accordion-collapse collapse" aria-labelledby="faqFourHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Five adoption durations are provided: Weekly (ideal for birthdays or milestones), Monthly,
+                    Quarterly, Half-Yearly, and Annually (full year dedicated sponsorship).
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 5 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqFiveHeading">
+                  <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqFive" aria-expanded="false" aria-controls="faqFive">
+                    5. How are adoption contributions determined?
+                  </button>
+                </h3>
+                <div id="faqFive" class="accordion-collapse collapse" aria-labelledby="faqFiveHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Adoption contributions are established based on species-specific dietary needs, healthcare,
+                    veterinary upkeep, and enclosure maintenance schedules determined by departmental authorities.
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 6 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqSixHeading">
+                  <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqSix" aria-expanded="false" aria-controls="faqSix">
+                    6. How can I make a payment?
+                  </button>
+                </h3>
+                <div id="faqSix" class="accordion-collapse collapse" aria-labelledby="faqSixHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Online payments will be supported in upcoming stages through official Government of Sikkim payment
+                    gateways (UPI, Net Banking, Debit/Credit Card) integrated directly with the state revenue accounting
+                    system.
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 7 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqSevenHeading">
+                  <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqSeven" aria-expanded="false" aria-controls="faqSeven">
+                    7. How can I view my adoption details?
+                  </button>
+                </h3>
+                <div id="faqSeven" class="accordion-collapse collapse" aria-labelledby="faqSevenHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Once the Stage 02 citizen workspace is launched, guardians can log in via Sikkim GO to view their
+                    active adoptions, download certificates, and receive veterinary updates on their adopted animals.
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 8 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqEightHeading">
+                  <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqEight" aria-expanded="false" aria-controls="faqEight">
+                    8. What is the Sponsor Wall?
+                  </button>
+                </h3>
+                <div id="faqEight" class="accordion-collapse collapse" aria-labelledby="faqEightHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    The Sponsor Wall is a dedicated public acknowledgement section on the portal that honors individual
+                    citizens, community eco-clubs, and organizations contributing to the foster care of Sikkim's
+                    wildlife.
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 9 -->
+              <div class="accordion-item mb-2 border rounded-3 overflow-hidden">
+                <h3 class="accordion-header" id="faqNineHeading">
+                  <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqNine" aria-expanded="false" aria-controls="faqNine">
+                    9. How can I contact the Forest and Environment Department?
+                  </button>
+                </h3>
+                <div id="faqNine" class="accordion-collapse collapse" aria-labelledby="faqNineHeading"
+                  data-bs-parent="#portalFaqAccordion">
+                  <div class="accordion-body small text-secondary">
+                    You can reach the Forest Secretariat, Deorali, Gangtok at telephone number 03592-281212 or email
+                    fe-wildlife@sikkim.gov.in. District-level offices across all six districts are also listed below.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 16 – DEPARTMENT HELPDESK & DISTRICT CENTERS
+         ==================================================================== -->
+    <section id="help-contacts" class="py-5 bg-white" aria-labelledby="contacts-heading">
+      <div class="container-xl">
+        <div class="gov-section-header">
+          <div class="gov-section-eyebrow">DISTRICT FACILITATION</div>
+          <h2 id="contacts-heading" class="gov-section-title">Department Helpdesk &amp; District Offices</h2>
+          <p class="text-muted">Official contact points for Forest and Environment Department assistance across Sikkim
+          </p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+          <!-- District 1: Headquarters (Gangtok) -->
+          <div class="col">
+            <div class="card h-100 border p-3.5 rounded-3 bg-white shadow-xs">
+              <div class="fw-bold text-dark"><i class="fas fa-building text-success me-2"></i>Forest Secretariat
+                (Headquarters)</div>
+              <div class="small text-muted mt-1">Forest Secretariat, Deorali, Gangtok &ndash; 737102</div>
+              <div class="small text-secondary mt-2"><i class="fas fa-phone-alt me-1 text-muted"></i> 03592-281212 /
+                03592-281444</div>
+              <div class="small text-secondary"><i class="fas fa-envelope me-1 text-muted"></i>
+                fe-wildlife@sikkim.gov.in</div>
+            </div>
+          </div>
+          <!-- District 2: Namchi -->
+          <div class="col">
+            <div class="card h-100 border p-3.5 rounded-3 bg-white shadow-xs">
+              <div class="fw-bold text-dark"><i class="fas fa-building text-success me-2"></i>Namchi Territorial
+                Division</div>
+              <div class="small text-muted mt-1">DAC Complex, Namchi District &ndash; 737126</div>
+              <div class="small text-secondary mt-2"><i class="fas fa-phone-alt me-1 text-muted"></i> 03595-254244</div>
+              <div class="small text-secondary"><i class="fas fa-envelope me-1 text-muted"></i> dfo-namchi@sikkim.gov.in
+              </div>
+            </div>
+          </div>
+          <!-- District 3: Gyalshing -->
+          <div class="col">
+            <div class="card h-100 border p-3.5 rounded-3 bg-white shadow-xs">
+              <div class="fw-bold text-dark"><i class="fas fa-building text-success me-2"></i>Gyalshing Territorial
+                Division</div>
+              <div class="small text-muted mt-1">DAC Complex, Gyalshing District &ndash; 737111</div>
+              <div class="small text-secondary mt-2"><i class="fas fa-phone-alt me-1 text-muted"></i> 03595-250822</div>
+              <div class="small text-secondary"><i class="fas fa-envelope me-1 text-muted"></i>
+                dfo-gyalshing@sikkim.gov.in</div>
+            </div>
+          </div>
+          <!-- District 4: Mangan -->
+          <div class="col">
+            <div class="card h-100 border p-3.5 rounded-3 bg-white shadow-xs">
+              <div class="fw-bold text-dark"><i class="fas fa-building text-success me-2"></i>Mangan Territorial
+                Division</div>
+              <div class="small text-muted mt-1">DAC Complex, Mangan District &ndash; 737116</div>
+              <div class="small text-secondary mt-2"><i class="fas fa-phone-alt me-1 text-muted"></i> 03592-234233</div>
+              <div class="small text-secondary"><i class="fas fa-envelope me-1 text-muted"></i> dfo-mangan@sikkim.gov.in
+              </div>
+            </div>
+          </div>
+          <!-- District 5: Soreng -->
+          <div class="col">
+            <div class="card h-100 border p-3.5 rounded-3 bg-white shadow-xs">
+              <div class="fw-bold text-dark"><i class="fas fa-building text-success me-2"></i>Soreng Territorial
+                Division</div>
+              <div class="small text-muted mt-1">DAC Complex, Soreng District &ndash; 737121</div>
+              <div class="small text-secondary mt-2"><i class="fas fa-phone-alt me-1 text-muted"></i> 03595-257018</div>
+              <div class="small text-secondary"><i class="fas fa-envelope me-1 text-muted"></i> dfo-soreng@sikkim.gov.in
+              </div>
+            </div>
+          </div>
+          <!-- District 6: Pakyong -->
+          <div class="col">
+            <div class="card h-100 border p-3.5 rounded-3 bg-white shadow-xs">
+              <div class="fw-bold text-dark"><i class="fas fa-building text-success me-2"></i>Pakyong Territorial
+                Division</div>
+              <div class="small text-muted mt-1">DAC Complex, Pakyong District &ndash; 737106</div>
+              <div class="small text-secondary mt-2"><i class="fas fa-phone-alt me-1 text-muted"></i> 03592-258022</div>
+              <div class="small text-secondary"><i class="fas fa-envelope me-1 text-muted"></i>
+                dfo-pakyong@sikkim.gov.in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       SECTION 17 – GIGW 3.0 MANDATORY COMPLIANCE FOOTER
+       ====================================================================== -->
+  <footer class="gov-footer" role="contentinfo" aria-label="Government Portal Footer">
+    <div class="container-xl">
+      <div class="row g-4">
+        <!-- Col 1: Department Information & Contact -->
+        <div class="col-lg-3 col-md-6">
+          <h3 class="footer-heading">Forest and Environment Department</h3>
+          <p class="small text-white-50 mb-2">Government of Sikkim</p>
+          <p class="small text-white-50 mb-3">
+            <i class="fas fa-map-marker-alt me-2 text-warning" aria-hidden="true"></i>
+            Forest Secretariat, Deorali, Gangtok, Sikkim &ndash; 737102
+          </p>
+          <p class="small text-white-50 mb-2">
+            <i class="fas fa-phone-alt me-2 text-warning" aria-hidden="true"></i>
+            03592-281212 / 03592-281444
+          </p>
+          <p class="small text-white-50 mb-0">
+            <i class="fas fa-envelope me-2 text-warning" aria-hidden="true"></i>
+            <a href="mailto:fe-wildlife@sikkim.gov.in" class="text-white-50">fe-wildlife@sikkim.gov.in</a>
+          </p>
+        </div>
+
+        <!-- Col 2: Citizen Quick Services -->
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Citizen Services</h4>
+          <ul class="gov-footer-list small">
+            <li><a href="#about-hzp"><i class="fas fa-chevron-right me-2 text-warning" aria-hidden="true"></i>About HZP
+                Sanctuary</a></li>
+            <li><a href="#animals-section"><i class="fas fa-chevron-right me-2 text-warning" aria-hidden="true"></i>Meet
+                Our Wildlife</a></li>
+            <li><a href="#adoption-options"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Adoption Durations</a></li>
+            <li><a href="#gallery-section"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Wildlife Gallery</a></li>
+            <li><a href="#sponsor-wall"><i class="fas fa-chevron-right me-2 text-warning" aria-hidden="true"></i>Sponsor
+                Wall</a></li>
+            <li><a href="#eligibility-criteria"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Eligibility &amp; Checklist</a></li>
+            <li><a href="#how-to-apply"><i class="fas fa-chevron-right me-2 text-warning" aria-hidden="true"></i>How to
+                Participate</a></li>
+            <li><a href="#faq-section"><i class="fas fa-chevron-right me-2 text-warning" aria-hidden="true"></i>Citizen
+                FAQ &amp; Guidance</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: GIGW 3.0 Mandatory Website Policies -->
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">Website Policies</h4>
+          <ul class="gov-footer-list small">
+            <li><a href="#termsModal" data-bs-toggle="modal"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Terms &amp; Conditions</a></li>
+            <li><a href="#privacyModal" data-bs-toggle="modal"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Privacy Policy</a></li>
+            <li><a href="#hyperlinkModal" data-bs-toggle="modal"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Hyperlinking Policy</a></li>
+            <li><a href="#copyrightModal" data-bs-toggle="modal"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Copyright Policy</a></li>
+            <li><a href="#disclaimerModal" data-bs-toggle="modal"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Disclaimer &amp; Notice</a></li>
+            <li><a href="#accessibilityModal" data-bs-toggle="modal"><i class="fas fa-chevron-right me-2 text-warning"
+                  aria-hidden="true"></i>Accessibility Statement</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Government Links & Compliance Seal -->
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">National &amp; State Portals</h4>
+          <ul class="gov-footer-list small mb-3">
+            <li><a href="https://sikkim.gov.in" target="_blank" rel="noopener noreferrer"><i
+                  class="fas fa-external-link-alt me-2 text-warning" aria-hidden="true"></i>State Portal of Sikkim</a>
+            </li>
+            <li><a href="https://sikkimgo.gov.in" target="_blank" rel="noopener noreferrer"><i
+                  class="fas fa-external-link-alt me-2 text-warning" aria-hidden="true"></i>Sikkim GO Citizen
+                Gateway</a></li>
+            <li><a href="https://www.india.gov.in" target="_blank" rel="noopener noreferrer"><i
+                  class="fas fa-external-link-alt me-2 text-warning" aria-hidden="true"></i>National Portal of India</a>
+            </li>
+            <li><a href="https://samadhan.sikkim.gov.in" target="_blank" rel="noopener noreferrer"><i
+                  class="fas fa-external-link-alt me-2 text-warning" aria-hidden="true"></i>Samadhan Grievance
+                Redressal</a></li>
+          </ul>
+
+          <!-- GIGW 3.0 Compliance Badge -->
+          <div class="gov-badge-gigw mb-2">
+            <i class="fas fa-check-circle text-success" aria-hidden="true"></i>
+            <span>GIGW 3.0 &amp; WCAG 2.1 AA Compliant</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="gov-footer-divider">
+
+      <!-- Sub-footer: Attributions, WIM, Last Updated, Visitor Count -->
+      <div class="row align-items-center g-3 small">
+        <div class="col-lg-7">
+          <p class="mb-1 text-white-50">
+            Content owned, maintained &amp; updated by <strong>Forest and Environment Department</strong>, Government of
+            Sikkim.
+          </p>
+          <p class="mb-1 text-white-50">
+            Designed, Developed and Hosted by <strong>Department of Information Technology &amp; Communications
+              (DITEC)</strong> / <strong>National Informatics Centre (NIC)</strong>.
+          </p>
+          <p class="mb-0 text-white-50">
+            <strong>Web Information Manager:</strong> Chief Wildlife Warden, Forest and Environment Department,
+            Government of Sikkim.
+          </p>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <div class="d-inline-flex flex-column align-items-lg-end gap-1">
+            <span class="text-white-50">Last Reviewed &amp; Updated: <strong>27 November 2026</strong></span>
+            <div class="badge bg-dark-subtle text-white border border-secondary px-3 py-1">
+              <i class="fas fa-users me-1 text-info" aria-hidden="true"></i> Visitor Count: <strong>1,12,450</strong>
+            </div>
+            <span class="text-white-50">&copy; 2026 Government of Sikkim. All Rights Reserved.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODALS: Screen Reader Info, Policy Modals, Action Modals
+       ====================================================================== -->
+
+  <!-- Screen Reader Access Modal -->
+  <div class="modal fade" id="screenReaderModal" tabindex="-1" aria-labelledby="screenReaderModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title" id="screenReaderModalLabel"><i class="fas fa-volume-up me-2"
+              aria-hidden="true"></i>Screen Reader Access</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>This portal complies with the Guidelines for Indian Government Websites (GIGW 3.0) and World Wide Web
+            Consortium (W3C) Web Content Accessibility Guidelines (WCAG) 2.1 Level AA.</p>
+          <p class="fw-bold mb-2">Compatible Screen Readers:</p>
+          <ul>
+            <li><strong>Non Visual Desktop Access (NVDA)</strong> &ndash; Free / Open Source (Windows)</li>
+            <li><strong>JAWS (Job Access With Speech)</strong> &ndash; Windows</li>
+            <li><strong>VoiceOver</strong> &ndash; macOS and iOS</li>
+            <li><strong>TalkBack</strong> &ndash; Android Devices</li>
+            <li><strong>Narrator</strong> &ndash; Windows Built-in</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility Statement Modal -->
+  <div class="modal fade" id="accessibilityModal" tabindex="-1" aria-labelledby="accessibilityModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title" id="accessibilityModalLabel"><i
+              class="fas fa-universal-access me-2 text-primary"></i>Accessibility Statement</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">
+          <p>The Government of Sikkim is committed to ensuring that its portals and services are accessible to all
+            citizens, including individuals with visual, auditory, cognitive, or physical impairments.</p>
+          <p>This website follows the Guidelines for Indian Government Websites (GIGW 3.0) and adheres to WCAG 2.1 Level
+            AA criteria. Features include:</p>
+          <ul>
+            <li>Skip to Main Content &amp; Skip to Navigation keyboard links</li>
+            <li>High Contrast color scheme for low-vision readability</li>
+            <li>Font size scaling without breaking page layout (A-, A, A+)</li>
+            <li>Descriptive text equivalents (alt attributes) for visual elements</li>
+            <li>Logical heading hierarchy and landmark HTML5 semantics</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policy Modals Container -->
+  <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title" id="privacyModalLabel">Privacy Policy</h5><button type="button" class="btn-close"
+            data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">This portal does not automatically capture personal information without citizen
+          consent. Information collected is used solely for the fulfillment of the requested wildlife guardianship
+          service in accordance with the Sikkim Information Technology &amp; Data Protection Rules.</div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title" id="termsModalLabel">Terms &amp; Conditions</h5><button type="button"
+            class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">This portal is designed, developed, and maintained by DITEC / NIC for the Forest
+          and Environment Department, Government of Sikkim. Citizens agree that adoption under 'My Child from Wild'
+          represents symbolic non-ownership foster care supporting animal welfare under statutory wildlife provisions.
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="hyperlinkModal" tabindex="-1" aria-labelledby="hyperlinkModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title" id="hyperlinkModalLabel">Hyperlinking Policy</h5><button type="button"
+            class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">Prior permission is required before hyperlinks are directed from any website to
+          this portal. External links provided on this portal are for citizen convenience only; Government of Sikkim is
+          not responsible for the contents or reliability of external websites.</div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="copyrightModal" tabindex="-1" aria-labelledby="copyrightModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title" id="copyrightModalLabel">Copyright Policy</h5><button type="button" class="btn-close"
+            data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">Material featured on this portal may be reproduced free of charge after obtaining
+          permission from the Forest and Environment Department, provided the material is reproduced accurately and not
+          used in a derogatory or misleading context.</div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="disclaimerModal" tabindex="-1" aria-labelledby="disclaimerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title" id="disclaimerModalLabel">Disclaimer</h5><button type="button" class="btn-close"
+            data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">While every effort has been made to ensure accuracy and currency of the content on
+          this website, the same should not be construed as a statement of law or used for any legal purposes. In case
+          of any ambiguity, users are advised to verify with the department or relevant official gazette.</div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 02 Information Modal (For future stage features & Citizen Actions) -->
+  <div class="modal fade" id="stageNoticeModal" tabindex="-1" aria-labelledby="stageNoticeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header text-white"
+          style="background: linear-gradient(135deg, #0d382f 0%, #114b3f 100%) !important;">
+          <h5 class="modal-title fw-bold" id="stageNoticeModalLabel">
+            <i class="fas fa-paw text-warning me-2"></i>My Child from Wild &bull; Stage Notice
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <div class="gov-action-icon mx-auto mb-3"
+            style="width: 58px; height: 58px; font-size: 1.75rem; background: rgba(17, 75, 63, 0.1); color: #114b3f;">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h4 class="h5 fw-bold text-dark mb-2" id="stageNoticeTitle">Adoption Workflow Information</h4>
+          <p class="text-secondary small mb-3" id="stageNoticeDesc">
+            You are currently viewing <strong>Stage 01 &ndash; Public Landing Page</strong> of the My Child from Wild
+            service. The animal adoption application form, foster duration selection, and citizen guardianship dashboard
+            will activate in <strong>Stage 02</strong> upon logging in through Sikkim GO.
+          </p>
+          <div class="alert alert-success border-0 py-2 px-3 small text-start">
+            <i class="fas fa-check-circle me-1 text-success"></i> <strong>Sikkim GO Single Sign-On (SSO):</strong>
+            Citizens will be required to authenticate securely via <span class="fw-semibold">sso.sikkim.gov.in</span> to
+            initiate statutory animal adoptions and booking passes.
+          </div>
+        </div>
+        <div class="modal-footer bg-light d-flex justify-content-between">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="https://sso.sikkim.gov.in/" class="btn btn-sm btn-gov-primary">
+            <i class="fas fa-lock me-1"></i> Proceed to Sikkim GO Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animal Detail Modal (Interactive Wildlife Specification) -->
+  <div class="modal fade" id="animalDetailModal" tabindex="-1" aria-labelledby="animalDetailModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header text-white"
+          style="background: linear-gradient(135deg, #093b31 0%, #114b3f 100%) !important;">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fas fa-paw text-warning fs-5"></i>
+            <div>
+              <h5 class="modal-title fw-bold mb-0" id="animalDetailModalLabel">Animal Profile &amp; Care Details</h5>
+              <div class="small text-white-50" id="animalDetailModalSubtitle">Himalayan Zoological Park, Bulbuley</div>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="animalDetailModalBody">
+          <!-- Dynamic Content Injected via JavaScript -->
+        </div>
+        <div class="modal-footer bg-light d-flex justify-content-between">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-sm btn-gov-primary" id="btnAdoptFromDetailModal" data-bs-toggle="modal"
+            data-bs-target="#stageNoticeModal">
+            <i class="fas fa-heart me-1"></i> Proceed to Adopt this Animal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal (For Photos & Videos) -->
+  <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg bg-dark text-white">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title fw-bold" id="galleryModalLabel">
+            <i class="fas fa-images text-warning me-2"></i>Media Preview
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0 text-center" id="galleryModalMediaContainer"
+          style="background: #000; min-height: 280px; display: flex; align-items: center; justify-content: center;">
+          <!-- Injected dynamically -->
+        </div>
+        <div class="modal-footer border-secondary d-flex justify-content-between">
+          <div class="text-start">
+            <div class="fw-semibold text-warning" id="galleryModalTitle">Title</div>
+            <div class="small text-white-50" id="galleryModalDesc">Caption</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-light" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCRIPTS: Bootstrap 5.3 CDN & GIGW 3.0 Controllers
+       ====================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../common/js/common.js"></script>
+  <script src="wildlife-data.js"></script>
+
+  <!-- GIGW Accessibility & Interactive Page Controllers -->
+  <script>
+    (function () {
+      'use strict';
+      var html = document.documentElement;
+      var body = document.body;
+
+      // 1. Text Size Controller
+      var fontSizeButtons = document.querySelectorAll('[data-font-action]');
+      var currentSize = localStorage.getItem('gov_font_size') || 'normal';
+      html.setAttribute('data-font-size', currentSize);
+
+      fontSizeButtons.forEach(function (btn) {
+        var action = btn.getAttribute('data-font-action');
+        if ((action === 'reset' && currentSize === 'normal') ||
+          (action === 'increase' && currentSize === 'large') ||
+          (action === 'decrease' && currentSize === 'small')) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+
+        btn.addEventListener('click', function () {
+          var newSize = 'normal';
+          if (action === 'increase') newSize = 'large';
+          else if (action === 'decrease') newSize = 'small';
+          else if (action === 'reset') newSize = 'normal';
+
+          html.setAttribute('data-font-size', newSize);
+          localStorage.setItem('gov_font_size', newSize);
+
+          fontSizeButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      });
+
+      // 2. High Contrast Controller
+      var hcBtn = document.getElementById('btn-contrast-toggle');
+      var savedContrast = localStorage.getItem('gov_contrast') === 'high';
+      if (savedContrast) {
+        html.classList.add('high-contrast');
+        body.classList.add('high-contrast');
+        body.setAttribute('data-contrast', 'high');
+        if (hcBtn) hcBtn.setAttribute('aria-pressed', 'true');
+      }
+
+      if (hcBtn) {
+        hcBtn.addEventListener('click', function () {
+          var isHc = html.classList.toggle('high-contrast');
+          body.classList.toggle('high-contrast', isHc);
+          if (isHc) {
+            body.setAttribute('data-contrast', 'high');
+          } else {
+            body.removeAttribute('data-contrast');
+          }
+          hcBtn.setAttribute('aria-pressed', String(isHc));
+          localStorage.setItem('gov_contrast', isHc ? 'high' : 'normal');
+        });
+      }
+
+      // 3. Skip to Main Content Link Controller
+      var skipLinks = document.querySelectorAll('a[href="#how-to-apply"], .gov-skip-link[href="#how-to-apply"]');
+      skipLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var target = document.getElementById('how-to-apply') || document.getElementById('main-content');
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+            target.classList.add('gov-skip-highlight');
+            setTimeout(function () {
+              target.classList.remove('gov-skip-highlight');
+            }, 1800);
+          }
+        });
+      });
+
+      // 4. Animal Details Data & Modal Controller
+      var animalData = {
+        'red-panda': {
+          name: 'Red Panda (State Animal of Sikkim)',
+          sciName: 'Ailurus fulgens',
+          status: 'Schedule I (Wildlife Protection Act, 1972) / Endangered',
+          habitat: 'Temperate broadleaf forests of Eastern Himalayas (2,200m - 4,800m elevation)',
+          diet: 'Ringal bamboo tender shoots & leaves, fresh apples, seasonal berries, egg supplement, formulated nutritional biscuits',
+          care: 'Daily health checks by wildlife veterinary team, temperature monitoring, high-canopy oak and bamboo branch refurbishment.',
+          enclosure: 'Open canopy forested natural enclosure spanning 3,200 sq.m at Bulbuley with mature Quercus and Rhododendron trees.',
+          adoptionTiers: 'Weekly (Short-term celebration), Monthly, Quarterly, Half-Yearly, Annually (Full Foster Care)'
+        },
+        'snow-leopard': {
+          name: 'Snow Leopard (Ghost of the Mountains)',
+          sciName: 'Panthera uncia',
+          status: 'Schedule I / Vulnerable',
+          habitat: 'Rugged alpine and sub-alpine rocky terrain of North and West Sikkim (3,000m - 5,500m)',
+          diet: 'Specialized fresh meat allocation, calcium and mineral supplements, vitamins under strict veterinary diet sheet',
+          care: 'Daily behavior log, agility checks on rock ledges, scheduled bi-monthly veterinary diagnostics.',
+          enclosure: 'Specialized high-altitude rocky crag enclosure designed with cliff ledges, caves, and natural vantage boulders.',
+          adoptionTiers: 'Monthly, Quarterly, Half-Yearly, Annually (Premier Guardianship)'
+        },
+        'black-bear': {
+          name: 'Himalayan Black Bear',
+          sciName: 'Ursus thibetanus laniger',
+          status: 'Schedule I / Vulnerable',
+          habitat: 'Steep forested hillsides and broadleaf oak-conifer belts of Sikkim',
+          diet: 'Omnivorous mix: acorns, seasonal fruits, boiled pulses, honey treats, seasonal wild tubers, vegetable mash',
+          care: 'Seasonal enrichment including hidden foraging puzzles, water pool maintenance, pre-winter dietary adjustment.',
+          enclosure: 'Extensive woodland enclosure featuring natural digging substrate, climbing logs, and a dedicated freshwater pool.',
+          adoptionTiers: 'Weekly, Monthly, Quarterly, Half-Yearly, Annually'
+        },
+        'yak': {
+          name: 'Highland Yak (Himalayan Heritage)',
+          sciName: 'Bos grunniens',
+          status: 'Protected Highland Pastoral Species',
+          habitat: 'Alpine plateaus and cold desert meadows of North and East Sikkim (3,500m - 5,000m)',
+          diet: 'High-fiber alpine grasses, dried nutritious hay, balanced concentrate feed, mineral salt licks',
+          care: 'Coat grooming, hoof trimming, open-air meadow grazing, routine veterinary prophylactic vaccination.',
+          enclosure: 'Spacious alpine grass enclosure situated in the upper meadows of Bulbuley sanctuary.',
+          adoptionTiers: 'Weekly, Monthly, Quarterly, Half-Yearly, Annually'
+        }
+      };
+
+      var animalDetailModal = document.getElementById('animalDetailModal');
+      var btnViewAnimals = document.querySelectorAll('.btn-view-animal');
+
+      btnViewAnimals.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-animal-id');
+          var data = animalData[id];
+          if (!data) return;
+
+          var labelEl = document.getElementById('animalDetailModalLabel');
+          var bodyEl = document.getElementById('animalDetailModalBody');
+          var adoptBtn = document.getElementById('btnAdoptFromDetailModal');
+
+          if (labelEl) labelEl.textContent = data.name;
+          if (adoptBtn) adoptBtn.setAttribute('data-animal-name', data.name.split('(')[0].trim());
+
+          if (bodyEl) {
+            bodyEl.innerHTML = `
+              <div class="row g-3">
+                <div class="col-md-7">
+                  <div class="mb-3">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small">
+                      <i class="fas fa-shield-alt me-1"></i> ${data.status}
+                    </span>
+                  </div>
+                  <h6 class="fw-bold text-dark mb-1">Scientific Name</h6>
+                  <p class="text-muted fst-italic small mb-3">${data.sciName}</p>
+
+                  <h6 class="fw-bold text-dark mb-1">Natural Habitat &amp; Range</h6>
+                  <p class="text-secondary small mb-3">${data.habitat}</p>
+
+                  <h6 class="fw-bold text-dark mb-1">Dietary &amp; Nutritional Sustenance</h6>
+                  <p class="text-secondary small mb-3">${data.diet}</p>
+                </div>
+                <div class="col-md-5">
+                  <div class="bg-light p-3 rounded-3 border">
+                    <h6 class="fw-bold text-dark mb-2"><i class="fas fa-clinic-medical text-danger me-1"></i> Veterinary &amp; Enclosure Care</h6>
+                    <p class="small text-secondary mb-3">${data.care}</p>
+
+                    <h6 class="fw-bold text-dark mb-2"><i class="fas fa-tree text-success me-1"></i> Sanctuary Enclosure</h6>
+                    <p class="small text-secondary mb-3">${data.enclosure}</p>
+
+                    <h6 class="fw-bold text-dark mb-2"><i class="fas fa-calendar-alt text-primary me-1"></i> Adoption Options</h6>
+                    <p class="small text-secondary mb-0">${data.adoptionTiers}</p>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          var modal = new bootstrap.Modal(animalDetailModal);
+          modal.show();
+        });
+      });
+
+      // 5. Gallery Filter & Lightbox Controller
+      var galleryFilterBtns = document.querySelectorAll('[data-gallery-filter]');
+      var galleryCards = document.querySelectorAll('.gallery-card-wrapper');
+
+      galleryFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          galleryFilterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          var filter = btn.getAttribute('data-gallery-filter');
+          galleryCards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      var galleryItemCards = document.querySelectorAll('.gallery-item-card');
+      var galleryModalEl = document.getElementById('galleryModal');
+      var galleryMediaContainer = document.getElementById('galleryModalMediaContainer');
+      var galleryTitleEl = document.getElementById('galleryModalTitle');
+      var galleryDescEl = document.getElementById('galleryModalDesc');
+
+      galleryItemCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var type = card.getAttribute('data-media-type');
+          var title = card.getAttribute('data-media-title');
+          var caption = card.getAttribute('data-media-caption');
+          var duration = card.getAttribute('data-video-duration');
+
+          if (galleryTitleEl) galleryTitleEl.textContent = title;
+          if (galleryDescEl) galleryDescEl.textContent = caption;
+
+          if (galleryMediaContainer) {
+            if (type === 'video') {
+              galleryMediaContainer.innerHTML = `
+                <div class="p-5 text-center w-100">
+                  <div class="mb-3">
+                    <i class="fas fa-play-circle text-warning" style="font-size: 4rem;"></i>
+                  </div>
+                  <h5 class="fw-bold text-white mb-2">${title}</h5>
+                  <p class="text-white-50 small mb-3">${caption}</p>
+                  <span class="badge bg-warning text-dark px-3 py-1.5"><i class="fas fa-clock me-1"></i> Video Duration: ${duration || '3:00'}</span>
+                  <div class="mt-4 text-white-50 small">
+                    <i class="fas fa-info-circle me-1"></i> Official documentary media stream from Forest and Environment Department, Government of Sikkim.
+                  </div>
+                </div>
+              `;
+            } else {
+              var svgHtml = card.querySelector('.gallery-thumb-container svg').outerHTML;
+              galleryMediaContainer.innerHTML = `
+                <div class="w-100 p-2" style="max-height: 440px;">
+                  ${svgHtml}
+                </div>
+              `;
+            }
+          }
+
+          var modal = new bootstrap.Modal(galleryModalEl);
+          modal.show();
+        });
+      });
+
+      // 6. Sponsor Wall Data & Filter Controller
+      function renderPublicLandingSponsorWall() {
+        if (!window.WildlifeData) return;
+        var container = document.getElementById('sponsorContainer');
+        if (!container) return;
+
+        var items = WildlifeData.getApprovedSponsorWallContributions ? 
+          WildlifeData.getApprovedSponsorWallContributions().filter(function(c) { return c.wallConsent; }) : [];
+
+        if (!items || !items.length) return;
+
+        container.innerHTML = items.map(function(item) {
+          var avatarLetter = (item.donorName || 'G').charAt(0).toUpperCase();
+          var isSpecial = (item.type === 'special_request');
+          var badgeIcon = isSpecial ? 'fa-stars' : 'fa-paw';
+          var badgeText = isSpecial ? ('Special: ' + item.animalOrTarget) : (item.animalOrTarget + ' Guardian');
+          var planText = item.planOrScope || (isSpecial ? 'Ceremonial Contribution' : 'Annual Plan');
+
+          return `
+            <div class="col sponsor-card-wrapper" data-category="${item.category || 'individual'}">
+              <div class="sponsor-card shadow-xs">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="sponsor-avatar ${isSpecial ? 'bg-warning text-dark' : 'bg-success text-white'}">
+                    ${avatarLetter}
+                  </div>
+                  <div>
+                    <h3 class="h6 fw-bold text-dark mb-0">${item.donorName}</h3>
+                    <span class="text-muted small">${item.donorType} &bull; Sikkim</span>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-1 mb-2">
+                  <span class="badge ${isSpecial ? 'bg-warning-subtle text-dark border border-warning' : 'bg-success-subtle text-success border border-success-subtle'}">
+                    <i class="fas ${badgeIcon} me-1"></i> ${badgeText}
+                  </span>
+                  <span class="badge bg-light text-secondary border">
+                    <i class="fas fa-calendar-check me-1"></i> ${planText}
+                  </span>
+                </div>
+                <p class="small text-secondary mb-3 flex-grow-1 fst-italic" style="line-height: 1.55;">
+                  "${item.message}"
+                </p>
+                <div class="pt-2 border-top d-flex justify-content-between align-items-center text-muted small">
+                  <span><i class="fas fa-certificate text-success me-1"></i> Verified Live Contributor</span>
+                  <span><i class="far fa-calendar-alt me-1"></i> ${item.date || 'Nov 2026'}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderPublicLandingSponsorWall();
+
+      var sponsorFilterBtns = document.querySelectorAll('[data-sponsor-filter]');
+      function applySponsorFilter(filter) {
+        var sponsorCards = document.querySelectorAll('.sponsor-card-wrapper');
+        sponsorCards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      sponsorFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sponsorFilterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var filter = btn.getAttribute('data-sponsor-filter');
+          applySponsorFilter(filter);
+        });
+      });
+
+      // 7. Dynamic Modal Content Listener for Future Stage Buttons
+      var stageNoticeModal = document.getElementById('stageNoticeModal');
+      if (stageNoticeModal) {
+        stageNoticeModal.addEventListener('show.bs.modal', function (event) {
+          var button = event.relatedTarget;
+          if (!button) return;
+          var animalName = button.getAttribute('data-animal-name');
+          var titleOverride = button.getAttribute('data-modal-title');
+          var descOverride = button.getAttribute('data-modal-desc');
+
+          var titleEl = document.getElementById('stageNoticeTitle');
+          var descEl = document.getElementById('stageNoticeDesc');
+
+          if (animalName) {
+            if (titleEl) titleEl.textContent = 'Adoption Application \u2022 ' + animalName;
+            if (descEl) descEl.innerHTML = 'You selected <strong>' + animalName + '</strong> under the My Child from Wild program. The online adoption application form and guardianship duration selector will activate in <strong>Stage 02</strong> after logging in through Sikkim GO.';
+          } else if (titleOverride) {
+            if (titleEl) titleEl.textContent = titleOverride;
+            if (descEl && descOverride) descEl.textContent = descOverride;
+          }
+        });
+      }
+
+      // ======================================================================
+      // 8. WILDLIFE HERO CAROUSEL CONTROLLER (MODIFY HTML PROTOTYPE)
+      // ======================================================================
+      var currentHeroSlide = 0;
+      var totalHeroSlides = 3;
+      var heroSlidesData = [
+        {
+          kicker: "Himalayan Zoological Park \u00B7 Bulbulay, Gangtok",
+          heading: "Wildlife Today<br>for a Wilder Tomorrow",
+          desc: "Explore. Learn. Support. Help us protect the incredible wildlife of the Himalayas for future generations."
+        },
+        {
+          kicker: "Symbolic Wildlife Adoption \u00B7 Forest and Environment Dept",
+          heading: "Become a Guardian<br>of Wildlife",
+          desc: "Support animal care, nutrition, and habitat enrichment through symbolic foster adoption under My Child from Wild."
+        },
+        {
+          kicker: "Biodiversity Conservation \u00B7 Government of Sikkim",
+          heading: "Together We Can Protect<br>Our Wildlife",
+          desc: "Join hands with conservation biologists and forest officers to safeguard endangered species of the Eastern Himalayas."
+        }
+      ];
+
+      var heroSlideTimer = null;
+
+      function renderHeroSlide(index) {
+        currentHeroSlide = (index + totalHeroSlides) % totalHeroSlides;
+
+        // A. Background layers toggle
+        var layers = document.querySelectorAll('.hero-slide-layer');
+        layers.forEach(function (layer, idx) {
+          if (idx === currentHeroSlide) {
+            layer.classList.add('active');
+          } else {
+            layer.classList.remove('active');
+          }
+        });
+
+        // B. Indicators / Dots toggle
+        var dots = document.querySelectorAll('.hero-carousel-dot');
+        dots.forEach(function (dot, idx) {
+          if (idx === currentHeroSlide) {
+            dot.classList.add('active');
+            dot.setAttribute('aria-current', 'true');
+          } else {
+            dot.classList.remove('active');
+            dot.removeAttribute('aria-current');
+          }
+        });
+
+        // C. Text content update
+        var kickerEl = document.querySelector('.hero-kicker');
+        var headingEl = document.querySelector('#home-hero-carousel h1');
+        var descEl = document.querySelector('#home-hero-carousel .hero-content > p');
+
+        var data = heroSlidesData[currentHeroSlide];
+        if (kickerEl) kickerEl.innerHTML = data.kicker;
+        if (headingEl) headingEl.innerHTML = data.heading;
+        if (descEl) descEl.innerHTML = data.desc;
+      }
+
+      function changeHeroSlide(direction) {
+        resetHeroTimer();
+        renderHeroSlide(currentHeroSlide + direction);
+      }
+
+      function setHeroSlide(index) {
+        resetHeroTimer();
+        renderHeroSlide(index);
+      }
+
+      function resetHeroTimer() {
+        if (heroSlideTimer) clearInterval(heroSlideTimer);
+        heroSlideTimer = setInterval(function () {
+          renderHeroSlide(currentHeroSlide + 1);
+        }, 6500);
+      }
+
+      // Pause on hover
+      var heroCarouselEl = document.getElementById('home-hero-carousel');
+      if (heroCarouselEl) {
+        heroCarouselEl.addEventListener('mouseenter', function () {
+          if (heroSlideTimer) clearInterval(heroSlideTimer);
+        });
+        heroCarouselEl.addEventListener('mouseleave', function () {
+          resetHeroTimer();
+        });
+      }
+
+      // Initialize automatic rotation
+      resetHeroTimer();
+
+      // ======================================================================
+      // 9. THREE MAIN CITIZEN ACTIONS CONTROLLER
+      // ======================================================================
+
+      // Action 1: Book Ticket
+      function startBooking() {
+        window.location.href = 'instructions.html?service=ticket';
+      }
+
+      // Action 2: Adopt an Animal
+      function startAdoption() {
+        window.location.href = 'instructions.html?service=adoption';
+      }
+
+      // Action 3: Make a Special Request
+      function startSpecialRequest() {
+        window.location.href = 'instructions.html?service=request';
+      }
+
+      // Expose globally for inline button onclick attributes
+      window.changeHeroSlide = changeHeroSlide;
+      window.setHeroSlide = setHeroSlide;
+      window.startBooking = startBooking;
+      window.startAdoption = startAdoption;
+      window.startSpecialRequest = startSpecialRequest;
+
+    })();
+  </script>
+</body>
+
+</html>
